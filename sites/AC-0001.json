@@ -4,7 +4,9 @@
   "status": "active",
   "customer": "デジタルサイネージ",
   "rental": "デジタルサイネージ",
+  "memo": "標準は4面512×128。同じ AC-0001 で5面640×128も見える。5面は ?site=AC-0001&layout=640。右端固定ロゴはDIGITAL SIGNAGEマーク。地点名「住之江区」。",
   "projectName": "",
+  "label": "デジタルサイネージ",
   "siteName": "住之江区",
   "location": "〒559-0066 大阪市住之江区新北島1-9-13",
   "latitude": 34.605184,
@@ -16,7 +18,8 @@
   "footSource": "出典：気象庁・環境省データ",
   "releasePin": null,
   "logo": {
-    "src": "./images/logo.svg?v=20260921-suminoe",
+    "src": "./images/digital-signage-end.png?v=20261014",
+    "endSrc": "./images/digital-signage-end.png?v=20261014",
     "panelBg": "#ffffff",
     "bannerSrc": ""
   },

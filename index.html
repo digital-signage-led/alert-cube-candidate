@@ -70,7 +70,8 @@
     }
     var localDev = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     var siteId = String(q.get('site') || '').toUpperCase();
-    var wide = siteId === 'AC-0014' || siteId === 'AC-0021' || siteId === 'AC-0026' || siteId === 'AC-0027' || siteId === 'AC-0028' || siteId === 'AC-0030' || siteId === 'DM-0004' || siteId === 'DM-0014' || siteId === 'DM-0017' || siteId === 'DM-0018' || q.get('layout') === '640';
+    var wide = q.get('layout') === '640' || siteId === 'AC-0014' || siteId === 'AC-0021' || siteId === 'AC-0026' || siteId === 'AC-0027' || siteId === 'AC-0028' || siteId === 'AC-0030' || siteId === 'DM-0004' || siteId === 'DM-0014' || siteId === 'DM-0017' || siteId === 'DM-0018';
+    if (q.get('layout') === '512') wide = false;
     if (wide) q.delete('layout512');
     else if (!q.has('layout512')) q.set('layout512', '1');
     var forceNative = localDev
@@ -4662,13 +4663,16 @@
     const NATIVE_640 = query.get('native640') === '1' || DEMO_EMBED
         || (DEMO_SIGNAGE && !DEMO_ONLY && query.get('native640') !== '0');
     function faceLayoutWide_() {
+        /* layout=640 / layout=512 は案件JSONより優先（AC-0001 の4面・5面切替など） */
+        if (query.get('layout') === '640') return true;
+        if (query.get('layout') === '512') return false;
         const c = siteCfg_() || {};
         const qSite = String(query.get('site') || '').toUpperCase();
         const loadedId = String(c.projectId || '').toUpperCase();
         if (loadedId && (!qSite || loadedId === qSite)) {
             return c.profile === 'AC-640' || c.layout === 'AC-640' || Number(c.faces) >= 5;
         }
-        return qSite === 'AC-0014' || qSite === 'AC-0021' || qSite === 'AC-0026' || qSite === 'AC-0027' || qSite === 'AC-0028' || qSite === 'AC-0030' || qSite === 'DM-0004' || qSite === 'DM-0014' || qSite === 'DM-0017' || qSite === 'DM-0018' || query.get('layout') === '640';
+        return qSite === 'AC-0014' || qSite === 'AC-0021' || qSite === 'AC-0026' || qSite === 'AC-0027' || qSite === 'AC-0028' || qSite === 'AC-0030' || qSite === 'DM-0004' || qSite === 'DM-0014' || qSite === 'DM-0017' || qSite === 'DM-0018';
     }
     function applyFaceLayout_() {
         const wide = faceLayoutWide_();
