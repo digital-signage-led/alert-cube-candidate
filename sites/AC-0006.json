@@ -10,12 +10,29 @@
   "location": "〒730-0843 広島県広島市中区舟入本町7",
   "latitude": 34.3864,
   "longitude": 132.4414,
-  "memo": "位置情報は仙台銘板_広島営業所より",
+  "memo": "窓口は仙台銘板の広島営業所（千田）。顧客は錦建設株式会社。位置情報は仙台銘板_広島営業所より。画面の社名は錦建設のまま。騒音・振動は記録ｃｈセカンド（pgn=rs58012）。騒音 pattern_id=1、振動 pattern_id=2。白帯は記録ｃｈセカンド。",
+  "ledger": [
+    {
+      "partner": "仙台銘板",
+      "office": "広島営業所",
+      "model": "S3",
+      "faces": 4,
+      "onSite": "錦建設株式会社",
+      "siteLabel": "広島市中区舟入本町7",
+      "wifiId": "611",
+      "url": "https://digital-signage-led.github.io/alert-cube-candidate/?site=AC-0006",
+      "startDate": "2026-09-28",
+      "endDate": "",
+      "rentalStatus": "使用中",
+      "deviceName": "A35-30-24_260928",
+      "note": ""
+    }
+  ],
   "resolution": "512x128",
   "layout": "AC-512",
   "faces": 4,
   "timeZone": "Asia/Tokyo",
-  "footSource": "出典：気象庁・環境省データ",
+  "footSource": "取得データ：気象庁・環境省・記録ｃｈセカンド（騒音振動）",
   "releasePin": null,
   "logo": {
     "src": "./assets/sites/AC-0006/logo_stack.png?v=1",
@@ -24,6 +41,12 @@
     "footSrc": "",
     "panelBg": "#ffffff",
     "bannerSrc": "./assets/sites/AC-0006/logo_wide.png?v=1"
+  },
+  "densho": {
+    "signageUrl": "https://densho-bato.com/member/json/get_signage_data?term_id=1&layout_id=5&design_id=0&pattern_id=1&pgn=rs58012",
+    "vibrationUrl": "https://densho-bato.com/member/json/get_signage_data?term_id=1&layout_id=5&design_id=0&pattern_id=2&pgn=rs58012",
+    "dataIntervalSec": 60,
+    "sourceLogo": "./assets/sites/AC-0006/kiroku-ch-second.png?v=3"
   },
   "moe": {
     "gasUrl": "https://script.google.com/macros/s/AKfycbzSTsappgfJTaJruOBJsbnCXSTPkeTBp39CXpvoSZsPQ0mWGs4KjSonC8_eZ2b1EeUXTQ/exec",
@@ -53,10 +76,13 @@
   "schedule": { "enabled": false, "weekStartsOn": 1, "items": [] },
   "greeting": { "enabled": false, "title": "", "lines": [], "foot": "" },
   "presentation": {
+    "warningLaps": 2,
     "sequence": "contentOrder",
     "observationMode": "scroll",
     "observationLaps": 2,
-    "observationTrailingLogo": true
+    "observationTrailingLogo": true,
+    "sscLaps": 2,
+    "sscFoot": "source"
   },
   "news": {
     "badge": "新着情報",
@@ -68,7 +94,7 @@
     "urls": ["./assets/sites/AC-0006/news.json"],
     "cacheKey": "AC-0006-news"
   },
-  "contentOrder": [ "typhoon", "clock", "observation", "rain-radar", "wbgt", "forecast", "wbgt-i18n"],
+  "contentOrder": [ "warning", "typhoon", "clock", "observation", "ssc", "rain-radar", "lightning", "wbgt", "forecast", "wbgt-i18n"],
   "contents": {
     "clock": { "on": true },
     "observation": { "on": true },
@@ -82,11 +108,13 @@
     "wbgt": { "on": true },
     "wbgt-i18n": { "on": true },
     "forecast": { "on": true },
-    "warning": { "on": false },
+    "ssc": { "on": true },
+    "warning": { "on": true },
     "warning-hero": { "on": false },
     "rain-nowcast": { "on": true },
     "typhoon": { "on": true },
     "rain-radar": { "on": true },
+    "lightning": { "on": true },
     "disaster": { "on": true },
     "heat": { "on": false },
     "schedule": { "on": false },
