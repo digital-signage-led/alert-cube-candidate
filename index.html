@@ -453,6 +453,17 @@
         html.site-dm-0004 #sceneSsc .ssc-logo-panel .s2-logo-face-img {
             background: #8CB808 !important;
         }
+        html.site-dm-0004 #scene2 .s2-logo-face-img,
+        html.site-dm-0004 #scene4 .fc-logo-panel .fc-logo-face-img,
+        html.site-dm-0004 #scene5 .d5-logo-panel .d5-logo-face-img,
+        html.site-dm-0004 #sceneSsc .ssc-logo-panel .s2-logo-face-img {
+            width: 128px !important;
+            height: 128px !important;
+            max-width: 128px !important;
+            max-height: 128px !important;
+            object-fit: contain !important;
+            object-position: center center !important;
+        }
         html.site-ac-0014 .logo-corp-img,
         html.site-dm-0004 .logo-corp-img,
         html.site-dm-0005 .logo-corp-img,
@@ -9334,9 +9345,29 @@
                     });
                 });
             });
+            const srcWx = document.querySelector('#scene2 [data-s2="weather"] .weather-icon-cell');
+            const srcImg = srcWx && srcWx.querySelector('img.weather-icon-img');
+            cards.forEach(function (root) {
+                root.querySelectorAll('[data-s2="weather"] .weather-icon-cell').forEach(function (cell) {
+                    const img = cell.querySelector('img.weather-icon-img');
+                    if (srcImg && img) {
+                        const src = srcImg.getAttribute('src') || '';
+                        if (src && img.getAttribute('src') !== src) img.setAttribute('src', src);
+                        img.style.visibility = srcImg.style.visibility || 'visible';
+                    }
+                    const ready = !!(srcWx && srcWx.classList.contains('is-ready')) ||
+                        !!(img && img.getAttribute('src') && img.complete && img.naturalWidth > 0);
+                    cell.classList.toggle('is-ready', ready);
+                    if (ready && img) img.style.visibility = 'visible';
+                });
+            });
             const ssc = (typeof lastSscValues_ !== 'undefined' && lastSscValues_) || null;
-            const nText = ssc && ssc.noise != null ? String(ssc.noise) : '---';
-            const vText = ssc && ssc.vibration != null ? String(ssc.vibration) : '---';
+            /* デモ: 計測が無いあいだも、騒音・振動を見本の数値で流す */
+            const demoTick = Math.floor(Date.now() / 4000);
+            const demoNoise = (48 + ((demoTick * 3) % 9) + ((demoTick % 3) * 0.3)).toFixed(1);
+            const demoVib = (38 + ((demoTick * 2) % 7) + ((demoTick % 2) * 0.4)).toFixed(1);
+            const nText = ssc && ssc.noise != null ? String(ssc.noise) : demoNoise;
+            const vText = ssc && ssc.vibration != null ? String(ssc.vibration) : demoVib;
             let tText = '';
             const srcTemp = document.querySelector('#scene2 .temp-val');
             if (srcTemp) tText = String(srcTemp.textContent || '').trim();
@@ -9369,6 +9400,9 @@
             if (seam >= setH * 2) seam -= setH;
             place();
             requestAnimationFrame(frame);
+        }
+        if (typeof denshoSscUrl_ === 'function' && denshoSscUrl_() && typeof fetchDenshoSsc_ === 'function') {
+            fetchDenshoSsc_();
         }
         place();
         requestAnimationFrame(frame);
@@ -11373,6 +11407,12 @@
         if (raw === '#icon-sunny') return jmaTelopsIconUrl_('100');
         return jmaTelopsIconUrl_('100');
     }
+    function markWeatherIconReady_(cell, img) {
+        if (!cell || !img) return;
+        const ready = !!(img.getAttribute('src') && img.complete && img.naturalWidth > 0);
+        cell.classList.toggle('is-ready', ready);
+        if (ready) img.style.visibility = 'visible';
+    }
     function applyWeatherIconPair_(root, code) {
         if (!root) return;
         const cell = root.classList && root.classList.contains('weather-icon-cell')
@@ -11387,17 +11427,26 @@
             img.decoding = 'async';
             cell.appendChild(img);
         }
-        img.style.visibility = 'visible';
         cell.querySelectorAll('svg.weather-svg').forEach(function (svg) { svg.remove(); });
         const url = resolveJmaWeatherIconUrl_(code);
         const fallback = jmaTelopsIconUrl_('100');
+        img.onload = function () { markWeatherIconReady_(cell, img); };
         img.onerror = function () {
+            cell.classList.remove('is-ready');
             if (fallback && img.getAttribute('src') !== fallback) {
                 img.onerror = null;
                 img.src = fallback;
             }
         };
-        if (url && img.getAttribute('src') !== url) img.src = url;
+        if (url && img.getAttribute('src') !== url) {
+            cell.classList.remove('is-ready');
+            img.style.visibility = 'hidden';
+            img.src = url;
+            /* キャッシュ済みだと onload が飛ばず、複製後に白いまま残ることがある */
+            if (img.complete) markWeatherIconReady_(cell, img);
+        } else {
+            markWeatherIconReady_(cell, img);
+        }
     }
     function applyScene2WeatherIcon_(code) {
         document.querySelectorAll('#scene2 [data-s2="weather"]').forEach(function (el) {
@@ -14265,6 +14314,8 @@
             return;
         }
         if (lastAmedasSnapshot_) applyAmedasSnapshot_(lastAmedasSnapshot_);
+        if (lastForecastWeatherCode_) applyScene2WeatherIcon_(lastForecastWeatherCode_);
+        applyContentEndLogoSrc_();
         buildScene2MetaTrack(lastAmedasObsTime);
         fitScene2BodyText();
         if (typeof SignageBg !== 'undefined' && SignageBg.refreshScene2) {
