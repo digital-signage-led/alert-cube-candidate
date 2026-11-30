@@ -14947,7 +14947,8 @@
             scheduleDemoStep_(finishSceneSchedule_);
             return;
         }
-        const scheduleScrollTotal = sceneScheduleSetWidth * SCENE_SCHEDULE_LAPS;
+        const scheduleLaps = Math.max(1, presentationLaps_('scheduleLaps', SCENE_SCHEDULE_LAPS) | 0);
+        const scheduleScrollTotal = sceneScheduleSetWidth * scheduleLaps;
         if (!sceneScheduleSetWidth || sceneScheduleSetWidth <= 0) {
             if (DEMO_ONLY === 'schedule') return;
             finishSceneSchedule_();
@@ -14963,10 +14964,17 @@
             finished = true;
             finishSceneSchedule_();
         }
-        sceneScheduleHoldTimerId = setTimeout(endScheduleOnce_, Math.max(20000, (scheduleScrollTotal / Math.max(0.2, getScrollSpeedPx_())) * 20 + 5000));
+        const scheduleSpeed = Math.max(0.2, getScrollSpeedPx_());
+        const scheduleMs = Math.ceil((scheduleScrollTotal / scheduleSpeed) * (1000 / 60)) + 5000;
+        sceneScheduleHoldTimerId = setTimeout(endScheduleOnce_, Math.max(12000, Math.min(90000, scheduleMs)));
         function animateSceneSchedule() {
             if (finished) return;
             const speed = getScrollSpeedPx_();
+            if (!(speed > 0)) {
+                sceneScheduleAnimId = null;
+                endScheduleOnce_();
+                return;
+            }
             scheduleScrollX_ -= speed;
             totalScrolled += speed;
             applyScrollX_(schTrack, wrapScrollX_(scheduleScrollX_, sceneScheduleSetWidth));
