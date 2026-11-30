@@ -90,7 +90,6 @@
     "logoRotate": "sometimes",
     "logoFixedDeg": -90,
     "scrollFaces": 3,
-    "scrollSpeedPx": 1.25,
     "ambient": "brand",
     "brand": {
       "top": "#A5CE20",
