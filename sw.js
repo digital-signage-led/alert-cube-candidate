@@ -1,6 +1,6 @@
 /* 固定素材キャッシュ。HTMLはネット優先、?v= 付きはキャッシュ優先
    事前キャッシュは全案件共通のコードだけ。案件ごとのロゴ・設定は、その案件を開いたときに1回だけ保存する */
-var CACHE_NAME = 'alert-cube-sites-20261124-icing';
+var CACHE_NAME = 'alert-cube-sites-20261130-forecast-ac0011';
 var PRECACHE = [
   './config/site-config.js?v=20260921-suminoe',
   './safety/version.js?v=20260921-suminoe',

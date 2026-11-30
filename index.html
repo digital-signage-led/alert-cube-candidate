@@ -4991,6 +4991,8 @@
     const FETCH_ROUND_TIMEOUT_MS = 45000;
     const WBGT_MAX_AGE_MS = 45 * 60 * 1000;
     const FORECAST_MAX_AGE_MS = 14 * 60 * 60 * 1000;
+    /* 定時(5/11/17)以外でも、成功からこの時間が過ぎたら予報を取り直す。欠落時は即取り直す */
+    const FORECAST_REFRESH_MS = 3 * 60 * 60 * 1000;
     const SIGNAGE_STATE_CACHE_MAX_AGE_MS = 3 * 60 * 60 * 1000;
     const MOE_GAS_FETCH_TIMEOUT_MS = 12000;
     const MOE_JSONP_TIMEOUT_MS = 10000;
@@ -5659,10 +5661,18 @@
     function clearStaleForecastDisplay_() {
         lastForecastSuccessAtMs_ = null;
         lastForecastWeatherCode_ = null;
+        lastForecastDays_ = null;
+        lastForecastTodayMax_ = null;
         lastJmaForecastByYmd_ = {};
         document.querySelectorAll('#scene5 .d5-temp').forEach(function (el) { el.textContent = '--'; });
         document.querySelectorAll('#scene5 img.weather-icon-img').forEach(function (el) { el.style.visibility = 'hidden'; });
         console.warn('[鮮度] 天気予報表示を期限切れのため消去');
+    }
+    /** 4日予報が無い、または古いときは定時を待たず取り直す */
+    function forecastNeedsRefresh_() {
+        if (!contentShouldFetch_('jma-forecast') && !(typeof logoWxOn_ === 'function' && logoWxOn_())) return false;
+        if (!lastForecastSuccessAtMs_ || !lastForecastDays_) return true;
+        return (getNowMs() - lastForecastSuccessAtMs_) > FORECAST_REFRESH_MS;
     }
     function expireStaleDisplayedData_() {
         const now = getNowMs();
@@ -10906,7 +10916,7 @@
                 } finally {
                     timings['見守り伝書鳩'] = Math.round(performance.now() - s);
                 }
-                if (plan.forecast && contentShouldFetch_('jma-forecast')) {
+                if ((plan.forecast || forecastNeedsRefresh_()) && contentShouldFetch_('jma-forecast')) {
                     try {
                         const forecast = await fetchJmaForecast_();
                         applyJmaDailyForecastToDom(forecast, live.todayMaxTemp);
@@ -10963,6 +10973,15 @@
                 const s = performance.now();
                 let localOk = true;
                 let live = { todayMaxTemp: null };
+                const wantForecast = !denshoLive_()
+                    && (plan.forecast || forecastNeedsRefresh_())
+                    && (contentShouldFetch_('jma-forecast') || (typeof logoWxOn_ === 'function' && logoWxOn_()));
+                /* アメダスの長い待ちのあとに予報を回すと、枠時間切れで予報だけ落ちることがある。並行で取る */
+                const forecastJob = wantForecast
+                    ? fetchJmaForecast_().catch(function (error) {
+                        return { __forecastError: error };
+                    })
+                    : null;
                 if (!denshoLive_()) {
                 try {
                     const amedas = await fetchJmaAmedasObservation_();
@@ -10977,14 +10996,20 @@
                     expireStaleDisplayedData_();
                 }
                 }
-                if (plan.forecast && !denshoLive_()) {
-                    try {
-                        const forecast = await fetchJmaForecast_();
-                        applyJmaDailyForecastToDom(forecast, live.todayMaxTemp);
-                    } catch (error) {
-                        console.error('JMA forecast fetch error:', error);
+                if (forecastJob) {
+                    const forecast = await forecastJob;
+                    if (forecast && forecast.__forecastError) {
+                        console.error('JMA forecast fetch error:', forecast.__forecastError);
                         localOk = false;
                         expireStaleDisplayedData_();
+                    } else {
+                        try {
+                            applyJmaDailyForecastToDom(forecast, live.todayMaxTemp);
+                        } catch (error) {
+                            console.error('JMA forecast apply error:', error);
+                            localOk = false;
+                            expireStaleDisplayedData_();
+                        }
                     }
                 }
                 if (contentOn_('warning') || contentOn_('warning-hero') || contentOn_('disaster')) {
@@ -11727,6 +11752,8 @@
         scene5SetWidth = per * 128;
         d5Conveyor.style.width = (scene5SetWidth * copies) + 'px';
         applyContentEndLogoSrc_();
+        /* 複製で onload が消えるので、複製後に描き直す */
+        if (typeof paintStoredForecast_ === 'function') paintStoredForecast_();
     }
     function fitD5PanelText_() {
         const maxW = 120;
@@ -11849,7 +11876,8 @@
         }
         function forecastPreferCodes_() {
             const jma = (siteCfg_().jma) || {};
-            return [jma.forecastDetail, jma.forecastPoint].map(function (v) {
+            /* 気温は地点コード、天気は地方・県コード。無い項目はアメダス地点と予報区で補う */
+            return [jma.forecastDetail, jma.forecastPoint, jma.amedasPoint, jma.forecastArea].map(function (v) {
                 return String(v || '').trim();
             }).filter(Boolean);
         }
@@ -14515,8 +14543,9 @@
         if (scene5AnimId) cancelAnimationFrame(scene5AnimId);
         if (scene5HoldTimerId) clearTimeout(scene5HoldTimerId);
         applyDisplayRefreshAtSceneEntry_(s5);
-        paintStoredForecast_();
+        /* 先に面を複製してから描く。描画→複製だとアイコン onload 前の白面がコピーされる */
         compactScene5Panels();
+        paintStoredForecast_();
         fitD5PanelText_();
         applyD5TodayFrame_();
         applyD5ForecastTextColors_();
