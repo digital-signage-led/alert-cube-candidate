@@ -118,12 +118,10 @@
         "layout": "posters",
         "play": "slide",
         "laps": 1,
-        "width": 512,
+        "width": 256,
         "images": [
           { "src": "./assets/sites/AC-0000/safety/caught/01.png?v=2", "alt": "挟まれ巻き込まれ防止" },
-          { "src": "./assets/sites/AC-0000/safety/caught/02.png?v=2", "alt": "可動部に手を出さない" },
-          { "src": "./assets/sites/AC-0000/safety/caught/03.png?v=2", "alt": "点検前に機械を停止" },
-          { "src": "./assets/sites/AC-0000/safety/caught/04.png?v=2", "alt": "巻き込まれ服装確認" }
+          { "src": "./assets/sites/AC-0000/safety/caught/02.png?v=2", "alt": "可動部に手を出さない" }
         ]
       },
       {
@@ -132,12 +130,10 @@
         "layout": "posters",
         "play": "slide",
         "laps": 1,
-        "width": 512,
+        "width": 256,
         "images": [
           { "src": "./assets/sites/AC-0000/machine_title.png?v=2", "alt": "重機接触災害防止" },
-          { "src": "./assets/sites/AC-0000/machine_signal.png?v=2", "alt": "合図を確認してから接近" },
-          { "src": "./assets/sites/AC-0000/machine_away.png?v=2", "alt": "重機に近づかない" },
-          { "src": "./assets/sites/AC-0000/machine_swing.png?v=2", "alt": "旋回範囲立入禁止" }
+          { "src": "./assets/sites/AC-0000/machine_signal.png?v=2", "alt": "合図を確認してから接近" }
         ]
       },
       {
@@ -146,12 +142,10 @@
         "layout": "posters",
         "play": "slide",
         "laps": 1,
-        "width": 512,
+        "width": 256,
         "images": [
           { "src": "./assets/sites/AC-0000/safety/shock/01.png?v=2", "alt": "感電災害防止" },
-          { "src": "./assets/sites/AC-0000/safety/shock/02.png?v=2", "alt": "電線に触れない" },
-          { "src": "./assets/sites/AC-0000/safety/shock/03.png?v=2", "alt": "作業前に電源を切る" },
-          { "src": "./assets/sites/AC-0000/safety/shock/04.png?v=2", "alt": "傷んだ配線使用禁止" }
+          { "src": "./assets/sites/AC-0000/safety/shock/02.png?v=2", "alt": "電線に触れない" }
         ]
       },
       {
@@ -160,12 +154,10 @@
         "layout": "posters",
         "play": "slide",
         "laps": 1,
-        "width": 512,
+        "width": 256,
         "images": [
           { "src": "./assets/sites/AC-0000/safety/trip/01.png?v=2", "alt": "転倒災害防止" },
-          { "src": "./assets/sites/AC-0000/safety/trip/02.png?v=2", "alt": "段差注意足元確認" },
-          { "src": "./assets/sites/AC-0000/safety/trip/03.png?v=1", "alt": "通路の整理整頓" },
-          { "src": "./assets/sites/AC-0000/safety/trip/04.png?v=1", "alt": "濡れた床すべり注意" }
+          { "src": "./assets/sites/AC-0000/safety/trip/02.png?v=2", "alt": "段差注意足元確認" }
         ]
       }
     ]
