@@ -85,7 +85,7 @@
     "observationTrailingLogo": true,
     "i18nTrailingLogo": true
   },
-  "contentOrder": [ "typhoon", "clock", "greeting", "observation", "rain-radar", "wbgt", "forecast", "wbgt-i18n", "schedule"],
+  "contentOrder": [ "typhoon", "clock", "greeting", "observation", "rain-radar", "lightning", "wbgt", "forecast", "wbgt-i18n", "schedule"],
   "contents": {
     "clock": { "on": true },
     "observation": { "on": true },
@@ -104,6 +104,7 @@
     "rain-nowcast": { "on": true },
     "typhoon": { "on": true },
     "rain-radar": { "on": true },
+    "lightning": { "on": true },
     "disaster": { "on": false },
     "heat": { "on": false },
     "schedule": { "on": true },
