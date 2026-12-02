@@ -16226,11 +16226,12 @@
         document.querySelectorAll('.ssc-noise-val').forEach(function (el) { el.textContent = nText; });
         document.querySelectorAll('.ssc-vib-val').forEach(function (el) { el.textContent = vText; });
         syncSscPendingDom_();
-        fitSscNumbers_();
         if (sceneDomOpen_(sceneSsc)) buildSscMetaTrack_();
+        fitSscNumbers_();
     }
     /** 騒音・振動の数値と dB を、128px面の内側に収める */
     function fitSscNumbers_() {
+        const noFoot = !!(sceneSsc && sceneSsc.classList.contains('ssc-no-foot'));
         document.querySelectorAll('#sceneSsc .s2-val').forEach(function (wrap) {
             const num = wrap.querySelector('.ssc-num');
             const unit = wrap.querySelector('.ssc-unit');
@@ -16239,7 +16240,14 @@
             const prevOv = wrap.style.overflow;
             wrap.style.maxWidth = 'none';
             wrap.style.overflow = 'visible';
-            fitNumUnitInBox_(wrap, num, unit, {
+            fitNumUnitInBox_(wrap, num, unit, noFoot ? {
+                maxW: 112,
+                maxH: 78,
+                minSz: 28,
+                maxSz: 56,
+                unitMin: 16,
+                unitRatio: 0.42
+            } : {
                 maxW: 100,
                 maxH: 52,
                 minSz: 22,
