@@ -10,7 +10,7 @@
   "location": "〒730-0843 広島県広島市中区舟入本町7",
   "latitude": 34.3864,
   "longitude": 132.4414,
-  "memo": "窓口は仙台銘板の広島営業所（千田）。顧客は錦建設株式会社。位置情報は仙台銘板_広島営業所より。画面の社名は錦建設のまま。騒音・振動は記録ｃｈセカンド（pgn=rs58012）。騒音 pattern_id=1、振動 pattern_id=2。白帯は記録ｃｈセカンド。",
+  "memo": "窓口は仙台銘板の広島営業所（千田）。顧客は錦建設株式会社。位置情報は仙台銘板_広島営業所より。画面の社名は錦建設のまま。騒音・振動は記録ｃｈセカンド（pgn=rs58012）。騒音 pattern_id=1、振動 pattern_id=2。騒音振動の下帯は出さない。気象観測は天気・気温・最高最低のみ。時刻画面は出さない。",
   "ledger": [
     {
       "partner": "仙台銘板",
@@ -82,7 +82,7 @@
     "observationLaps": 2,
     "observationTrailingLogo": true,
     "sscLaps": 2,
-    "sscFoot": "source"
+    "sscFoot": "off"
   },
   "news": {
     "badge": "新着情報",
@@ -94,16 +94,16 @@
     "urls": ["./assets/sites/AC-0006/news.json"],
     "cacheKey": "AC-0006-news"
   },
-  "contentOrder": [ "warning", "typhoon", "clock", "observation", "ssc", "rain-radar", "lightning", "wbgt", "forecast", "wbgt-i18n"],
+  "contentOrder": [ "warning", "typhoon", "observation", "ssc", "rain-radar", "lightning", "wbgt", "forecast", "wbgt-i18n"],
   "contents": {
-    "clock": { "on": true },
+    "clock": { "on": false },
     "observation": { "on": true },
     "weather": { "on": true },
     "temperature": { "on": true },
-    "rain": { "on": true },
-    "wind": { "on": true },
-    "humidity": { "on": true },
-    "pressure": { "on": true },
+    "rain": { "on": false },
+    "wind": { "on": false },
+    "humidity": { "on": false },
+    "pressure": { "on": false },
     "temp-range": { "on": true },
     "wbgt": { "on": true },
     "wbgt-i18n": { "on": true },
