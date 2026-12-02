@@ -1765,21 +1765,26 @@
             height: 128px;
         }
         #sceneSsc.ssc-no-foot .ssc-num {
-            font-size: 56px;
+            font-size: 62px;
         }
         #sceneSsc.ssc-no-foot .ssc-unit {
-            font-size: 24px;
+            font-size: 26px;
         }
         #sceneSsc.ssc-no-foot .ssc-bar-label {
             font-size: 22px;
         }
-        /* 数値＋単位を128px面の左右中央に固定する */
+        /* 見出し32 + 本体96。数値は本体の上下中央 */
         #sceneSsc.ssc-no-foot .s2-body {
             width: 128px;
             max-width: 128px;
+            height: 96px;
+            max-height: 96px;
             padding: 0;
             justify-content: center;
             align-items: center;
+        }
+        #sceneSsc.ssc-no-foot .ssc-panel .col-bg-body {
+            height: 96px;
         }
         #sceneSsc.ssc-no-foot .s2-val {
             width: 100%;
@@ -16256,11 +16261,11 @@
             wrap.style.maxWidth = 'none';
             wrap.style.overflow = 'visible';
             fitNumUnitInBox_(wrap, num, unit, noFoot ? {
-                maxW: 112,
-                maxH: 78,
-                minSz: 28,
-                maxSz: 56,
-                unitMin: 16,
+                maxW: 120,
+                maxH: 88,
+                minSz: 32,
+                maxSz: 62,
+                unitMin: 18,
                 unitRatio: 0.42
             } : {
                 maxW: 100,
