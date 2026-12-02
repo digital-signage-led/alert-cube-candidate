@@ -1,6 +1,6 @@
-/* ŒÅ’è‘fŞƒLƒƒƒbƒVƒ…BHTML‚Íƒlƒbƒg—DæA?v= •t‚«‚ÍƒLƒƒƒbƒVƒ…—Dæ
-   –‘OƒLƒƒƒbƒVƒ…‚Í‘SˆÄŒ‹¤’Ê‚ÌƒR[ƒh‚¾‚¯BˆÄŒ‚²‚Æ‚ÌƒƒSEİ’è‚ÍA‚»‚ÌˆÄŒ‚ğŠJ‚¢‚½‚Æ‚«‚É1‰ñ‚¾‚¯•Û‘¶‚·‚é */
-var CACHE_NAME = 'alert-cube-sites-20261202-ac0006-layout';
+/* ï¿½Å’ï¿½fï¿½ŞƒLï¿½ï¿½ï¿½bï¿½Vï¿½ï¿½ï¿½BHTMLï¿½Íƒlï¿½bï¿½gï¿½Dï¿½ï¿½A?v= ï¿½tï¿½ï¿½ï¿½ÍƒLï¿½ï¿½ï¿½bï¿½Vï¿½ï¿½ï¿½Dï¿½ï¿½
+   ï¿½ï¿½ï¿½Oï¿½Lï¿½ï¿½ï¿½bï¿½Vï¿½ï¿½ï¿½Í‘Sï¿½ÄŒï¿½ï¿½ï¿½ï¿½Ê‚ÌƒRï¿½[ï¿½hï¿½ï¿½ï¿½ï¿½ï¿½Bï¿½ÄŒï¿½ï¿½ï¿½ï¿½Æ‚Ìƒï¿½ï¿½Sï¿½Eï¿½İ’ï¿½ÍAï¿½ï¿½ï¿½ÌˆÄŒï¿½ï¿½ï¿½ï¿½Jï¿½ï¿½ï¿½ï¿½ï¿½Æ‚ï¿½ï¿½ï¿½1ï¿½ñ‚¾‚ï¿½ï¿½Û‘ï¿½ï¿½ï¿½ï¿½ï¿½ */
+var CACHE_NAME = 'alert-cube-sites-20261202-ac0006-ssc-size';
 var PRECACHE = [
   './config/site-config.js?v=20260921-suminoe',
   './safety/version.js?v=20260921-suminoe',
@@ -52,7 +52,7 @@ self.addEventListener('install', function (event) {
 self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
-      /* ‰‚ß‚Ä‚Ì“o˜^‚Å‚Í“Ç‚İ’¼‚³‚È‚¢iŠJ‚¢‚½’¼Œã‚ÌÄ“Ç‚İ‚İ‚Å•\¦‚ª‹ó‚É‚È‚é‚Ì‚ğ–h‚®jB”Å‚ÌXV‚¾‚¯“Ç‚İ’¼‚· */
+      /* ï¿½ï¿½ï¿½ß‚Ä‚Ì“oï¿½^ï¿½Å‚Í“Ç‚İ’ï¿½ï¿½ï¿½ï¿½È‚ï¿½ï¿½iï¿½Jï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÌÄ“Ç‚İï¿½ï¿½İ‚Å•\ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É‚È‚ï¿½Ì‚ï¿½hï¿½ï¿½ï¿½jï¿½Bï¿½Å‚ÌXï¿½Vï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç‚İ’ï¿½ï¿½ï¿½ */
       var isUpdate = keys.some(function (key) { return key !== CACHE_NAME && key.indexOf('alert-cube-') === 0; });
       return Promise.all(keys.map(function (key) {
         if (key !== CACHE_NAME) return caches.delete(key);

@@ -1764,13 +1764,13 @@
         #sceneSsc.ssc-no-foot .ssc-panel .col-bg-layer {
             height: 128px;
         }
-        html.site-ac-0006 #sceneSsc .ssc-num {
+        #sceneSsc.ssc-no-foot .ssc-num {
             font-size: 56px;
         }
-        html.site-ac-0006 #sceneSsc .ssc-unit {
+        #sceneSsc.ssc-no-foot .ssc-unit {
             font-size: 24px;
         }
-        html.site-ac-0006 #sceneSsc .ssc-bar-label {
+        #sceneSsc.ssc-no-foot .ssc-bar-label {
             font-size: 22px;
         }
         #sceneSsc .ssc-logo-panel {
@@ -4461,6 +4461,7 @@
         if (!query.get('warnCity') && jma.warnCity) JMA_WARN_CITY = jma.warnCity;
         applySolidTheme_();
         document.documentElement.classList.toggle('site-ac-0005', String(c.projectId || '') === 'AC-0005');
+        document.documentElement.classList.toggle('site-ac-0006', String(c.projectId || '') === 'AC-0006');
         document.documentElement.classList.toggle('site-ac-0007', String(c.projectId || '') === 'AC-0007');
         document.documentElement.classList.toggle('site-ac-0009', String(c.projectId || '') === 'AC-0009');
         document.documentElement.classList.toggle('site-ac-0010', String(c.projectId || '') === 'AC-0010');
