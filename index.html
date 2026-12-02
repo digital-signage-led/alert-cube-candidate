@@ -1765,7 +1765,7 @@
             height: 128px;
         }
         #sceneSsc.ssc-no-foot .ssc-num {
-            font-size: 72px;
+            font-size: 56px;
             line-height: 1;
         }
         #sceneSsc.ssc-no-foot .ssc-unit {
@@ -1773,7 +1773,7 @@
             right: 6px;
             bottom: 4px;
             z-index: 2;
-            font-size: 22px;
+            font-size: 20px;
             line-height: 1;
         }
         #sceneSsc.ssc-no-foot .ssc-bar-label {
@@ -16260,6 +16260,17 @@
     /** 騒音・振動の数値と dB を、128px面の内側に収める */
     function fitSscNumbers_() {
         const noFoot = !!(sceneSsc && sceneSsc.classList.contains('ssc-no-foot'));
+        /* 下帯なし面は、桁ごとの自動縮小を止め、全パネル同サイズにする */
+        if (noFoot) {
+            document.querySelectorAll('#sceneSsc .s2-val').forEach(function (wrap) {
+                const num = wrap.querySelector('.ssc-num');
+                const unit = wrap.querySelector('.ssc-unit');
+                if (!num || num.classList.contains('ssc-pending')) return;
+                num.style.fontSize = '56px';
+                if (unit) unit.style.fontSize = '20px';
+            });
+            return;
+        }
         document.querySelectorAll('#sceneSsc .s2-val').forEach(function (wrap) {
             const num = wrap.querySelector('.ssc-num');
             const unit = wrap.querySelector('.ssc-unit');
@@ -16268,14 +16279,7 @@
             const prevOv = wrap.style.overflow;
             wrap.style.maxWidth = 'none';
             wrap.style.overflow = 'visible';
-            fitNumUnitInBox_(wrap, num, noFoot ? null : unit, noFoot ? {
-                maxW: 118,
-                maxH: 78,
-                minSz: 48,
-                maxSz: 72,
-                unitMin: 20,
-                unitRatio: 0.30
-            } : {
+            fitNumUnitInBox_(wrap, num, unit, {
                 maxW: 100,
                 maxH: 52,
                 minSz: 22,
@@ -16285,7 +16289,6 @@
             });
             wrap.style.maxWidth = prevMax;
             wrap.style.overflow = prevOv;
-            if (noFoot && unit) unit.style.fontSize = '22px';
         });
         if (document.fonts && document.fonts.ready && !fitSscNumbers_.armed) {
             fitSscNumbers_.armed = true;
