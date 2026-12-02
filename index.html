@@ -15,6 +15,8 @@
     <script src="./contents/progress/index.js?v=20261005-progress-sheet"></script>
     <script src="./contents/rain-radar/prefectures.js?v=20261005-rain-radar14"></script>
     <script src="./contents/rain-radar/index.js?v=20261116-coast-map"></script>
+    <script src="./contents/lightning/jma.js?v=20261009-lightning1"></script>
+    <script src="./contents/lightning/index.js?v=20261020-lightning-caption"></script>
     <script src="./contents/ssc/index.js?v=20261110-densho-vib"></script>
     <script src="./contents/eew/evaluate.js?v=20260929-eew1"></script>
     <script src="./contents/hazard/evaluate.js?v=20260929-eew1"></script>
@@ -1951,6 +1953,12 @@
         #sceneRainRadar .rr-faces { width: 512px; height: 128px; display: flex; flex-direction: row; }
         #sceneRainRadar .rr-face { width: 128px; height: 128px; flex: 0 0 128px; overflow: hidden; }
         #sceneRainRadar .rr-canvas { display: block; width: 128px; height: 128px; }
+        #sceneLightning { width: 512px; height: 128px; overflow: hidden; background: #071422; }
+        #sceneLightning.active { display: block; }
+        #sceneLightning .ln-clip { height: 128px; overflow: hidden; }
+        #sceneLightning .ln-track { display: flex; flex-direction: row; height: 128px; transition: transform 0.4s ease; }
+        #sceneLightning .ln-face { width: 128px; height: 128px; flex: 0 0 128px; overflow: hidden; }
+        #sceneLightning .ln-map, #sceneLightning .ln-icon { display: block; width: 128px; height: 128px; }
         .pr-shell { width: 512px; height: 128px; display: flex; flex-direction: column; }
         .pr-top, .pr-foot {
             height: 32px; flex: 0 0 32px; background: #06284A; color: #ffffff;
@@ -3826,6 +3834,7 @@
     </div>
     <div class="scene" id="sceneProgress"></div>
     <div class="scene" id="sceneRainRadar"></div>
+    <div class="scene" id="sceneLightning"></div>
     <div class="scene" id="sceneLogo">
         <div class="logo-face-scroll-wrap">
             <div class="logo-face-track" id="logo-face-track">
@@ -4700,7 +4709,7 @@
         s1: 'シーン1', s2: 'シーン2', s4: 'シーン3', s5: 'シーン4', s3: 'シーン5',
         schedule: '工程表', greeting: '近隣挨拶',
         news: 'ニュース', boards: '告知ボード', logo: 'スクローリングロゴ', progress: '工事進捗',
-        'rain-radar': '雨雲レーダー', 'short-forecast': '短時間予報', ssc: 'シーン3 騒音・振動',
+        'rain-radar': '雨雲レーダー', lightning: '雷接近情報', 'short-forecast': '短時間予報', ssc: 'シーン3 騒音・振動',
         icing: '凍結注意', hazard: '地震',
         alert: '熱中症アラート', rainwarn: '大雨警報', typhoon: '防災情報・台風'
     };
@@ -5833,6 +5842,7 @@
     const sceneBoards = document.getElementById('sceneBoards');
     const sceneProgress = document.getElementById('sceneProgress');
     const sceneRainRadar = document.getElementById('sceneRainRadar');
+    const sceneLightning = document.getElementById('sceneLightning');
     const boardsTrack = document.getElementById('boards-track');
     const sceneSchedule = document.getElementById('sceneSchedule');
     const schTrack = document.getElementById('sch-track');
@@ -5845,7 +5855,7 @@
     const sscConveyor = document.getElementById('ssc-conveyor');
     const sscMetaTrack = document.getElementById('ssc-meta-track');
     const logoRotator = document.getElementById('logo-rotator');
-    const ALL_SCENES_ = [s1, s2, s3, s4, s5, sceneShort, sceneSsc, sceneLogo, sceneNews, sceneBoards, sceneProgress, sceneRainRadar, sceneSchedule, sceneGreeting, sceneAlert, sceneRainWarn, sceneWarn, sceneTyphoon];
+    const ALL_SCENES_ = [s1, s2, s3, s4, s5, sceneShort, sceneSsc, sceneLogo, sceneNews, sceneBoards, sceneProgress, sceneRainRadar, sceneLightning, sceneSchedule, sceneGreeting, sceneAlert, sceneRainWarn, sceneWarn, sceneTyphoon];
 
     /** ロゴパネル: 現在の WBGT 段階色に同期 */
     function applySignageLogoPanel_() {
@@ -9614,6 +9624,10 @@
     let progressPlayGen_ = 0;
     let rainRadarTimer_ = 0;
     let rainRadarGen_ = 0;
+    let lightningTimer_ = 0;
+    let lightningGen_ = 0;
+    let lightningReadyPlan_ = null;
+    let lightningPending_ = null;
     let boardsCanvasTimerId_ = null;
     let boardsHoldTimerId_ = null;
     let boardsWalkTimerId_ = null;
@@ -10039,6 +10053,7 @@
         if (sceneBoardsAnimId) { cancelAnimationFrame(sceneBoardsAnimId); sceneBoardsAnimId = null; }
         if (progressAnimId) { cancelAnimationFrame(progressAnimId); progressAnimId = null; }
         if (rainRadarTimer_) { clearTimeout(rainRadarTimer_); rainRadarTimer_ = 0; rainRadarGen_ += 1; }
+        if (lightningTimer_) { clearTimeout(lightningTimer_); lightningTimer_ = 0; lightningGen_ += 1; }
         if (scene5HoldTimerId) { clearTimeout(scene5HoldTimerId); scene5HoldTimerId = null; }
         if (sceneScheduleAnimId) { cancelAnimationFrame(sceneScheduleAnimId); sceneScheduleAnimId = null; }
         if (sceneScheduleHoldTimerId) { clearTimeout(sceneScheduleHoldTimerId); sceneScheduleHoldTimerId = null; }
@@ -13150,7 +13165,7 @@
     }
     function sceneDisplayMode(el) {
         if (!el) return 'block';
-        if (el.id === 'scene2' || el.id === 'scene4' || el.id === 'scene5' || el.id === 'sceneShort' || el.id === 'sceneSsc' || el.id === 'sceneLogo' || el.id === 'sceneNews' || el.id === 'sceneBoards' || el.id === 'sceneProgress' || el.id === 'sceneRainRadar' || el.id === 'sceneSchedule' || el.id === 'sceneGreeting' || el.id === 'sceneAlert' || el.id === 'sceneRainWarn' || el.id === 'sceneWarn' || el.id === 'sceneTyphoon') return 'block';
+        if (el.id === 'scene2' || el.id === 'scene4' || el.id === 'scene5' || el.id === 'sceneShort' || el.id === 'sceneSsc' || el.id === 'sceneLogo' || el.id === 'sceneNews' || el.id === 'sceneBoards' || el.id === 'sceneProgress' || el.id === 'sceneRainRadar' || el.id === 'sceneLightning' || el.id === 'sceneSchedule' || el.id === 'sceneGreeting' || el.id === 'sceneAlert' || el.id === 'sceneRainWarn' || el.id === 'sceneWarn' || el.id === 'sceneTyphoon') return 'block';
         if (el.id === 'scene1' || el.id === 'scene3') return 'block';
         return 'flex';
     }
@@ -14365,12 +14380,19 @@
             startRainRadarOrSkip_();
             return;
         }
+        gotoLightningOrNext_();
+    }
+    function gotoLightningOrNext_() {
+        if (contentOn_('lightning') && sceneLightning) {
+            startLightningOrSkip_();
+            return;
+        }
         gotoAfterScene3Tail_();
     }
     function finishRainRadar_() {
         if (demoOnlyLoop_('rain-radar', playSceneRainRadar)) return;
         if (playlistHandoff_()) return;
-        gotoAfterScene3Tail_();
+        gotoLightningOrNext_();
     }
     function isScheduleEnabled_() {
         const cfg = (siteCfg_() && siteCfg_().schedule) || {};
@@ -15934,6 +15956,7 @@
                 case 'boards': showOnlyScene_(sceneBoards, playSceneBoards); break;
                 case 'progress': showOnlyScene_(sceneProgress, playSceneProgress); break;
                 case 'rain-radar': showOnlyScene_(sceneRainRadar, playSceneRainRadar); break;
+                case 'lightning': showOnlyScene_(sceneLightning, playSceneLightning); break;
                 case 'logo': showOnlyScene_(sceneLogo, playSceneLogoScroll); break;
                 case 'icing': showOnlyScene_(sceneLogo, function () {
                     playSceneLogoScroll({ id: 'icing', cfg: (siteCfg_() && siteCfg_().icingScroll) || {} });
@@ -16723,6 +16746,10 @@
                 if (!contentOn_('rain-radar') || !sceneRainRadar) { advanceContentOrder_(); break; }
                 startRainRadarOrSkip_();
                 break;
+            case 'lightning':
+                if ((!contentOn_('lightning') && DEMO_ONLY !== 'lightning') || !sceneLightning) { advanceContentOrder_(); break; }
+                startLightningOrSkip_();
+                break;
             case 'hazard': {
                 if (!contentOn_('hazard') || String((siteCfg_() && siteCfg_().status) || '') !== 'demo' || !window.AlertCubeHazard || typeof window.AlertCubeHazard.playDemo !== 'function') {
                     advanceContentOrder_();
@@ -17196,6 +17223,168 @@
         }
         startRainRadarOrSkip_();
     }
+    function skipLightningScene_() {
+        lightningReadyPlan_ = null;
+        lightningPending_ = null;
+        if (DEMO_ONLY === 'lightning') return;
+        if (useContentOrder_() && !DEMO_ONLY) advanceContentOrder_();
+        else gotoAfterScene3Tail_();
+    }
+    /* 全案件同じ。現場の範囲に雷が写っているときだけ出し、終わったら次へ進む。 */
+    function startLightningOrSkip_() {
+        const api = window.AlertCubeLightning;
+        if ((!contentOn_('lightning') && DEMO_ONLY !== 'lightning') || !sceneLightning || !api) {
+            skipLightningScene_();
+            return;
+        }
+        if (DEMO_ONLY === 'lightning') {
+            transitionToScene(sceneLightning, playSceneLightning);
+            return;
+        }
+        api.prepare(siteCfg_(), Date.now()).then(function (plan) {
+            if (!plan || !plan.frames || !plan.frames.length) {
+                skipLightningScene_();
+                return;
+            }
+            return api.viewHasThunder(plan).then(function (approaching) {
+                if (!approaching) {
+                    skipLightningScene_();
+                    return;
+                }
+                lightningReadyPlan_ = plan;
+                transitionToScene(sceneLightning, playSceneLightning);
+            });
+        }).catch(function () {
+            skipLightningScene_();
+        });
+    }
+    function finishLightning_() {
+        lightningPending_ = null;
+        if (demoOnlyLoop_('lightning', playSceneLightning)) return;
+        if (playlistHandoff_()) return;
+        gotoAfterScene3Tail_();
+    }
+    function playSceneLightning() {
+        lightningGen_ += 1;
+        const gen = lightningGen_;
+        if (lightningTimer_) { clearTimeout(lightningTimer_); lightningTimer_ = 0; }
+        lightningPending_ = null;
+        const ready = lightningReadyPlan_;
+        lightningReadyPlan_ = null;
+        const api = window.AlertCubeLightning;
+        if ((!contentOn_('lightning') && DEMO_ONLY !== 'lightning') || !sceneLightning || !api) {
+            if (DEMO_ONLY === 'lightning') return;
+            if (useContentOrder_() && !DEMO_ONLY) advanceContentOrder_();
+            else gotoAfterScene3Tail_();
+            return;
+        }
+        const site = siteCfg_();
+        const cfg = api.configOf(site);
+        function adopt(next, current) {
+            if (!next || next.demo) return current;
+            if (!current || current.demo || !current.issuedAt || next.issuedAt > current.issuedAt) return next;
+            return current;
+        }
+        function remember(next) {
+            if (gen !== lightningGen_ || !next || next.demo) return;
+            lightningPending_ = adopt(next, lightningPending_);
+        }
+        function run(plan) {
+            if (gen !== lightningGen_) return;
+            if (!plan || !plan.frames || !plan.frames.length) {
+                if (DEMO_ONLY === 'lightning') { run(api.demoPlan(site)); return; }
+                if (cfg.fallbackMode === 'unavailable') {
+                    markPlaylistHeld_();
+                    sceneLightning.innerHTML = api.shellHtml(cfg.faces, 1);
+                    api.drawIcons(sceneLightning.querySelectorAll('.ln-icon'));
+                    api.drawMaps(sceneLightning.querySelectorAll('.ln-map'), null, 0);
+                    lightningTimer_ = setTimeout(function () {
+                        lightningTimer_ = 0;
+                        if (gen !== lightningGen_) return;
+                        finishLightning_();
+                    }, 4000);
+                    return;
+                }
+                if (DEMO_ONLY === 'lightning') return;
+                if (useContentOrder_() && !DEMO_ONLY) advanceContentOrder_();
+                else gotoAfterScene3Tail_();
+                return;
+            }
+            markPlaylistHeld_();
+            sceneLightning.innerHTML = api.shellHtml(cfg.faces, cfg.cycleCount);
+            const track = sceneLightning.querySelector('.ln-track');
+            const maps = sceneLightning.querySelectorAll('.ln-map');
+            api.drawIcons(sceneLightning.querySelectorAll('.ln-icon'));
+            api.preload(plan);
+            let cycle = 0;
+            let index = 0;
+            function pullPending() {
+                if (!lightningPending_) return;
+                const next = adopt(lightningPending_, plan);
+                lightningPending_ = null;
+                if (next !== plan) {
+                    plan = next;
+                    api.preload(plan);
+                }
+            }
+            function show() {
+                if (gen !== lightningGen_) return;
+                api.drawMaps(maps, plan, index).then(function () {
+                    if (gen !== lightningGen_) return;
+                    lightningTimer_ = setTimeout(function () {
+                        lightningTimer_ = 0;
+                        if (gen !== lightningGen_) return;
+                        index += 1;
+                        if (index < plan.frames.length) { show(); return; }
+                        cycle += 1;
+                        if (cycle >= cfg.cycleCount) {
+                            if (DEMO_ONLY === 'lightning') {
+                                cycle = 0;
+                                index = 0;
+                                if (track) track.style.transform = 'translateX(0px)';
+                                pullPending();
+                                show();
+                                return;
+                            }
+                            runAfterSceneEndHold_(function () {
+                                if (gen !== lightningGen_) return;
+                                finishLightning_();
+                            });
+                            return;
+                        }
+                        shift();
+                    }, api.frameMs(cfg));
+                });
+            }
+            function shift() {
+                api.prepare(site, Date.now()).then(remember);
+                if (track) track.style.transform = 'translateX(' + (-cycle * api.SHIFT_PX) + 'px)';
+                index = 0;
+                pullPending();
+                show();
+            }
+            whenSceneSlideSettled_(function () {
+                if (gen !== lightningGen_) return;
+                show();
+            });
+        }
+        if (ready) {
+            run(ready);
+            return;
+        }
+        api.prepare(site, Date.now()).then(function (plan) {
+            if (gen !== lightningGen_) return;
+            if (!plan && DEMO_ONLY === 'lightning') {
+                run(api.demoPlan(site));
+                return;
+            }
+            run(plan);
+        }).catch(function () {
+            if (gen !== lightningGen_) return;
+            run(DEMO_ONLY === 'lightning' ? api.demoPlan(site) : null);
+        });
+    }
+
     function playSceneProgress() {
         const gen = ++progressPlayGen_;
         if (progressAnimId) { cancelAnimationFrame(progressAnimId); progressAnimId = null; }

@@ -12,7 +12,7 @@ var path = require('path');
 
 var root = path.resolve(__dirname, '..');
 var HOLD_MS = 45 * 60 * 1000;
-var OUT = path.join(root, 'assets', 'demo', 'DM-0008', 'wxtech-latest.json');
+var SITES = ['DM-0008', 'DM-0007'];
 var UPSTREAM = 'https://wxtech.weathernews.com/api/v1/ss1wx/kakuho';
 
 function loadEnvFile() {
@@ -27,50 +27,65 @@ function loadEnvFile() {
 
 loadEnvFile();
 
-var site = JSON.parse(fs.readFileSync(path.join(root, 'demo', 'DM-0008.json'), 'utf8'));
-var lat = Number(site.latitude);
-var lon = Number(site.longitude);
 var key = process.env.WXTECH_API_KEY || '';
-if (!key || !Number.isFinite(lat) || !Number.isFinite(lon)) {
+if (!key) {
   console.log('[wxtech-snapshot] not configured');
   process.exit(1);
 }
 
-var target = UPSTREAM + '?lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lon);
-var req = https.request(target, {
-  method: 'GET',
-  family: 4,
-  timeout: 15000,
-  headers: { 'X-API-Key': key, 'Accept': 'application/json' }
-}, function (res) {
-  var chunks = [];
-  res.on('data', function (chunk) { chunks.push(chunk); });
-  res.on('end', function () {
-    var json = null;
-    try { json = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch (e) { json = null; }
-    var rows = json && json.wxdata && json.wxdata[0] && json.wxdata[0].data;
-    if (!json || res.statusCode !== 200 || (json.errors && json.errors.length) || !Array.isArray(rows)) {
-      console.log('[wxtech-snapshot] upstream', res.statusCode || 0);
-      process.exit(1);
-    }
-    var now = Date.now();
-    var body = {
-      ok: true,
-      fetchedAt: new Date(now).toISOString(),
-      freshUntil: new Date(now + HOLD_MS).toISOString(),
-      refreshMs: 600000,
-      refreshBasis: 'published',
-      wxdata: json.wxdata
-    };
-    fs.mkdirSync(path.dirname(OUT), { recursive: true });
-    fs.writeFileSync(OUT, JSON.stringify(body, null, 2) + '\n');
-    console.log('[wxtech-snapshot] slots', rows.length);
-    process.exit(0);
+function writeSite(id) {
+  var site = JSON.parse(fs.readFileSync(path.join(root, 'demo', id + '.json'), 'utf8'));
+  var lat = Number(site.latitude);
+  var lon = Number(site.longitude);
+  var out = path.join(root, 'assets', 'demo', id, 'wxtech-latest.json');
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+    return Promise.reject(new Error('coords'));
+  }
+  var target = UPSTREAM + '?lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lon);
+  return new Promise(function (resolve, reject) {
+    var req = https.request(target, {
+      method: 'GET',
+      family: 4,
+      timeout: 15000,
+      headers: { 'X-API-Key': key, 'Accept': 'application/json' }
+    }, function (res) {
+      var chunks = [];
+      res.on('data', function (chunk) { chunks.push(chunk); });
+      res.on('end', function () {
+        var json = null;
+        try { json = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch (e) { json = null; }
+        var rows = json && json.wxdata && json.wxdata[0] && json.wxdata[0].data;
+        if (!json || res.statusCode !== 200 || (json.errors && json.errors.length) || !Array.isArray(rows)) {
+          console.log('[wxtech-snapshot]', id, res.statusCode || 0);
+          reject(new Error('upstream'));
+          return;
+        }
+        var now = Date.now();
+        var body = {
+          ok: true,
+          fetchedAt: new Date(now).toISOString(),
+          freshUntil: new Date(now + HOLD_MS).toISOString(),
+          refreshMs: 600000,
+          refreshBasis: 'published',
+          wxdata: json.wxdata
+        };
+        fs.mkdirSync(path.dirname(out), { recursive: true });
+        fs.writeFileSync(out, JSON.stringify(body, null, 2) + '\n');
+        console.log('[wxtech-snapshot]', id, 'slots', rows.length);
+        resolve();
+      });
+    });
+    req.on('timeout', function () { req.destroy(); });
+    req.on('error', function () {
+      console.log('[wxtech-snapshot]', id, 'upstream failed');
+      reject(new Error('network'));
+    });
+    req.end();
   });
-});
-req.on('timeout', function () { req.destroy(); });
-req.on('error', function () {
-  console.log('[wxtech-snapshot] upstream failed');
+}
+
+Promise.all(SITES.map(writeSite)).then(function () {
+  process.exit(0);
+}).catch(function () {
   process.exit(1);
 });
-req.end();
