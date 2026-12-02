@@ -1,6 +1,6 @@
-/* å›ºå®šç´ æã‚­ãƒ£ãƒƒã‚·ãƒ¥ã€‚HTMLã¯ãƒãƒƒãƒˆå„ªå…ˆã€?v= ä»˜ãã¯ã‚­ãƒ£ãƒƒã‚·ãƒ¥å„ªå…ˆ
-   äº‹å‰ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã¯å…¨æ¡ˆä»¶å…±é€šã®ã‚³ãƒ¼ãƒ‰ã ã‘ã€‚æ¡ˆä»¶ã”ã¨ã®ãƒ­ã‚´ãƒ»è¨­å®šã¯ã€ãã®æ¡ˆä»¶ã‚’é–‹ã„ãŸã¨ãã«1å›ã ã‘ä¿å­˜ã™ã‚‹ */
-var CACHE_NAME = 'alert-cube-sites-20261201-weather-icon-ready';
+/* ŒÅ’è‘fŞƒLƒƒƒbƒVƒ…BHTML‚Íƒlƒbƒg—DæA?v= •t‚«‚ÍƒLƒƒƒbƒVƒ…—Dæ
+   –‘OƒLƒƒƒbƒVƒ…‚Í‘SˆÄŒ‹¤’Ê‚ÌƒR[ƒh‚¾‚¯BˆÄŒ‚²‚Æ‚ÌƒƒSEİ’è‚ÍA‚»‚ÌˆÄŒ‚ğŠJ‚¢‚½‚Æ‚«‚É1‰ñ‚¾‚¯•Û‘¶‚·‚é */
+var CACHE_NAME = 'alert-cube-sites-20261202-ac0006-layout';
 var PRECACHE = [
   './config/site-config.js?v=20260921-suminoe',
   './safety/version.js?v=20260921-suminoe',
@@ -52,7 +52,7 @@ self.addEventListener('install', function (event) {
 self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
-      /* åˆã‚ã¦ã®ç™»éŒ²ã§ã¯èª­ã¿ç›´ã•ãªã„ï¼ˆé–‹ã„ãŸç›´å¾Œã®å†èª­ã¿è¾¼ã¿ã§è¡¨ç¤ºãŒç©ºã«ãªã‚‹ã®ã‚’é˜²ãï¼‰ã€‚ç‰ˆã®æ›´æ–°æ™‚ã ã‘èª­ã¿ç›´ã™ */
+      /* ‰‚ß‚Ä‚Ì“o˜^‚Å‚Í“Ç‚İ’¼‚³‚È‚¢iŠJ‚¢‚½’¼Œã‚ÌÄ“Ç‚İ‚İ‚Å•\¦‚ª‹ó‚É‚È‚é‚Ì‚ğ–h‚®jB”Å‚ÌXV‚¾‚¯“Ç‚İ’¼‚· */
       var isUpdate = keys.some(function (key) { return key !== CACHE_NAME && key.indexOf('alert-cube-') === 0; });
       return Promise.all(keys.map(function (key) {
         if (key !== CACHE_NAME) return caches.delete(key);
