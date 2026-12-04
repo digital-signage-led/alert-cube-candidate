@@ -16683,6 +16683,27 @@
         const n = Number(lastAmedasTempC_);
         return Number.isFinite(n) ? n : null;
     }
+    function icingScrollLimitC_() {
+        const n = Number(siteCfg_() && siteCfg_().icingScroll && siteCfg_().icingScroll.showBelowC);
+        return Number.isFinite(n) ? n : null;
+    }
+    /* 本番の凍結注意は、アメダスが showBelowC 以下のときだけ。未設定は気温を見ない。 */
+    function icingContentDue_() {
+        const limit = icingScrollLimitC_();
+        if (limit == null) return true;
+        if (String((siteCfg_() && siteCfg_().status) || '') === 'demo') return true;
+        const temp = observedTempC_();
+        return temp != null && temp <= limit;
+    }
+    function playIcingContentOrSkip_() {
+        if (!icingContentDue_()) {
+            advanceContentOrder_();
+            return;
+        }
+        transitionToScene(sceneLogo, function () {
+            playSceneLogoScroll({ id: 'icing', cfg: (siteCfg_() && siteCfg_().icingScroll) || {} });
+        });
+    }
     /* デモは気温にかかわらず凍結を流す。本番はアメダスが showBelowC 未満のときだけ。 */
     function icingDue_() {
         const limit = icingLimitC_();
@@ -16773,11 +16794,22 @@
                 window.AlertCubeHazard.playDemo('earthquake', function () { advanceContentOrder_(); });
                 break;
             }
-            case 'icing':
-                transitionToScene(sceneLogo, function () {
-                    playSceneLogoScroll({ id: 'icing', cfg: (siteCfg_() && siteCfg_().icingScroll) || {} });
-                });
+            case 'icing': {
+                if (icingScrollLimitC_() == null || observedTempC_() != null) {
+                    playIcingContentOrSkip_();
+                    break;
+                }
+                const gate = icingGateGen_;
+                const started = Date.now();
+                const wait = setInterval(function () {
+                    if (gate !== icingGateGen_) { clearInterval(wait); return; }
+                    if (observedTempC_() == null && Date.now() - started < 8000) return;
+                    clearInterval(wait);
+                    if (gate !== icingGateGen_) return;
+                    playIcingContentOrSkip_();
+                }, 200);
                 break;
+            }
             case 'logo-scroll': {
                 if (icingLimitC_() == null || icingDue_() || observedTempC_() != null) {
                     playIcingOrSkip_();
