@@ -1,6 +1,6 @@
 /* �Œ�f�ރL���b�V���BHTML�̓l�b�g�D��A?v= �t���̓L���b�V���D��
    ���O�L���b�V���͑S�Č����ʂ̃R�[�h�����B�Č����Ƃ̃��S�E�ݒ�́A���̈Č����J�����Ƃ���1�񂾂��ۑ����� */
-var CACHE_NAME = 'alert-cube-sites-20261207-wxalias';
+var CACHE_NAME = 'alert-cube-sites-20261207-jmasvg';
 var PRECACHE = [
   './config/site-config.js?v=20260921-suminoe',
   './safety/version.js?v=20260921-suminoe',
