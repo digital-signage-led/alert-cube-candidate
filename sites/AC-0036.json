@@ -10,7 +10,7 @@
   "location": "愛知県一宮市",
   "latitude": 35.303887,
   "longitude": 136.802918,
-  "memo": "4面512×128。小牧のAC-0008とは別案件。右端固定ロゴなし。時刻下の白帯は淺沼組の横ロゴ。気象観測・WBGT・4日間予報・多言語の末尾は淺沼組マーク。地点名「一宮市」。地図は一宮市役所（本町）付近。現場の番地は未指定。一宮市に気温まで取れるアメダスはなく、WBGT・AMeDAS・予報気温は名古屋51106。予報は愛知県西部230010。警報は愛知県230000、一宮市2320300。熱中症アラートは出さない。ニュースは出さない。週間工程は出さない。時刻・気象観測・雨雲レーダー・暑さ指数・4日間予報・多言語は1周。注意報・警報と台風は発表中だけ2周。近隣の挨拶は共通ポスターを2周、時刻のあと。",
+  "memo": "4面512×128。小牧のAC-0008とは別案件。右端固定ロゴなし。時刻下の白帯は淺沼組の横ロゴ。気象観測・WBGT・4日間予報・多言語の末尾は淺沼組マーク。地点名「一宮市」。地図は一宮市役所（本町）付近。現場の番地は未指定。一宮市に気温まで取れるアメダスはなく、WBGT・AMeDAS・予報気温は名古屋51106。予報は愛知県西部230010。警報は愛知県230000、一宮市2320300。熱中症アラートは出さない。ニュースは出さない。週間工程は出さない。時刻・気象観測・雨雲レーダー・暑さ指数・4日間予報・多言語は1周。注意報・警報と台風は発表中だけ2周。近隣の挨拶は共通ポスターを2周、時刻のあと。凍結注意は再生の最後。名古屋の気温が3度以下のときだけ、4面を1周、凍・結・注・意を1秒ずつ、帯を2周。",
   "ledger": [
     {
       "partner": "",
@@ -70,6 +70,36 @@
   "season": { "override": null },
   "updateSettings": { "refreshMs": 60000 },
   "schedule": { "enabled": false, "weekStartsOn": 1, "items": [] },
+  "icingScroll": {
+    "laps": 1,
+    "background": "#000000",
+    "panelWidth": 512,
+    "showBelowC": 3,
+    "images": [
+      {
+        "src": "./assets/sites/AC-0000/icing/icing-four.png?v=1",
+        "alt": "凍結注意 車両徐行 スリップ注意 足元注意",
+        "panelWidth": 512,
+        "motion": "icing-quad",
+        "base": "./assets/sites/AC-0000/icing/icing-four-base.png?v=1",
+        "parts": [
+          { "src": "./assets/sites/AC-0000/icing/icing-part-freeze.png?v=1", "x": 18, "y": 14 },
+          { "src": "./assets/sites/AC-0000/icing/icing-part-car.gif?v=1", "x": 137, "y": 9, "anim": "car" },
+          { "src": "./assets/sites/AC-0000/icing/icing-part-slip.png?v=1", "x": 258, "y": 16 },
+          { "src": "./assets/sites/AC-0000/icing/icing-part-step.gif?v=1", "x": 393, "y": 9, "anim": "step" }
+        ]
+      },
+      {
+        "src": "./assets/sites/AC-0000/icing/icing-tiles.png?v=1",
+        "alt": "凍結注意",
+        "panelWidth": 512,
+        "motion": "face-switch",
+        "faces": 4,
+        "faceMs": 1000
+      },
+      { "src": "./assets/sites/AC-0000/icing/icing-banner.png?v=1", "alt": "凍結注意", "panelWidth": 512, "laps": 2 }
+    ]
+  },
   "greeting": {
     "enabled": true,
     "mode": "image",
@@ -92,7 +122,7 @@
     "observationTrailingLogo": true,
     "i18nTrailingLogo": true
   },
-  "contentOrder": [ "warning", "typhoon", "clock", "greeting", "observation", "rain-radar", "lightning", "wbgt", "forecast", "wbgt-i18n"],
+  "contentOrder": [ "warning", "typhoon", "clock", "greeting", "observation", "rain-radar", "lightning", "wbgt", "forecast", "wbgt-i18n", "icing"],
   "contents": {
     "clock": { "on": true },
     "observation": { "on": true },
@@ -112,6 +142,7 @@
     "typhoon": { "on": true },
     "rain-radar": { "on": true },
     "lightning": { "on": true },
+    "icing": { "on": true },
     "disaster": { "on": false },
     "heat": { "on": false },
     "schedule": { "on": false },
