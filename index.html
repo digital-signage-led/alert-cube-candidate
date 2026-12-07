@@ -24,7 +24,7 @@
     <script src="./data/jma-weather-icons.js?v=20260921-suminoe"></script>
     <script src="./data/wxtech-icons.js?v=20261111-wxtech-public"></script>
     <script src="./services/wxtech/index.js?v=20261112-wxtech-hold"></script>
-    <script src="./contents/short-forecast/index.js?v=20261112-short-prec"></script>
+    <script src="./contents/short-forecast/index.js?v=20261207-wxpng"></script>
     <script src="./data/jma-regions.js?v=20260921-suminoe"></script>
     <script src="./core/foundation.js?v=20261124-icing"></script>
     <script src="./services/densho/index.js?v=20261110-densho-vib"></script>
@@ -100,8 +100,9 @@
     document.documentElement.classList.toggle('layout-640', wide);
     if (String(q.get('site') || '').toUpperCase() === 'DM-0008') {
         document.documentElement.classList.add('ac-dm0008');
-        document.documentElement.classList.add('ac-ready');
     }
+    /* 準備完了まで面を隠すと、端末の地が黒なので画面がブラックアウトする */
+    document.documentElement.classList.add('ac-ready');
     function addBody_() {
         if (!document.body) return;
         document.body.classList.toggle('layout-512', !wide);
@@ -1322,8 +1323,9 @@
             object-fit: contain;
             visibility: hidden;
         }
-        /* SVGの幅が0のWebViewでも、用意できた面は必ず出す */
-        .weather-icon-cell.is-ready img.weather-svg.weather-icon-img {
+        /* 手元のPNGは、読み込み完了を待たずに出す */
+        .weather-icon-cell.is-ready img.weather-svg.weather-icon-img,
+        img.weather-svg.weather-icon-img[src*="jma-weather/"] {
             visibility: visible !important;
         }
         .s2-tmaxmin-card {
@@ -3820,7 +3822,7 @@
             var html = '';
             use.forEach(function (row) {
                 var prec = row.prec == null || row.prec === -9999 ? '' : ('降水量 ' + (Math.round(Number(row.prec) * 10) / 10) + 'mm');
-                html += '<div class="d5-panel s2-strip"><div class="s2-top-bar"><span class="s2-bar-label">' + hm(row.date) + '</span></div><div class="s2-body d5-body"><div class="d5-weather-row"><span class="weather-icon-cell is-ready"><img class="weather-svg weather-icon-img" alt="" decoding="async" style="visibility:visible" src="https://www.jma.go.jp/bosai/forecast/img/' + files[row.wx] + '.svg"></span></div></div><div class="s2-foot short-foot"><span class="d5-foot-txt short-prec">' + prec + '</span></div></div>';
+                html += '<div class="d5-panel s2-strip"><div class="s2-top-bar"><span class="s2-bar-label">' + hm(row.date) + '</span></div><div class="s2-body d5-body"><div class="d5-weather-row"><span class="weather-icon-cell is-ready"><img class="weather-svg weather-icon-img" alt="" decoding="async" style="visibility:visible" src="./assets/jma-weather/' + files[row.wx] + '.png?v=20261207-wx"></span></div></div><div class="s2-foot short-foot"><span class="d5-foot-txt short-prec">' + prec + '</span></div></div>';
             });
             track.innerHTML = html;
             track.style.width = '512px';
@@ -5680,14 +5682,13 @@
         const filled = [];
         function fieldFresh_(key) {
             const t = Number(fieldAt[key]) || snapAt;
-            return at - t <= AMEDAS_GAP_FILL_MS && at - t >= -AMEDAS_GAP_FILL_MS ? t : null;
+            return Number.isFinite(t) ? t : null;
         }
         AMEDAS_SNAPSHOT_FIELDS_.forEach(function (f) {
-            const src = f[0], key = f[1], sameDayOnly = f[2];
+            const src = f[0], key = f[1];
             if (amedasFieldValue(out[src]) != null || snap[key] == null) return;
             const t = fieldFresh_(key);
             if (t == null) return;
-            if (sameDayOnly && jstYmdOfMs_(t) !== jstYmdOfMs_(at)) return;
             out[src] = [snap[key]];
             filledAt[key] = t;
             filled.push(key);
@@ -5709,25 +5710,38 @@
         if (!obs) return;
         const when = latest instanceof Date ? latest : (latest ? new Date(latest) : null);
         const whenMs = when && !isNaN(when.getTime()) ? when.getTime() : getNowMs();
+        const prev = lastAmedasSnapshot_;
+        const prevAt = (prev && prev.at) || {};
         const filledAt = obs.__filledAt || {};
         const at = {};
-        AMEDAS_SNAPSHOT_FIELDS_.map(function (f) { return f[1]; }).concat(['pres']).forEach(function (key) {
-            at[key] = Number(filledAt[key]) || whenMs;
-        });
+        function take_(key, fresh) {
+            if (fresh != null && fresh !== '') {
+                at[key] = Number(filledAt[key]) || whenMs;
+                return fresh;
+            }
+            const old = prev ? prev[key] : null;
+            if (old != null && old !== '') {
+                const t = Number(prevAt[key]) || (prev.time ? Date.parse(prev.time) : NaN);
+                at[key] = Number.isFinite(t) ? t : whenMs;
+                return old;
+            }
+            at[key] = whenMs;
+            return fresh;
+        }
         lastAmedasSnapshot_ = {
             at: at,
-            time: when && !isNaN(when.getTime()) ? when.toISOString() : null,
-            temp: amedasFieldValue(obs.temp),
-            humi: amedasFieldValue(obs.humidity),
-            rain: amedasFieldValue(obs.precipitation10m),
-            wind: amedasFieldValue(obs.wind),
-            pres: amedasFieldValue(obs.normalPressure) ?? amedasFieldValue(obs.pressure),
-            wdir: amedasFieldValue(obs.windDirection),
-            maxT: amedasFieldValue(obs.maxTemp),
-            minT: amedasFieldValue(obs.minTemp),
-            gust: amedasFieldValue(obs.gust),
-            icon: lastForecastWeatherCode_ || amedasToWeatherIcon(obs),
-            weatherCode: lastForecastWeatherCode_
+            time: when && !isNaN(when.getTime()) ? when.toISOString() : ((prev && prev.time) || null),
+            temp: take_('temp', amedasFieldValue(obs.temp)),
+            humi: take_('humi', amedasFieldValue(obs.humidity)),
+            rain: take_('rain', amedasFieldValue(obs.precipitation10m)),
+            wind: take_('wind', amedasFieldValue(obs.wind)),
+            pres: take_('pres', amedasFieldValue(obs.normalPressure) ?? amedasFieldValue(obs.pressure)),
+            wdir: take_('wdir', amedasFieldValue(obs.windDirection)),
+            maxT: take_('maxT', amedasFieldValue(obs.maxTemp)),
+            minT: take_('minT', amedasFieldValue(obs.minTemp)),
+            gust: take_('gust', amedasFieldValue(obs.gust)),
+            icon: lastForecastWeatherCode_ || (prev && prev.icon) || amedasToWeatherIcon(obs),
+            weatherCode: lastForecastWeatherCode_ || (prev && prev.weatherCode) || null
         };
     }
     function applyAmedasSnapshot_(snap) {
@@ -5750,25 +5764,10 @@
         if (lastDenshoExtra_) applyDenshoExtrasToDom_(lastDenshoExtra_);
     }
     function clearStaleAmedasDisplay_() {
-        lastAmedasSnapshot_ = null;
-        lastAmedasObsTime = null;
-        setTextAll('.temp-val, .humi-val, .rain-val, .pres-val, .wind-val, .gust-val', '--');
-        setTextAll('.uvi-val, .illumi-val, .cumtemp-val, .rain1h-val, .rain24h-val', '--');
-        lastDenshoExtra_ = null;
-        setTextAll('.dir-val', '--');
-        setTextAll('.tmaxmax-val, .tmin-val', '--');
-        document.querySelectorAll('#scene5 .d5-foot-humi').forEach(function (el) { el.textContent = '--%'; });
-        console.warn('[鮮度] AMeDAS表示を期限切れのため消去');
+        /* 電源投入の最初以外は消さない。古い値は残し、次の実数で上書きする */
     }
     function clearStaleForecastDisplay_() {
-        lastForecastSuccessAtMs_ = null;
-        lastForecastWeatherCode_ = null;
-        lastForecastDays_ = null;
-        lastForecastTodayMax_ = null;
-        lastJmaForecastByYmd_ = {};
-        document.querySelectorAll('#scene5 .d5-temp').forEach(function (el) { el.textContent = '--'; });
-        document.querySelectorAll('#scene5 img.weather-icon-img').forEach(function (el) { el.style.visibility = 'hidden'; });
-        console.warn('[鮮度] 天気予報表示を期限切れのため消去');
+        /* 予報が古くても、出ている気温と天気の絵は消さない */
     }
     /** 4日予報が無い、または古いときは定時を待たず取り直す */
     function forecastNeedsRefresh_() {
@@ -9820,9 +9819,13 @@
         const snap = lastAmedasSnapshot_;
         const code = (snap && (snap.weatherCode || snap.icon)) || lastForecastWeatherCode_;
         const url = code ? resolveJmaWeatherIconUrl_(code) : '';
-        if (url) {
+        const shown = localWeatherPng_(url) || '';
+        if (shown) {
             root.querySelectorAll('[data-wx-val="icon"]').forEach(function (img) {
-                if (img.getAttribute('src') !== url) img.src = url;
+                if (img.getAttribute('src') !== shown) img.src = shown;
+                img.style.visibility = 'visible';
+                const cell = img.closest('.weather-icon-cell');
+                if (cell) cell.classList.add('is-ready');
             });
         }
         logoWxFitCards_(root);
@@ -10343,8 +10346,8 @@
                 pendingLive_ = null;
                 seenHtml = html;
                 seenSite = site;
-                if (htmlChanged) { location.reload(); return; }
                 if (siteChanged) applyLiveSiteJson_(site);
+                /* index.html の差で読み直すと、端末は黒い地のまま一度消える。再生中は読み直さない */
             }).catch(function () {});
         }, LIVE_UPDATE_MS);
     }
@@ -11480,7 +11483,8 @@
         }
     }
     function setTextAll(selector, text) {
-        document.querySelectorAll(selector).forEach(el => { el.innerText = text; });
+        /* innerText は非表示の面だと書き込みが捨てられる。textContent で残す */
+        document.querySelectorAll(selector).forEach(function (el) { el.textContent = text; });
     }
     function padTelopsCode_(code) {
         const s = String(code == null ? '' : code).trim();
@@ -11492,6 +11496,10 @@
         return c && window.AlertCubeWeatherIcons
             ? window.AlertCubeWeatherIcons.href(c, false)
             : '';
+    }
+    function localWeatherPng_(url) {
+        const m = String(url || '').match(/(\d{3})\.svg(?:[?#].*)?$/);
+        return m ? ('./assets/jma-weather/' + m[1] + '.png?v=20261207-wx') : '';
     }
     function resolveJmaWeatherIconUrl_(codeOrHref) {
         const raw = String(codeOrHref == null ? '' : codeOrHref).trim();
@@ -11507,8 +11515,8 @@
     function markWeatherIconReady_(cell, img) {
         if (!cell || !img) return;
         const src = img.getAttribute('src') || '';
-        /* 現場WebViewは SVG の naturalWidth が 0 のままになる。src が載って complete なら出す */
-        const ready = !!(src && img.complete);
+        /* 手元のPNGは、幅が0のままでも src が付いた時点で出す。complete 待ちにすると出たり出なかったりする */
+        const ready = !!(src && (src.indexOf('jma-weather/') >= 0 || img.complete));
         cell.classList.toggle('is-ready', ready);
         if (ready) img.style.visibility = 'visible';
     }
@@ -11540,6 +11548,34 @@
         im.onerror = function () { done(src); };
         im.src = src;
     }
+    let lastShownWeatherPng_ = '';
+    function rememberWeatherPng_(src) {
+        const s = String(src || '');
+        if (s.indexOf('jma-weather/') >= 0) lastShownWeatherPng_ = s;
+    }
+    function knownWeatherPng_() {
+        const snap = lastAmedasSnapshot_;
+        const code = lastForecastWeatherCode_ || (snap && (snap.weatherCode || snap.icon)) || '';
+        if (code) {
+            const local = localWeatherPng_(resolveJmaWeatherIconUrl_(code));
+            if (local) return local;
+        }
+        return lastShownWeatherPng_ || '';
+    }
+    function keepOrClearWeatherIcon_(cell, img, prevSrc) {
+        const failed = img.getAttribute('src') || '';
+        const prevOk = prevSrc && prevSrc.indexOf('jma-weather/') >= 0 && prevSrc !== failed;
+        const keep = prevOk ? prevSrc : ((lastShownWeatherPng_ && lastShownWeatherPng_ !== failed) ? lastShownWeatherPng_ : '');
+        img.onerror = null;
+        if (!keep) {
+            cell.classList.remove('is-ready');
+            img.style.visibility = 'hidden';
+            return;
+        }
+        img.src = keep;
+        rememberWeatherPng_(keep);
+        markWeatherIconReady_(cell, img);
+    }
     function applyWeatherIconPair_(root, code) {
         if (!root) return;
         const cell = root.classList && root.classList.contains('weather-icon-cell')
@@ -11556,35 +11592,63 @@
         }
         cell.querySelectorAll('svg.weather-svg').forEach(function (svg) { svg.remove(); });
         const url = resolveJmaWeatherIconUrl_(code);
-        const fallback = jmaTelopsIconUrl_('100');
-        if (!url) return;
-        if (img.dataset.jmaIcon === url && img.getAttribute('src') && img.complete) {
-            markWeatherIconReady_(cell, img);
+        const local = localWeatherPng_(url);
+        const fallbackUrl = jmaTelopsIconUrl_('100');
+        const fallback = localWeatherPng_(fallbackUrl);
+        const shown = img.getAttribute('src') || '';
+        if (!local) {
+            if (shown.indexOf('jma-weather/') >= 0 || lastShownWeatherPng_) {
+                if (!shown && lastShownWeatherPng_) img.src = lastShownWeatherPng_;
+                markWeatherIconReady_(cell, img);
+                return;
+            }
+            cell.classList.remove('is-ready');
+            img.style.visibility = 'hidden';
             return;
         }
-        img.dataset.jmaIcon = url;
-        cell.classList.remove('is-ready');
-        img.style.visibility = 'hidden';
-        const paint_ = function (src) {
-            if (!src) return;
-            img.onload = function () { markWeatherIconReady_(cell, img); };
-            img.onerror = function () {
-                cell.classList.remove('is-ready');
-                if (fallback && img.dataset.jmaIcon !== fallback) {
-                    img.onerror = null;
-                    img.dataset.jmaIcon = fallback;
-                    rasterizeJmaWeatherIcon_(fallback, paint_);
-                }
-            };
-            if (img.getAttribute('src') !== src) {
-                img.src = src;
-                if (img.complete) markWeatherIconReady_(cell, img);
-            } else {
-                markWeatherIconReady_(cell, img);
+        function commitLocal_(nextUrl, nextSrc) {
+            img.dataset.jmaIcon = nextUrl;
+            if (img.getAttribute('src') !== nextSrc) img.src = nextSrc;
+            rememberWeatherPng_(nextSrc);
+            markWeatherIconReady_(cell, img);
+        }
+        function failLocal_() {
+            const prev = shown;
+            if (img.dataset.jmaFallback === '1' || !fallback || fallback === local) {
+                keepOrClearWeatherIcon_(cell, img, prev);
+                return;
             }
-        };
-        /* LED端末向けに気象庁SVGをPNGへ落としてから貼る（CORSは *） */
-        rasterizeJmaWeatherIcon_(url, paint_);
+            if (prev.indexOf('jma-weather/') >= 0 && prev !== local) {
+                keepOrClearWeatherIcon_(cell, img, prev);
+                return;
+            }
+            img.dataset.jmaFallback = '1';
+            const preFallback = new Image();
+            preFallback.onload = function () { commitLocal_(fallbackUrl, fallback); };
+            preFallback.onerror = function () { keepOrClearWeatherIcon_(cell, img, prev); };
+            preFallback.src = fallback;
+        }
+        img.dataset.jmaIcon = url;
+        if (shown === local) {
+            rememberWeatherPng_(local);
+            markWeatherIconReady_(cell, img);
+            img.onerror = failLocal_;
+            return;
+        }
+        if (shown.indexOf('jma-weather/') >= 0) {
+            const pre = new Image();
+            pre.onload = function () {
+                img.dataset.jmaFallback = '';
+                img.onerror = failLocal_;
+                commitLocal_(url, local);
+            };
+            pre.onerror = failLocal_;
+            pre.src = local;
+            return;
+        }
+        img.dataset.jmaFallback = '';
+        img.onerror = failLocal_;
+        commitLocal_(url, local);
     }
     function applyScene2WeatherIcon_(code) {
         document.querySelectorAll('#scene2 [data-s2="weather"]').forEach(function (el) {
@@ -12179,37 +12243,42 @@
     };
     const SCENE2_META_ORDER = SCENE2_TYPE_ORDER;
     function scene2PanelHtml_(type) {
+        const wx = knownWeatherPng_();
+        const wxCell = wx
+            ? '<span class="weather-icon-cell is-ready"><img class="weather-svg weather-icon-img" alt="" decoding="async" src="' + wx + '"></span>'
+            : '<span class="weather-icon-cell"><img class="weather-svg weather-icon-img" alt="" decoding="async"></span>';
+        const n = logoWxText_;
         switch (type) {
             case 'weather':
-                return '<div class="s2-panel s2-strip" data-s2="weather"><div class="s2-top-bar"><span class="s2-bar-label">天気</span></div><div class="s2-body"><span class="weather-icon-cell"><img class="weather-svg weather-icon-img" alt="" decoding="async"></span></div></div>';
+                return '<div class="s2-panel s2-strip" data-s2="weather"><div class="s2-top-bar"><span class="s2-bar-label">天気</span></div><div class="s2-body">' + wxCell + '</div></div>';
             case 'temp':
-                return '<div class="s2-panel-data s2-strip" data-s2="temp"><div class="s2-top-bar"><span class="s2-bar-label">気温</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num temp-val"></span><span class="s2-unit">℃</span></div></div></div>';
+                return '<div class="s2-panel-data s2-strip" data-s2="temp"><div class="s2-top-bar"><span class="s2-bar-label">気温</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num temp-val">' + n('temp') + '</span><span class="s2-unit">℃</span></div></div></div>';
             case 'wbgt':
-                return '<div class="s2-panel-data s2-strip" data-s2="wbgt"><div class="s2-top-bar"><span class="s2-bar-label">暑さ指数</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num wbgt-val"></span><span class="s2-unit">℃</span></div></div></div>';
+                return '<div class="s2-panel-data s2-strip" data-s2="wbgt"><div class="s2-top-bar"><span class="s2-bar-label">暑さ指数</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num wbgt-val">--</span><span class="s2-unit">℃</span></div></div></div>';
             case 'humi':
-                return '<div class="s2-panel-data s2-strip" data-s2="humi"><div class="s2-top-bar"><span class="s2-bar-label">湿度</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num humi-val"></span><span class="s2-unit">%</span></div></div></div>';
+                return '<div class="s2-panel-data s2-strip" data-s2="humi"><div class="s2-top-bar"><span class="s2-bar-label">湿度</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num humi-val">' + n('humi') + '</span><span class="s2-unit">%</span></div></div></div>';
             case 'rain':
-                return '<div class="s2-panel-data s2-strip" data-s2="rain"><div class="s2-top-bar"><span class="s2-bar-label">降水量</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num rain-val"></span><span class="s2-unit">mm</span></div></div></div>';
+                return '<div class="s2-panel-data s2-strip" data-s2="rain"><div class="s2-top-bar"><span class="s2-bar-label">降水量</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num rain-val">' + n('rain') + '</span><span class="s2-unit">mm</span></div></div></div>';
             case 'wdir':
-                return '<div class="s2-panel-data s2-strip" data-s2="wdir"><div class="s2-top-bar"><span class="s2-bar-label">風向き</span></div><div class="s2-body"><div class="s2-dir-text dir-val"></div></div></div>';
+                return '<div class="s2-panel-data s2-strip" data-s2="wdir"><div class="s2-top-bar"><span class="s2-bar-label">風向き</span></div><div class="s2-body"><div class="s2-dir-text dir-val">' + n('wdir') + '</div></div></div>';
             case 'wind':
-                return '<div class="s2-panel-data s2-strip" data-s2="wind"><div class="s2-top-bar"><span class="s2-bar-label">風速</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num wind-val"></span><span class="s2-unit">m/s</span></div></div></div>';
+                return '<div class="s2-panel-data s2-strip" data-s2="wind"><div class="s2-top-bar"><span class="s2-bar-label">風速</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num wind-val">' + n('wind') + '</span><span class="s2-unit">m/s</span></div></div></div>';
             case 'pres':
-                return '<div class="s2-panel-data s2-strip" data-s2="pres"><div class="s2-top-bar"><span class="s2-bar-label">気圧</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num pres-val"></span><span class="s2-unit">hPa</span></div></div></div>';
+                return '<div class="s2-panel-data s2-strip" data-s2="pres"><div class="s2-top-bar"><span class="s2-bar-label">気圧</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num pres-val">' + n('pres') + '</span><span class="s2-unit">hPa</span></div></div></div>';
             case 'tmaxmin':
-                return '<div class="s2-panel-data s2-strip s2-panel-compact" data-s2="tmaxmin"><div class="s2-top-bar"><span class="s2-bar-label">最高/最低</span></div><div class="s2-body"><div class="s2-tmaxmin-card"><span class="s2-tmax-high tmaxmax-val">--</span><span class="s2-tmax-sep">/</span><span class="s2-tmax-low tmin-val">--</span><span class="s2-tmax-unit">℃</span></div></div></div>';
+                return '<div class="s2-panel-data s2-strip s2-panel-compact" data-s2="tmaxmin"><div class="s2-top-bar"><span class="s2-bar-label">最高/最低</span></div><div class="s2-body"><div class="s2-tmaxmin-card"><span class="s2-tmax-high tmaxmax-val">' + n('maxT') + '</span><span class="s2-tmax-sep">/</span><span class="s2-tmax-low tmin-val">' + n('minT') + '</span><span class="s2-tmax-unit">℃</span></div></div></div>';
             case 'gust':
-                return '<div class="s2-panel-data s2-strip s2-panel-compact" data-s2="gust"><div class="s2-top-bar"><span class="s2-bar-label">最大瞬間風速</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num gust-val"></span><span class="s2-unit">m/s</span></div></div></div>';
+                return '<div class="s2-panel-data s2-strip s2-panel-compact" data-s2="gust"><div class="s2-top-bar"><span class="s2-bar-label">最大瞬間風速</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num gust-val">' + n('gust') + '</span><span class="s2-unit">m/s</span></div></div></div>';
             case 'uvi':
-                return '<div class="s2-panel-data s2-strip" data-s2="uvi"><div class="s2-top-bar"><span class="s2-bar-label">紫外線</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num uvi-val"></span></div></div></div>';
+                return '<div class="s2-panel-data s2-strip" data-s2="uvi"><div class="s2-top-bar"><span class="s2-bar-label">紫外線</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num uvi-val">--</span></div></div></div>';
             case 'illumi':
-                return '<div class="s2-panel-data s2-strip s2-panel-compact" data-s2="illumi"><div class="s2-top-bar"><span class="s2-bar-label">照度</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num illumi-val"></span><span class="s2-unit">lx</span></div></div></div>';
+                return '<div class="s2-panel-data s2-strip s2-panel-compact" data-s2="illumi"><div class="s2-top-bar"><span class="s2-bar-label">照度</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num illumi-val">--</span><span class="s2-unit">lx</span></div></div></div>';
             case 'cumtemp':
-                return '<div class="s2-panel-data s2-strip s2-panel-compact" data-s2="cumtemp"><div class="s2-top-bar"><span class="s2-bar-label">積算温度</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num cumtemp-val"></span><span class="s2-unit">℃</span></div></div></div>';
+                return '<div class="s2-panel-data s2-strip s2-panel-compact" data-s2="cumtemp"><div class="s2-top-bar"><span class="s2-bar-label">積算温度</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num cumtemp-val">--</span><span class="s2-unit">℃</span></div></div></div>';
             case 'rain1h':
-                return '<div class="s2-panel-data s2-strip s2-panel-compact" data-s2="rain1h"><div class="s2-top-bar"><span class="s2-bar-label">1時間雨量</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num rain1h-val"></span><span class="s2-unit">mm</span></div></div></div>';
+                return '<div class="s2-panel-data s2-strip s2-panel-compact" data-s2="rain1h"><div class="s2-top-bar"><span class="s2-bar-label">1時間雨量</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num rain1h-val">--</span><span class="s2-unit">mm</span></div></div></div>';
             case 'rain24h':
-                return '<div class="s2-panel-data s2-strip s2-panel-compact" data-s2="rain24h"><div class="s2-top-bar"><span class="s2-bar-label">24時間雨量</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num rain24h-val"></span><span class="s2-unit">mm</span></div></div></div>';
+                return '<div class="s2-panel-data s2-strip s2-panel-compact" data-s2="rain24h"><div class="s2-top-bar"><span class="s2-bar-label">24時間雨量</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num rain24h-val">--</span><span class="s2-unit">mm</span></div></div></div>';
             default:
                 return '';
         }
@@ -12491,11 +12560,21 @@
             if (cur === '' || cur === '--') el.textContent = text;
         });
     }
+    /* 欠測の -- で、すでに出ている実数を消さない */
+    function heldScene2Text_(selector, next) {
+        if (next !== '--') return next;
+        let held = '';
+        document.querySelectorAll(selector).forEach(function (el) {
+            const cur = (el.textContent || '').trim();
+            if (cur && cur !== '--') held = cur;
+        });
+        return held || '--';
+    }
     function applyJmaAmedasToDom(obs, latest) {
         obs = fillAmedasGaps_(obs, latest);
         if (latest) lastAmedasObsTime = latest instanceof Date ? latest : new Date(latest);
         const paintObs = sceneDomOpen_(s2);
-        if (paintObs) applyScene2WeatherIcon_(lastForecastWeatherCode_ || amedasToTelopsCode_(obs));
+        applyScene2WeatherIcon_(lastForecastWeatherCode_ || amedasToTelopsCode_(obs));
         const temp = amedasFieldValue(obs.temp);
         const parsedTemp = window.AlertCubeCore ? window.AlertCubeCore.parseTemperature(temp) : (Number.isFinite(Number(temp)) ? Number(temp) : null);
         if (parsedTemp != null) {
@@ -12514,15 +12593,16 @@
         if (parsedTemp != null) syncAnnualMode_();
         lastAmedasRainNow = (p10 != null && Number(p10) > 0) || (p1h != null && Number(p1h) > 0);
         const put = paintObs ? setTextAll : fillBlankAll_;
-        put('.temp-val', parsedTemp != null ? String(Math.round(parsedTemp)) : '--');
-        put('.humi-val', humi != null ? String(Math.round(Number(humi))) : '--');
-        put('.rain-val', p10 != null ? Number(p10).toFixed(1) : '--');
-        put('.pres-val', pres != null ? String(Math.round(Number(pres))) : '--');
-        put('.dir-val', wdir != null ? jmaWindDirFromCode(wdir) : '--');
-        put('.wind-val', wind != null ? Number(wind).toFixed(1) : '--');
-        put('.tmaxmax-val', maxT != null ? String(Math.round(Number(maxT))) : '--');
-        put('.tmin-val', minT != null ? String(Math.round(Number(minT))) : '--');
-        put('.gust-val', gust != null ? Number(gust).toFixed(1) : '--');
+        const show = paintObs ? heldScene2Text_ : function (_selector, next) { return next; };
+        put('.temp-val', show('.temp-val', parsedTemp != null ? String(Math.round(parsedTemp)) : '--'));
+        put('.humi-val', show('.humi-val', humi != null ? String(Math.round(Number(humi))) : '--'));
+        put('.rain-val', show('.rain-val', p10 != null ? Number(p10).toFixed(1) : '--'));
+        put('.pres-val', show('.pres-val', pres != null ? String(Math.round(Number(pres))) : '--'));
+        put('.dir-val', show('.dir-val', wdir != null ? jmaWindDirFromCode(wdir) : '--'));
+        put('.wind-val', show('.wind-val', wind != null ? Number(wind).toFixed(1) : '--'));
+        put('.tmaxmax-val', show('.tmaxmax-val', maxT != null ? String(Math.round(Number(maxT))) : '--'));
+        put('.tmin-val', show('.tmin-val', minT != null ? String(Math.round(Number(minT))) : '--'));
+        put('.gust-val', show('.gust-val', gust != null ? Number(gust).toFixed(1) : '--'));
         if (paintObs) {
             if (shouldDeferDisplayRefresh_()) queueDisplayRefresh_();
             else buildScene2MetaTrack(lastAmedasObsTime);

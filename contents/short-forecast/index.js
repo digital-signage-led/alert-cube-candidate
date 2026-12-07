@@ -22,7 +22,7 @@
   if (typeof Image !== 'undefined') {
     ['100', '101', '200', '300', '303', '400'].forEach(function (file) {
       var img = new Image();
-      img.src = 'https://www.jma.go.jp/bosai/forecast/img/' + file + '.svg';
+      img.src = './assets/jma-weather/' + file + '.png?v=20261207-wx';
     });
   }
 
@@ -182,7 +182,7 @@
   function slotBody(slot) {
     var file = iconFile(slot);
     if (!file) return '';
-    var src = 'https://www.jma.go.jp/bosai/forecast/img/' + file + '.svg';
+    var src = './assets/jma-weather/' + file + '.png?v=20261207-wx';
     return '<div class="d5-weather-row"><span class="weather-icon-cell is-ready"><img class="weather-svg weather-icon-img" alt="" decoding="async" style="visibility:visible" src="' + src + '"></span></div>';
   }
 

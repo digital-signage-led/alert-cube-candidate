@@ -394,7 +394,7 @@ async function run() {
           backingRadius: cell && getComputedStyle(cell, '::before').borderRadius
         };
       });
-      assert.strictEqual(weatherV2.src, 'https://www.jma.go.jp/bosai/forecast/img/200.svg');
+      assert.ok(String(weatherV2.src).indexOf('jma-weather/200.png') >= 0);
       assert.strictEqual(weatherV2.visibility, 'visible');
       assert.ok(weatherV2.backing === '""' || weatherV2.backing === '\"\"');
       assert.strictEqual(weatherV2.backingBg, 'rgb(255, 255, 255)');
