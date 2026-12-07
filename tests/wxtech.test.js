@@ -52,10 +52,9 @@ assert.strictEqual(stale.slots.length, 1);
 assert.strictEqual(stale.slots[0].timeLabel, '11:30');
 
 var held = wx.normalize(payload([row(10 * 60, 100, 0)]), NOW);
-assert.strictEqual(held.ok, true);
-assert.strictEqual(held.reason, 'held');
-assert.strictEqual(held.slots.length, 1);
-assert.strictEqual(held.slots[0].timeLabel, '10:00');
+assert.strictEqual(held.ok, false);
+assert.strictEqual(held.reason, 'expired');
+assert.strictEqual(held.slots.length, 0);
 
 var heldLast = wx.normalize(payload([
   row(10 * 60, 100, 0),
@@ -65,11 +64,9 @@ var heldLast = wx.normalize(payload([
   row(10 * 60 + 20, 100, 0),
   row(10 * 60 + 30, -9999, 0)
 ]), NOW);
-assert.strictEqual(heldLast.reason, 'held');
-assert.strictEqual(heldLast.slots.length, 4);
-assert.strictEqual(heldLast.slots[0].timeLabel, '10:05');
-assert.strictEqual(heldLast.slots[3].timeLabel, '10:20');
-assert.strictEqual(heldLast.slots[3].wxOk, true);
+assert.strictEqual(heldLast.ok, false);
+assert.strictEqual(heldLast.reason, 'expired');
+assert.strictEqual(heldLast.slots.length, 0);
 
 var expired = wx.normalize(payload([row(4 * 60, 100, 0)]), NOW);
 assert.strictEqual(expired.ok, false);
@@ -77,8 +74,9 @@ assert.strictEqual(expired.reason, 'expired');
 assert.strictEqual(expired.slots.length, 0);
 
 var unknown = wx.normalize(payload([row(11 * 60 + 30, 999, -9999)]), NOW);
-assert.strictEqual(unknown.slots[0].wxOk, false);
-assert.strictEqual(unknown.slots[0].precOk, false);
+assert.strictEqual(unknown.ok, false);
+assert.strictEqual(unknown.reason, 'expired');
+assert.strictEqual(unknown.slots.length, 0);
 
 var demo = require('../demo/DM-0008.json');
 assert.strictEqual(demo.projectId, 'DM-0008');
@@ -104,7 +102,7 @@ assert.strictEqual(client.indexOf('WXTECH_API_KEY'), -1);
 assert.ok(client.indexOf('wxtech.snapshot') >= 0);
 assert.ok(client.indexOf('取得できません') >= 0);
 assert.ok(page.indexOf('ac-dm0008') >= 0);
-assert.ok(page.indexOf('20261112-short-prec') >= 0);
+assert.ok(page.indexOf('20261207-wx') >= 0);
 assert.strictEqual(client.indexOf("return '取得'"), -1);
 assert.strictEqual(page.indexOf('short-got'), -1);
 assert.strictEqual(client.indexOf('">取得不可<'), -1);

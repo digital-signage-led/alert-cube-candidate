@@ -1323,10 +1323,21 @@
             object-fit: contain;
             visibility: hidden;
         }
-        /* 手元のPNGは、読み込み完了を待たずに出す */
-        .weather-icon-cell.is-ready img.weather-svg.weather-icon-img,
-        img.weather-svg.weather-icon-img[src*="jma-weather/"] {
+        .weather-icon-cell.is-ready img.weather-svg.weather-icon-img {
             visibility: visible !important;
+        }
+        .weather-icon-status {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #000;
         }
         .s2-tmaxmin-card {
             display: inline-flex; align-items: baseline; justify-content: center;
@@ -3816,16 +3827,44 @@
                 if (!isFinite(Date.parse(row.date))) return;
                 weather.push(row);
             });
+            var fetchedAt = Date.parse(json && json.fetchedAt);
+            if (!isFinite(fetchedAt) || now - fetchedAt > 6 * 60 * 60 * 1000) return;
             var future = weather.filter(function (row) { return Date.parse(row.date) + 5 * 60 * 1000 > now; });
-            var use = (future.length ? future : weather).slice(0, 4);
+            var use = future.slice(0, 4);
             if (!use.length || track.getAttribute('data-owned') === '1') return;
+            function precText(prec) {
+                if (prec == null || prec === '' || prec === -9999) return '欠測';
+                var n = Number(prec);
+                if (!isFinite(n)) return '欠測';
+                return '降水量 ' + (Math.round(n * 10) / 10) + 'mm';
+            }
             var html = '';
             use.forEach(function (row) {
-                var prec = row.prec == null || row.prec === -9999 ? '' : ('降水量 ' + (Math.round(Number(row.prec) * 10) / 10) + 'mm');
-                html += '<div class="d5-panel s2-strip"><div class="s2-top-bar"><span class="s2-bar-label">' + hm(row.date) + '</span></div><div class="s2-body d5-body"><div class="d5-weather-row"><span class="weather-icon-cell is-ready"><img class="weather-svg weather-icon-img" alt="" decoding="async" style="visibility:visible" src="./assets/jma-weather/' + files[row.wx] + '.png?v=20261207-wx"></span></div></div><div class="s2-foot short-foot"><span class="d5-foot-txt short-prec">' + prec + '</span></div></div>';
+                var src = './assets/jma-weather/' + files[row.wx] + '.png?v=20261207-wx';
+                html += '<div class="d5-panel s2-strip"><div class="s2-top-bar"><span class="s2-bar-label">' + hm(row.date) + '</span></div><div class="s2-body d5-body"><div class="d5-weather-row"><span class="weather-icon-cell" data-wx-src="' + src + '"><span class="weather-icon-status">取得中</span><img class="weather-svg weather-icon-img" alt="" decoding="async"></span></div></div><div class="s2-foot short-foot"><span class="d5-foot-txt short-prec">' + precText(row.prec) + '</span></div></div>';
             });
             track.innerHTML = html;
             track.style.width = '512px';
+            Array.prototype.forEach.call(track.querySelectorAll('.weather-icon-cell[data-wx-src]'), function (cell) {
+                var src = cell.getAttribute('data-wx-src') || '';
+                var img = cell.querySelector('img');
+                var note = cell.querySelector('.weather-icon-status');
+                var pre = new Image();
+                pre.onload = function () {
+                    if (!img || !(pre.naturalWidth > 0)) {
+                        if (note) note.textContent = '欠測';
+                        return;
+                    }
+                    img.onload = function () {
+                        if (!(img.naturalWidth > 0)) return;
+                        cell.classList.add('is-ready');
+                        if (note) note.textContent = '';
+                    };
+                    img.src = src;
+                };
+                pre.onerror = function () { if (note) note.textContent = '欠測'; };
+                pre.src = src;
+            });
         }).catch(function () {});
     })();
     </script>
@@ -9817,17 +9856,11 @@
             });
         });
         const snap = lastAmedasSnapshot_;
-        const code = (snap && (snap.weatherCode || snap.icon)) || lastForecastWeatherCode_;
-        const url = code ? resolveJmaWeatherIconUrl_(code) : '';
-        const shown = localWeatherPng_(url) || '';
-        if (shown) {
-            root.querySelectorAll('[data-wx-val="icon"]').forEach(function (img) {
-                if (img.getAttribute('src') !== shown) img.src = shown;
-                img.style.visibility = 'visible';
-                const cell = img.closest('.weather-icon-cell');
-                if (cell) cell.classList.add('is-ready');
-            });
-        }
+        const code = (snap && (snap.weatherCode || snap.icon)) || lastForecastWeatherCode_ || '';
+        root.querySelectorAll('[data-wx-val="icon"]').forEach(function (img) {
+            const cell = img.closest('.weather-icon-cell') || img.parentElement;
+            applyWeatherIconPair_(cell, code);
+        });
         logoWxFitCards_(root);
     }
     function logoWxFitCards_(scope) {
@@ -11512,13 +11545,30 @@
         if (raw === '#icon-sunny') return jmaTelopsIconUrl_('100');
         return jmaTelopsIconUrl_('100');
     }
+    function setWeatherIconNote_(cell, text) {
+        if (!cell) return;
+        let note = cell.querySelector('.weather-icon-status');
+        if (!text) {
+            if (note) note.textContent = '';
+            return;
+        }
+        if (!note) {
+            note = document.createElement('span');
+            note.className = 'weather-icon-status';
+            cell.appendChild(note);
+        }
+        note.textContent = text;
+    }
     function markWeatherIconReady_(cell, img) {
         if (!cell || !img) return;
-        const src = img.getAttribute('src') || '';
-        /* 手元のPNGは、幅が0のままでも src が付いた時点で出す。complete 待ちにすると出たり出なかったりする */
-        const ready = !!(src && (src.indexOf('jma-weather/') >= 0 || img.complete));
+        const ready = !!(img.complete && img.naturalWidth > 0);
         cell.classList.toggle('is-ready', ready);
-        if (ready) img.style.visibility = 'visible';
+        if (ready) {
+            img.style.visibility = 'visible';
+            setWeatherIconNote_(cell, '');
+            return;
+        }
+        img.style.visibility = 'hidden';
     }
     const jmaWeatherIconRasterCache_ = Object.create(null);
     function rasterizeJmaWeatherIcon_(url, done) {
@@ -11591,64 +11641,55 @@
             cell.appendChild(img);
         }
         cell.querySelectorAll('svg.weather-svg').forEach(function (svg) { svg.remove(); });
-        const url = resolveJmaWeatherIconUrl_(code);
-        const local = localWeatherPng_(url);
-        const fallbackUrl = jmaTelopsIconUrl_('100');
-        const fallback = localWeatherPng_(fallbackUrl);
-        const shown = img.getAttribute('src') || '';
-        if (!local) {
-            if (shown.indexOf('jma-weather/') >= 0 || lastShownWeatherPng_) {
-                if (!shown && lastShownWeatherPng_) img.src = lastShownWeatherPng_;
-                markWeatherIconReady_(cell, img);
-                return;
-            }
+        const raw = String(code == null ? '' : code).trim();
+        const url = raw ? resolveJmaWeatherIconUrl_(raw) : '';
+        const localRaw = localWeatherPng_(url);
+        const asked = padTelopsCode_(raw);
+        const own = asked ? ('./assets/jma-weather/' + asked + '.png?v=20261207-wx') : localRaw;
+        const local = asked ? (localRaw === own ? own : '') : localRaw;
+        const token = local || '';
+        img.dataset.wxWant = token;
+        function showMiss_() {
             cell.classList.remove('is-ready');
             img.style.visibility = 'hidden';
+            setWeatherIconNote_(cell, '欠測');
+        }
+        if (!local) {
+            showMiss_();
             return;
         }
-        function commitLocal_(nextUrl, nextSrc) {
-            img.dataset.jmaIcon = nextUrl;
-            if (img.getAttribute('src') !== nextSrc) img.src = nextSrc;
-            rememberWeatherPng_(nextSrc);
+        if (img.getAttribute('src') === local && img.complete && img.naturalWidth > 0) {
+            img.dataset.jmaIcon = url;
             markWeatherIconReady_(cell, img);
-        }
-        function failLocal_() {
-            const prev = shown;
-            if (img.dataset.jmaFallback === '1' || !fallback || fallback === local) {
-                keepOrClearWeatherIcon_(cell, img, prev);
-                return;
-            }
-            if (prev.indexOf('jma-weather/') >= 0 && prev !== local) {
-                keepOrClearWeatherIcon_(cell, img, prev);
-                return;
-            }
-            img.dataset.jmaFallback = '1';
-            const preFallback = new Image();
-            preFallback.onload = function () { commitLocal_(fallbackUrl, fallback); };
-            preFallback.onerror = function () { keepOrClearWeatherIcon_(cell, img, prev); };
-            preFallback.src = fallback;
-        }
-        img.dataset.jmaIcon = url;
-        if (shown === local) {
-            rememberWeatherPng_(local);
-            markWeatherIconReady_(cell, img);
-            img.onerror = failLocal_;
             return;
         }
-        if (shown.indexOf('jma-weather/') >= 0) {
-            const pre = new Image();
-            pre.onload = function () {
-                img.dataset.jmaFallback = '';
-                img.onerror = failLocal_;
-                commitLocal_(url, local);
+        cell.classList.remove('is-ready');
+        img.style.visibility = 'hidden';
+        setWeatherIconNote_(cell, '取得中');
+        const pre = new Image();
+        pre.onload = function () {
+            if (img.dataset.wxWant !== token) return;
+            if (!(pre.naturalWidth > 0)) {
+                showMiss_();
+                return;
+            }
+            img.dataset.jmaIcon = url;
+            img.onload = function () {
+                if (img.dataset.wxWant !== token) return;
+                markWeatherIconReady_(cell, img);
             };
-            pre.onerror = failLocal_;
-            pre.src = local;
-            return;
-        }
-        img.dataset.jmaFallback = '';
-        img.onerror = failLocal_;
-        commitLocal_(url, local);
+            img.onerror = function () {
+                if (img.dataset.wxWant !== token) return;
+                showMiss_();
+            };
+            img.src = local;
+            if (img.complete && img.naturalWidth > 0) img.onload();
+        };
+        pre.onerror = function () {
+            if (img.dataset.wxWant !== token) return;
+            showMiss_();
+        };
+        pre.src = local;
     }
     function applyScene2WeatherIcon_(code) {
         document.querySelectorAll('#scene2 [data-s2="weather"]').forEach(function (el) {
@@ -12243,10 +12284,7 @@
     };
     const SCENE2_META_ORDER = SCENE2_TYPE_ORDER;
     function scene2PanelHtml_(type) {
-        const wx = knownWeatherPng_();
-        const wxCell = wx
-            ? '<span class="weather-icon-cell is-ready"><img class="weather-svg weather-icon-img" alt="" decoding="async" src="' + wx + '"></span>'
-            : '<span class="weather-icon-cell"><img class="weather-svg weather-icon-img" alt="" decoding="async"></span>';
+        const wxCell = '<span class="weather-icon-cell"><span class="weather-icon-status">取得中</span><img class="weather-svg weather-icon-img" alt="" decoding="async"></span>';
         const n = logoWxText_;
         switch (type) {
             case 'weather':
@@ -16744,7 +16782,13 @@
             return;
         }
         markPlaylistHeld_();
-        api.whenReady(function () {
+        api.whenReady(function (model) {
+            if (gen !== shortForecastGen_) return;
+            var slots = model && model.ok && model.slots ? model.slots.filter(function (slot) { return slot && slot.wxOk; }) : [];
+            if (!slots.length) {
+                if (useContentOrder_() && !DEMO_ONLY) advanceContentOrder_();
+                return;
+            }
             runSceneScrollAfterHold_(function () {
                 if (gen !== shortForecastGen_) return;
                 api.play({
@@ -18013,6 +18057,9 @@
                 refreshSiteDerived_();
             }
         } catch (bootErr) { console.warn('[AC bootAsync]', bootErr && bootErr.message); }
+        try {
+            if (window.AlertCubeHazard && window.AlertCubeHazard.start) window.AlertCubeHazard.start();
+        } catch (hazardErr) { console.warn('[hazard]', hazardErr && hazardErr.message); }
         if (startedFromCache) return;
         if (!window.AlertCubeSite || !window.AlertCubeSite.configReady) {
             bootDisplayHold_ = true;
@@ -18028,9 +18075,6 @@
             }, 5000);
             return;
         }
-        try {
-            if (window.AlertCubeHazard && window.AlertCubeHazard.start) window.AlertCubeHazard.start();
-        } catch (hazardErr) { console.warn('[hazard]', hazardErr && hazardErr.message); }
         if (window.AlertCubeRuntime && window.AlertCubeRuntime.applyFixedShell) {
             try { window.AlertCubeRuntime.applyFixedShell(); } catch (_) {}
         }

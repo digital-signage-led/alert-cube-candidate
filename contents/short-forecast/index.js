@@ -106,7 +106,11 @@
       return Promise.resolve(view);
     }
     var url = forecastUrl(pos);
-    return fetch(url, { cache: 'no-store' }).then(function (res) {
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+    return fetch(url, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined }).finally(function () {
+      clearTimeout(timer);
+    }).then(function (res) {
       if (!res.ok) throw new Error('wxtech ' + res.status);
       return res.json();
     }).then(function (json) {
@@ -183,11 +187,11 @@
     var file = iconFile(slot);
     if (!file) return '';
     var src = './assets/jma-weather/' + file + '.png?v=20261207-wx';
-    return '<div class="d5-weather-row"><span class="weather-icon-cell is-ready"><img class="weather-svg weather-icon-img" alt="" decoding="async" style="visibility:visible" src="' + src + '"></span></div>';
+    return '<div class="d5-weather-row"><span class="weather-icon-cell" data-wx-src="' + src + '"><span class="weather-icon-status">取得中</span><img class="weather-svg weather-icon-img" alt="" decoding="async"></span></div>';
   }
 
   function precText(slot) {
-    if (!slot || !slot.precOk) return '';
+    if (!slot || !slot.precOk) return '欠測';
     return '降水量 ' + slot.precLabel;
   }
 
@@ -227,6 +231,41 @@
     return html;
   }
 
+  function armShortWeatherIcons(track) {
+    if (!track || !track.querySelectorAll) return;
+    var cells = track.querySelectorAll('.weather-icon-cell[data-wx-src]');
+    Array.prototype.forEach.call(cells, function (cell) {
+      var src = cell.getAttribute('data-wx-src') || '';
+      var img = cell.querySelector('img');
+      var note = cell.querySelector('.weather-icon-status');
+      if (!img || !src) {
+        if (note) note.textContent = '欠測';
+        return;
+      }
+      var pre = new Image();
+      pre.onload = function () {
+        if (!(pre.naturalWidth > 0)) {
+          if (note) note.textContent = '欠測';
+          return;
+        }
+        img.onload = function () {
+          if (!(img.naturalWidth > 0)) return;
+          cell.classList.add('is-ready');
+          img.style.visibility = 'visible';
+          if (note) note.textContent = '';
+        };
+        img.src = src;
+        if (img.complete && img.naturalWidth > 0) img.onload();
+      };
+      pre.onerror = function () {
+        cell.classList.remove('is-ready');
+        img.style.visibility = 'hidden';
+        if (note) note.textContent = '欠測';
+      };
+      pre.src = src;
+    });
+  }
+
   function paintStrip(track, html, width) {
     if (!track) return;
     track.setAttribute('data-owned', '1');
@@ -234,6 +273,7 @@
     track.style.width = width + 'px';
     track.style.transition = 'none';
     track.style.transform = 'translate3d(0,0,0)';
+    armShortWeatherIcons(track);
   }
 
   function missFace() {

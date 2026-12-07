@@ -87,6 +87,7 @@
       });
     });
     parsed.sort(function (a, b) { return a.ms - b.ms; });
+    if (now - fetchedAt > 6 * 60 * 60 * 1000) return unavailable('expired');
     var visible = parsed.filter(function (row, i) {
       var prevStep = i > 0 ? row.ms - parsed[i - 1].ms : 0;
       var nextStep = parsed[i + 1] ? parsed[i + 1].ms - row.ms : prevStep;
@@ -94,20 +95,9 @@
       return now < row.ms + step;
     });
     var weatherVisible = visible.filter(function (row) { return row.wxOk; });
+    if (!weatherVisible.length) return unavailable('expired');
     var slots = visible;
     var reason = '';
-    /* 公開ファイルの更新が遅れても、直近の天気は出しておく。6時間を過ぎた予報は出さない。 */
-    if (!weatherVisible.length) {
-      var pastWeather = parsed.filter(function (row) { return row.wxOk; });
-      var lastWeather = pastWeather.length ? pastWeather[pastWeather.length - 1] : null;
-      if (lastWeather && now - lastWeather.ms <= 6 * 60 * 60 * 1000) {
-        slots = pastWeather.slice(-4);
-        reason = 'held';
-      } else if (!visible.length) {
-        return unavailable('expired');
-      }
-    }
-    if (!slots.length) return unavailable('expired');
     var fetched = jstLabels(fetchedAt);
     return {
       ok: true,
