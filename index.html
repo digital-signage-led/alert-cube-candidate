@@ -11645,8 +11645,10 @@
         const url = raw ? resolveJmaWeatherIconUrl_(raw) : '';
         const localRaw = localWeatherPng_(url);
         const asked = padTelopsCode_(raw);
-        const own = asked ? ('./assets/jma-weather/' + asked + '.png?v=20261207-wx') : localRaw;
-        const local = asked ? (localRaw === own ? own : '') : localRaw;
+        const icons = window.AlertCubeWeatherIcons;
+        const resolved = asked && icons && icons.resolveFile ? icons.resolveFile(asked) : null;
+        /* 203 など公式に別絵が無いコードは、対応する絵（202）を出す。不明なコードの晴れ代替は欠測 */
+        const local = asked ? (resolved && !resolved.unknown ? localRaw : '') : localRaw;
         const token = local || '';
         img.dataset.wxWant = token;
         function showMiss_() {
