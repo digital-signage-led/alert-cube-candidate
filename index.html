@@ -17355,7 +17355,11 @@
         if (useContentOrder_() && !DEMO_ONLY) advanceContentOrder_();
         else gotoAfterScene3Tail_();
     }
-    /* 全案件同じ。現場の範囲に雷が写っているときだけ出し、終わったら次へ進む。 */
+    function lightningAlways_() {
+        const p = (siteCfg_() && siteCfg_().presentation) || {};
+        return p.lightningAlways === true;
+    }
+    /* 現場の範囲に雷が写っているときだけ出す。案件が lightningAlways のときは、雷がなくても出す。 */
     function startLightningOrSkip_() {
         const api = window.AlertCubeLightning;
         if ((!contentOn_('lightning') && DEMO_ONLY !== 'lightning') || !sceneLightning || !api) {
@@ -17369,6 +17373,11 @@
         api.prepare(siteCfg_(), Date.now()).then(function (plan) {
             if (!plan || !plan.frames || !plan.frames.length) {
                 skipLightningScene_();
+                return;
+            }
+            if (lightningAlways_()) {
+                lightningReadyPlan_ = plan;
+                transitionToScene(sceneLightning, playSceneLightning);
                 return;
             }
             return api.viewHasThunder(plan).then(function (approaching) {
