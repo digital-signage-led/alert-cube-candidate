@@ -233,16 +233,26 @@
     return '<div class="' + setClass + '">' + html + '</div>';
   }
 
+  function posterSlideCell(img) {
+    var w = posterWidth(img);
+    if (w === 128) {
+      return '<div class="kotei-poster"><img src="' + escapeHtml(img.src) + '" alt="' + escapeHtml(img.alt || '') + '" decoding="sync"></div>';
+    }
+    var box = 'width:' + w + 'px;height:128px;flex:0 0 ' + w + 'px;max-width:' + w + 'px';
+    var pic = 'display:block;width:' + w + 'px;height:128px;max-width:none;object-fit:fill';
+    return '<div class="kotei-poster" style="' + box + '"><img style="' + pic + '" src="' + escapeHtml(img.src) + '" alt="' + escapeHtml(img.alt || '') + '" decoding="sync"></div>';
+  }
+
   function posterSlideHtml(phase, faces, laps) {
     var images = posterSources(phase);
     if (!images.length) return { html: '', setWidth: 0 };
-    var row = '<div class="kotei-set">' + images.map(function (img) {
-      return '<div class="kotei-poster"><img src="' + escapeHtml(img.src) + '" alt="' + escapeHtml(img.alt || '') + '" decoding="sync"></div>';
-    }).join('') + '</div>';
+    var row = '<div class="kotei-set">' + images.map(posterSlideCell).join('') + '</div>';
     var times = lapsOf({ laps: laps }) + 1;
     var html = '';
     for (var i = 0; i < times; i++) html += row;
-    return { html: html, setWidth: images.length * 128 };
+    var width = 0;
+    images.forEach(function (img) { width += posterWidth(img); });
+    return { html: html, setWidth: width };
   }
 
   function posterFrameHtml(phase, index, faces) {
