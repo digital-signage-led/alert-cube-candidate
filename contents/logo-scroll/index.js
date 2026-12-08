@@ -24,7 +24,11 @@
         alt: img.alt != null ? String(img.alt) : '',
         panelWidth: Number.isFinite(w) && w > 0 ? w : 0,
         wing: img.wing ? String(img.wing) : '',
-        motion: img.motion === 'face-switch' ? 'face-switch' : (img.motion === 'icing-quad' ? 'icing-quad' : (img.motion === 'meidory' ? 'meidory' : (img.wing ? 'meibird' : ''))),
+        motion: img.motion === 'face-switch' ? 'face-switch' : (img.motion === 'icing-quad' ? 'icing-quad' : (img.motion === 'hold' ? 'hold' : (img.motion === 'meidory' ? 'meidory' : (img.wing ? 'meibird' : '')))),
+        holdMs: (function () {
+          var n = Number(img.holdMs);
+          return Number.isFinite(n) && n >= 1000 ? Math.min(30000, Math.floor(n)) : 4000;
+        })(),
         base: img.base ? String(img.base) : '',
         with: img.with ? String(img.with) : '',
         faces: Number(img.faces) || 0,
@@ -101,7 +105,8 @@
     if (img.motion === 'face-switch') return faceSwitchHtml(img, w);
     if (img.motion === 'icing-quad' && img.base) return icingQuadHtml(img, w);
     if (!img.wing) {
-      return '<div class="logo-face-panel" style="' + panelBox(w, '') + '">' +
+      var hold = img.motion === 'hold' ? ' logo-hold' : '';
+      return '<div class="logo-face-panel' + hold + '" style="' + panelBox(w, '') + '">' +
         '<img class="logo-face-img" src="' + escapeHtml(img.src) + '" alt="' + escapeHtml(img.alt) + '" decoding="sync">' +
         '</div>';
     }
@@ -219,6 +224,12 @@
       scrollDir = '';
     }
     if (!split) images.forEach(function (img, i) {
+      if (img.motion === 'hold') {
+        pushScrollStep();
+        var holdW = img.panelWidth || fallbackW;
+        steps.push({ type: 'hold', html: faceHtml(img, holdW, bg), setWidth: holdW, holdMs: img.holdMs });
+        return;
+      }
       if (img.motion === 'face-switch') {
         pushScrollStep();
         var switchHtml = faceHtml(img, img.panelWidth || fallbackW, bg);

@@ -11,7 +11,7 @@
   "latitude": 34.650306,
   "longitude": 135.47275,
   "elevation": null,
-  "memo": "デモカー用。安藤ハザマ、大阪府大阪市大正区。本番端末はこのURLを開く。公開URLは ?site=DM-0007&layout512=1&native640=1。4面512×128。右端固定ロゴなし。時刻下の白帯は案件の横ロゴ。気象観測・WBGT・4日間予報・多言語の末尾は案件マーク。地点名「大正区」。地図は大正区役所（千島）付近。現場の番地は未指定。WBGT・アメダス・予報気温は大阪62078、補完は堺62091。予報・警報は大阪府270000、大阪市2710000。近隣挨拶は共通画像を1周。工程表は月曜から足場組立、外装工事、内装工事、仕上げ、検査で1周。気象観測・WBGT・4日予報・多言語・ウェザーニューズの短時間予報は1周。短時間予報は4日間予報のあと。各面の見出しはウェザーニューズ、その下に予報時刻、天気、降水量。公開ページは assets/demo/DM-0007/wxtech-latest.json を読む。注意報・警報と台風は発表中だけ1周。暑さ指数と多言語は、環境省の発表期間だけ出す。凍結注意はデモのあいだ気温にかかわらず出す。4面を1周、凍・結・注・意を1秒ずつ、帯を1周。地震は再生のたびに震度5弱の見本を1巡し、大阪市が震度5弱以上のときは30分出す。緊急地震速報は届いたとき出す。騒音と振動は見守り伝書鳩のデモ計測を1周。ニュースは時事を1件だけ1周。コンテンツはすべて1周。現場が決まったら sites/ の次の AC 番号を発行する。この DM 番号は AC に付け替えない。",
+  "memo": "デモカー用。安藤ハザマ、大阪府大阪市大正区。本番端末はこのURLを開く。公開URLは ?site=DM-0007&layout512=1&native640=1。4面512×128。右端固定ロゴなし。時刻下の白帯は案件の横ロゴ。気象観測・WBGT・4日間予報・多言語の末尾は案件マーク。地点名「大正区」。地図は大正区役所（千島）付近。現場の番地は未指定。WBGT・アメダス・予報気温は大阪62078、補完は堺62091。予報・警報は大阪府270000、大阪市2710000。近隣挨拶は共通画像を1周。謹賀新年と新春2027は、挨拶のあとに各5秒、1回。工程表は月曜から足場組立、外装工事、内装工事、仕上げ、検査で1周。気象観測・WBGT・4日予報・多言語・ウェザーニューズの短時間予報は1周。短時間予報は4日間予報のあと。各面の見出しはウェザーニューズ、その下に予報時刻、天気、降水量。公開ページは assets/demo/DM-0007/wxtech-latest.json を読む。注意報・警報と台風は発表中だけ1周。暑さ指数と多言語は、環境省の発表期間だけ出す。凍結注意はデモのあいだ気温にかかわらず出す。4面を1周、凍・結・注・意を1秒ずつ、帯を1周。地震は再生のたびに震度5弱の見本を1巡し、大阪市が震度5弱以上のときは30分出す。緊急地震速報は届いたとき出す。騒音と振動は見守り伝書鳩のデモ計測を1周。ニュースは時事を1件だけ1周。コンテンツはすべて1周。現場が決まったら sites/ の次の AC 番号を発行する。この DM 番号は AC に付け替えない。",
   "inundation": { "expectedDepthM": null },
   "evacuation": {
     "assembly": "",
@@ -104,6 +104,15 @@
       { "src": "./assets/demo/DM-0017/icing-banner.png?v=1", "alt": "凍結注意", "panelWidth": 512, "laps": 1 }
     ]
   },
+  "logoScroll": {
+    "laps": 1,
+    "background": "#000000",
+    "panelWidth": 512,
+    "images": [
+      { "src": "./assets/demo/DM-0007/newyear-kinga.png?v=1", "alt": "謹賀新年", "panelWidth": 512, "motion": "hold", "holdMs": 5000 },
+      { "src": "./assets/demo/DM-0007/newyear-karuta.png?v=1", "alt": "新春 2027", "panelWidth": 512, "motion": "hold", "holdMs": 5000 }
+    ]
+  },
   "wbgt": {
     "seasonStart": { "month": 4, "day": 22 },
     "seasonEnd": { "month": 10, "day": 22 }
@@ -156,7 +165,7 @@
     "pageUrl": "https://www.nhk.or.jp/rss/news/cat0.xml",
     "cacheKey": "DM-0007-news"
   },
-  "contentOrder": [ "warning", "typhoon", "hazard", "clock", "greeting", "observation", "icing", "ssc", "rain-radar", "lightning", "wbgt", "forecast", "short-forecast", "wbgt-i18n", "schedule", "news"],
+  "contentOrder": [ "warning", "typhoon", "hazard", "clock", "greeting", "logo-scroll", "observation", "icing", "ssc", "rain-radar", "lightning", "wbgt", "forecast", "short-forecast", "wbgt-i18n", "schedule", "news"],
   "contents": {
     "clock": { "on": true },
     "observation": { "on": true },
@@ -185,7 +194,7 @@
     "greeting": { "on": true },
     "news": { "on": true },
     "boards": { "on": false },
-    "logo-scroll": { "on": false },
+    "logo-scroll": { "on": true },
     "hazard": { "on": true },
     "eew": { "on": true },
     "uv": { "on": false },

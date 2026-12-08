@@ -1,6 +1,6 @@
 /* �Œ�f�ރL���b�V���BHTML�̓l�b�g�D��A?v= �t���̓L���b�V���D��
    ���O�L���b�V���͑S�Č����ʂ̃R�[�h�����B�Č����Ƃ̃��S�E�ݒ�́A���̈Č����J�����Ƃ���1�񂾂��ۑ����� */
-var CACHE_NAME = 'alert-cube-sites-20261207-jmasvg';
+var CACHE_NAME = 'alert-cube-sites-20261208-newyear';
 var PRECACHE = [
   './config/site-config.js?v=20260921-suminoe',
   './safety/version.js?v=20260921-suminoe',
@@ -8,7 +8,7 @@ var PRECACHE = [
   './contents/modules.js?v=20261111-wxtech-public',
   './contents/news/index.js?v=20261112-news-newest',
   './contents/boards/index.js?v=20261111-sato-boards',
-  './contents/logo-scroll/index.js?v=20261117-meiban-lines',
+  './contents/logo-scroll/index.js?v=20261208-newyear',
   './contents/progress/index.js?v=20261005-progress-sheet',
   './contents/rain-radar/prefectures.js?v=20261005-rain-radar14',
   './contents/rain-radar/index.js?v=20261116-coast-map',
