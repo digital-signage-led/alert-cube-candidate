@@ -10,7 +10,7 @@
   "location": "愛知県一宮市",
   "latitude": 35.303887,
   "longitude": 136.802918,
-  "memo": "4面512×128。小牧のAC-0008とは別案件。右端固定ロゴなし。時刻下の白帯は淺沼組の横ロゴ。気象観測・WBGT・4日間予報・多言語の末尾は淺沼組マーク。地点名「一宮市」。地図は一宮市役所（本町）付近。現場の番地は未指定。一宮市に気温まで取れるアメダスはなく、WBGT・AMeDAS・予報気温は名古屋51106。予報は愛知県西部230010。警報は愛知県230000、一宮市2320300。熱中症アラート、近隣の挨拶、工程表、ニュース、工事進捗、スクローリングロゴは出さない。安全標識は、墜落・転落、フルハーネス、開口部、手すり・親綱の4枚を1周流す。雨雲レーダーは雨の有無にかかわらず出す。時刻・気象観測・雨雲レーダー・暑さ指数・4日間予報・多言語は1周。注意報・警報と台風は発表中だけ2周。凍結注意は再生の最後。名古屋の気温が3度以下のときだけ、4面を1周、凍・結・注・意を1秒ずつ、帯を2周。",
+  "memo": "4面512×128。小牧のAC-0008とは別案件。右端固定ロゴなし。時刻下の白帯は淺沼組の横ロゴ。気象観測・WBGT・4日間予報・多言語の末尾は淺沼組マーク。地点名「一宮市」。地図は一宮市役所（本町）付近。現場の番地は未指定。一宮市に気温まで取れるアメダスはなく、WBGT・AMeDAS・予報気温は名古屋51106。予報は愛知県西部230010。警報は愛知県230000、一宮市2320300。熱中症アラート、近隣の挨拶、工程表、ニュース、工事進捗、スクローリングロゴは出さない。安全標識は、墜落・転落、重機接触、飛来・落下、挟まれ・巻き込まれ、感電、転倒、火災、強風の各4枚を、それぞれ1周流す。雨雲レーダーは雨の有無にかかわらず出す。時刻・気象観測・雨雲レーダー・暑さ指数・4日間予報・多言語は1周。注意報・警報と台風は発表中だけ2周。凍結注意は再生の最後。名古屋の気温が3度以下のときだけ、4面を1周、凍・結・注・意を1秒ずつ、帯を2周。",
   "ledger": [
     {
       "partner": "",
@@ -116,6 +116,104 @@
           { "src": "./assets/sites/AC-0009/safety_harness.jpg?v=1", "alt": "フルハーネス 使用ヨシ" },
           { "src": "./assets/sites/AC-0009/safety_opening.png?v=1", "alt": "開口部 足元確認" },
           { "src": "./assets/sites/AC-0009/safety_lifeline.png?v=1", "alt": "手すり・親綱 確認ヨシ" }
+        ]
+      },
+      {
+        "id": "machine-contact",
+        "label": "重機接触災害防止",
+        "layout": "posters",
+        "play": "slide",
+        "laps": 1,
+        "width": 512,
+        "images": [
+          { "src": "./assets/sites/AC-0000/machine_title.png?v=2", "alt": "重機接触災害防止" },
+          { "src": "./assets/sites/AC-0000/machine_signal.png?v=2", "alt": "合図を確認してから接近" },
+          { "src": "./assets/sites/AC-0000/machine_away.png?v=2", "alt": "重機に近づかない" },
+          { "src": "./assets/sites/AC-0000/machine_swing.png?v=2", "alt": "旋回範囲立入禁止" }
+        ]
+      },
+      {
+        "id": "flying-fall",
+        "label": "飛来・落下災害防止",
+        "layout": "posters",
+        "play": "slide",
+        "laps": 1,
+        "width": 512,
+        "images": [
+          { "src": "./assets/sites/AC-0000/flying_title.png?v=1", "alt": "飛来・落下災害防止" },
+          { "src": "./assets/sites/AC-0000/flying_hoist.png?v=1", "alt": "吊り荷の下立入禁止" },
+          { "src": "./assets/sites/AC-0000/flying_overhead.png?v=1", "alt": "頭上注意落下物注意" },
+          { "src": "./assets/sites/AC-0000/flying_secure.png?v=1", "alt": "資材の固定落下防止" }
+        ]
+      },
+      {
+        "id": "caught-in",
+        "label": "挟まれ・巻き込まれ防止",
+        "layout": "posters",
+        "play": "slide",
+        "laps": 1,
+        "width": 512,
+        "images": [
+          { "src": "./assets/sites/AC-0000/safety/caught/01.png?v=2", "alt": "挟まれ巻き込まれ防止" },
+          { "src": "./assets/sites/AC-0000/safety/caught/02.png?v=2", "alt": "可動部に手を出さない" },
+          { "src": "./assets/sites/AC-0000/safety/caught/03.png?v=2", "alt": "点検前に機械を停止" },
+          { "src": "./assets/sites/AC-0000/safety/caught/04.png?v=2", "alt": "巻き込まれ服装確認" }
+        ]
+      },
+      {
+        "id": "electric-shock",
+        "label": "感電災害防止",
+        "layout": "posters",
+        "play": "slide",
+        "laps": 1,
+        "width": 512,
+        "images": [
+          { "src": "./assets/sites/AC-0000/safety/shock/01.png?v=2", "alt": "感電災害防止" },
+          { "src": "./assets/sites/AC-0000/safety/shock/02.png?v=2", "alt": "電線に触れない" },
+          { "src": "./assets/sites/AC-0000/safety/shock/03.png?v=2", "alt": "作業前に電源を切る" },
+          { "src": "./assets/sites/AC-0000/safety/shock/04.png?v=2", "alt": "傷んだ配線使用禁止" }
+        ]
+      },
+      {
+        "id": "trip-fall",
+        "label": "転倒災害防止",
+        "layout": "posters",
+        "play": "slide",
+        "laps": 1,
+        "width": 512,
+        "images": [
+          { "src": "./assets/sites/AC-0000/safety/trip/01.png?v=2", "alt": "転倒災害防止" },
+          { "src": "./assets/sites/AC-0000/safety/trip/02.png?v=2", "alt": "段差注意足元確認" },
+          { "src": "./assets/sites/AC-0000/safety/trip/03.png?v=1", "alt": "通路の整理整頓" },
+          { "src": "./assets/sites/AC-0000/safety/trip/04.png?v=1", "alt": "濡れた床すべり注意" }
+        ]
+      },
+      {
+        "id": "fire-prevent",
+        "label": "火災予防",
+        "layout": "posters",
+        "play": "slide",
+        "laps": 1,
+        "width": 512,
+        "images": [
+          { "src": "./assets/sites/AC-0000/safety/fire/01.png?v=2", "alt": "火災予防火気注意" },
+          { "src": "./assets/sites/AC-0000/safety/fire/02.png?v=2", "alt": "火気の周囲可燃物なし" },
+          { "src": "./assets/sites/AC-0000/safety/fire/03.png?v=2", "alt": "消火器位置確認" },
+          { "src": "./assets/sites/AC-0000/safety/fire/04.png?v=2", "alt": "作業後残り火確認" }
+        ]
+      },
+      {
+        "id": "strong-wind",
+        "label": "強風作業注意",
+        "layout": "posters",
+        "play": "slide",
+        "laps": 1,
+        "width": 512,
+        "images": [
+          { "src": "./assets/sites/AC-0000/safety/wind/01.png?v=2", "alt": "強風時作業注意" },
+          { "src": "./assets/sites/AC-0000/safety/wind/02.png?v=2", "alt": "高所作業強風注意" },
+          { "src": "./assets/sites/AC-0000/safety/wind/03.png?v=2", "alt": "資材を固定飛散防止" },
+          { "src": "./assets/sites/AC-0000/safety/wind/04.png?v=2", "alt": "強風時は作業中止" }
         ]
       }
     ]
