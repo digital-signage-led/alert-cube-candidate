@@ -10,7 +10,7 @@
     <script src="./contents/registry.js?v=20261111-wxtech-public"></script>
     <script src="./contents/modules.js?v=20261111-wxtech-public"></script>
     <script src="./contents/news/index.js?v=20261112-news-newest"></script>
-    <script src="./contents/boards/index.js?v=20261208-site-info"></script>
+    <script src="./contents/boards/index.js?v=20261208-full-frame"></script>
     <script src="./contents/logo-scroll/index.js?v=20261208-newyear"></script>
     <script src="./contents/progress/index.js?v=20261005-progress-sheet"></script>
     <script src="./contents/rain-radar/prefectures.js?v=20261005-rain-radar14"></script>
@@ -2077,6 +2077,14 @@
             overflow: hidden; background: #000;
         }
         .kotei-poster img { display: block; width: 128px; height: 128px; object-fit: cover; }
+        .kotei-poster.is-wide {
+            width: var(--poster-w) !important; height: 128px !important;
+            flex: 0 0 var(--poster-w) !important; max-width: none !important;
+        }
+        .kotei-poster.is-wide img {
+            width: var(--poster-w) !important; height: 128px !important;
+            max-width: none !important; object-fit: fill !important;
+        }
         .kotei-stage {
             position: relative; width: 512px; height: 128px; overflow: hidden;
             flex: 0 0 512px; background: #000;
@@ -17753,10 +17761,60 @@
                 const speed = phase.speed != null ? Number(phase.speed) : api.speedOf(cfg);
                 runSceneScrollAfterHold_(function () {
                     if (gen !== boardsPlayGen_) return;
+                    if (built.step > 128) {
+                        runFullPosterSteps_();
+                        return;
+                    }
                     runLapScroll_(boardsTrack, built.setWidth || 512, laps, speed, 'boards', function () {
                         advancePhase_();
                     });
                 });
+                function runFullPosterSteps_() {
+                    const step = built.step;
+                    const setWidth = built.setWidth;
+                    const frames = Math.max(1, Math.round(setWidth / step));
+                    const total = frames * laps;
+                    let index = 0;
+                    const holdMs = 2800;
+                    const slideMs = 640;
+                    function holdFrame() {
+                        if (gen !== boardsPlayGen_) return;
+                        if (index >= total) {
+                            advancePhase_();
+                            return;
+                        }
+                        const origin = -((index % frames) * step);
+                        applyScrollX_(boardsTrack, origin);
+                        clearBoardsHold_();
+                        boardsHoldTimerId_ = setTimeout(function () {
+                            boardsHoldTimerId_ = null;
+                            if (gen !== boardsPlayGen_) return;
+                            const next = index + 1;
+                            if (next >= total) {
+                                advancePhase_();
+                                return;
+                            }
+                            const target = (next % frames === 0) ? -setWidth : -((next % frames) * step);
+                            const t0 = performance.now();
+                            function anim(now) {
+                                if (gen !== boardsPlayGen_) return;
+                                const p = Math.min(1, (now - t0) / slideMs);
+                                const eased = p * p * (3 - 2 * p);
+                                applyScrollX_(boardsTrack, origin + (target - origin) * eased);
+                                if (p < 1) {
+                                    sceneBoardsAnimId = requestAnimationFrame(anim);
+                                    return;
+                                }
+                                sceneBoardsAnimId = null;
+                                if (next % frames === 0) applyScrollX_(boardsTrack, 0);
+                                index = next;
+                                holdFrame();
+                            }
+                            sceneBoardsAnimId = requestAnimationFrame(anim);
+                        }, holdMs);
+                    }
+                    holdFrame();
+                }
             }
             playPhase_();
         } catch (err) {

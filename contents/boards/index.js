@@ -238,9 +238,8 @@
     if (w === 128) {
       return '<div class="kotei-poster"><img src="' + escapeHtml(img.src) + '" alt="' + escapeHtml(img.alt || '') + '" decoding="sync"></div>';
     }
-    var box = 'width:' + w + 'px;height:128px;flex:0 0 ' + w + 'px;max-width:' + w + 'px';
-    var pic = 'display:block;width:' + w + 'px;height:128px;max-width:none;object-fit:fill';
-    return '<div class="kotei-poster" style="' + box + '"><img style="' + pic + '" src="' + escapeHtml(img.src) + '" alt="' + escapeHtml(img.alt || '') + '" decoding="sync"></div>';
+    return '<div class="kotei-poster is-wide" style="--poster-w:' + w + 'px;width:' + w + 'px;height:128px;flex:0 0 ' + w + 'px;max-width:none">' +
+      '<img style="display:block;width:' + w + 'px;height:128px;max-width:none;object-fit:fill" src="' + escapeHtml(img.src) + '" alt="' + escapeHtml(img.alt || '') + '" decoding="sync"></div>';
   }
 
   function posterSlideHtml(phase, faces, laps) {
@@ -252,7 +251,11 @@
     for (var i = 0; i < times; i++) html += row;
     var width = 0;
     images.forEach(function (img) { width += posterWidth(img); });
-    return { html: html, setWidth: width };
+    var step = 0;
+    if (images.length && images.every(function (img) { return posterWidth(img) === posterWidth(images[0]); }) && posterWidth(images[0]) > 128) {
+      step = posterWidth(images[0]);
+    }
+    return { html: html, setWidth: width, step: step };
   }
 
   function posterFrameHtml(phase, index, faces) {
