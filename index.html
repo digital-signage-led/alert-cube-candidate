@@ -17254,7 +17254,11 @@
         if (useContentOrder_() && !DEMO_ONLY) advanceContentOrder_();
         else gotoAfterScene3Tail_();
     }
-    /* 全案件同じ。表示範囲の予報コマに雨雲があるときだけ出し、予報コマを1周して次へ進む。 */
+    /* 雨が写っているときだけ出す。案件が rainRadarAlways のときは、雨がなくても出す。 */
+    function rainRadarAlways_() {
+        const p = (siteCfg_() && siteCfg_().presentation) || {};
+        return p.rainRadarAlways === true;
+    }
     function startRainRadarOrSkip_() {
         const api = window.AlertCubeRainRadar;
         if ((!contentOn_('rain-radar') && DEMO_ONLY !== 'rain-radar') || !sceneRainRadar || !api) {
@@ -17266,7 +17270,7 @@
                 skipRainRadarScene_();
                 return;
             }
-            if (DEMO_ONLY === 'rain-radar') {
+            if (DEMO_ONLY === 'rain-radar' || rainRadarAlways_()) {
                 rainRadarReadyPlan_ = plan;
                 transitionToScene(sceneRainRadar, playSceneRainRadar);
                 return;
