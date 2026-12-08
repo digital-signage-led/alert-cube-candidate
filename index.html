@@ -11,7 +11,7 @@
     <script src="./contents/modules.js?v=20261111-wxtech-public"></script>
     <script src="./contents/news/index.js?v=20261112-news-newest"></script>
     <script src="./contents/boards/index.js?v=20261123-car-same"></script>
-    <script src="./contents/logo-scroll/index.js?v=20261124-wind"></script>
+    <script src="./contents/logo-scroll/index.js?v=20261208-newyear"></script>
     <script src="./contents/progress/index.js?v=20261005-progress-sheet"></script>
     <script src="./contents/rain-radar/prefectures.js?v=20261005-rain-radar14"></script>
     <script src="./contents/rain-radar/index.js?v=20261116-coast-map"></script>
@@ -1729,6 +1729,10 @@
         #sceneLogo .logo-face-img {
             display: block; width: 100%; height: 128px; max-height: 128px;
             object-fit: contain; background: #ffffff;
+        }
+        #sceneLogo .logo-face-panel.logo-hold { background: transparent; }
+        #sceneLogo .logo-hold .logo-face-img {
+            width: 100%; height: 128px; object-fit: fill; background: transparent;
         }
         #sceneLogo .logo-char { position: relative; }
         #sceneLogo .logo-char .logo-face-img,
@@ -17762,7 +17766,7 @@
                 return;
             }
             let built = api.buildTrackHtml(cfg);
-            if (!built.html && scrollId !== 'brand') {
+            if (!built.html && !(built.steps && built.steps.length) && !(built.switches && built.switches.length) && scrollId !== 'brand') {
                 const src = (window.SIGNAGE_CONFIG && (window.SIGNAGE_CONFIG.logoWideSrc || window.SIGNAGE_CONFIG.logoSrc)) || '';
                 if (src) {
                     built = api.buildTrackHtml({
@@ -17861,6 +17865,16 @@
                     const step = steps[n];
                     n += 1;
                     if (step.type === 'switch') playOneFaceSwitch_(step.html, nextStep, icing ? 1000 : 0);
+                    else if (step.type === 'hold') {
+                        logoFaceTrack.innerHTML = step.html;
+                        logoFaceTrack.style.width = step.setWidth + 'px';
+                        applyScrollX_(logoFaceTrack, 0);
+                        if (logoSwitchTimerId) { clearTimeout(logoSwitchTimerId); logoSwitchTimerId = null; }
+                        logoSwitchTimerId = setTimeout(function () {
+                            logoSwitchTimerId = null;
+                            nextStep();
+                        }, Math.max(1000, Number(step.holdMs) || 4000));
+                    }
                     else {
                         const wind = !!(step.html && step.html.indexOf('wind-banner') >= 0);
                         const hold = wind ? 0 : (icing ? 1000 : (n > 1 ? 1000 : 0));
