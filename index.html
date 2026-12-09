@@ -11084,6 +11084,7 @@
         applyDenshoExtrasToDom_(bundle.extra);
         lastDenshoBundle_ = bundle;
         applyRecordChannel_(bundle);
+        fitScene2BodyText();
         applyWbgtInSeason_();
         moeService_ = true;
         wbgtFetchOk_ = true;
@@ -12683,9 +12684,9 @@
         const maxW = 116;
         document.querySelectorAll('#scene2 .s2-bar-label').forEach(el => {
             let size = 20;
-            const minSize = 14;
+            const minSize = 11;
             el.style.fontSize = size + 'px';
-            while (size > minSize && el.scrollWidth > maxW) {
+            while (size > minSize && el.scrollWidth > 112) {
                 size -= 1;
                 el.style.fontSize = size + 'px';
             }
@@ -12727,6 +12728,7 @@
             }
         });
         const s2ValWraps = document.querySelectorAll('#scene2 .s2-val');
+        const fitMaxW = 108;
         s2ValWraps.forEach(wrap => {
             const num = wrap.querySelector('.s2-num');
             const unit = wrap.querySelector('.s2-unit');
@@ -12736,7 +12738,7 @@
             num.style.fontSize = size + 'px';
             if (unit) unit.style.fontSize = unitSize + 'px';
             let guard = 24;
-            while (guard-- > 0 && measureS2ValContentWidth_(wrap) > maxW) {
+            while (guard-- > 0 && measureS2ValContentWidth_(wrap) > fitMaxW) {
                 if (size > 24) {
                     size -= 1;
                     num.style.fontSize = size + 'px';
