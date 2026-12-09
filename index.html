@@ -12733,13 +12733,15 @@
             const num = wrap.querySelector('.s2-num');
             const unit = wrap.querySelector('.s2-unit');
             if (!num) return;
+            const numeric = /^-?[\d.]+$/.test((num.textContent || '').trim());
+            const minNum = numeric ? 22 : 13;
             let size = 40;
             let unitSize = unit ? 20 : 0;
             num.style.fontSize = size + 'px';
             if (unit) unit.style.fontSize = unitSize + 'px';
-            let guard = 24;
+            let guard = 30;
             while (guard-- > 0 && measureS2ValContentWidth_(wrap) > fitMaxW) {
-                if (size > 24) {
+                if (size > minNum) {
                     size -= 1;
                     num.style.fontSize = size + 'px';
                     continue;
