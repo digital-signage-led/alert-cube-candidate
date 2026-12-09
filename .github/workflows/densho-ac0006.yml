@@ -1,0 +1,31 @@
+name: Update Nishiki densho snapshot
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch 記録chセカンド
+        run: |
+          curl -fsSL -o assets/sites/AC-0006/densho-latest.json \
+            "https://densho-bato.com/member/get_json_data_latest?term_id=1&pgn=rs58012"
+          curl -fsSL -o assets/sites/AC-0006/densho-noise.json \
+            "https://densho-bato.com/member/json/get_signage_data?term_id=1&layout_id=5&design_id=0&pattern_id=1&pgn=rs58012"
+          curl -fsSL -o assets/sites/AC-0006/densho-vibration.json \
+            "https://densho-bato.com/member/json/get_signage_data?term_id=1&layout_id=5&design_id=0&pattern_id=2&pgn=rs58012"
+      - name: Publish snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/sites/AC-0006/densho-latest.json assets/sites/AC-0006/densho-noise.json assets/sites/AC-0006/densho-vibration.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update Nishiki densho snapshot"
+          git push

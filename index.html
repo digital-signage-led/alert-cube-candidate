@@ -10937,15 +10937,30 @@
         try { localStorage.setItem(key, JSON.stringify(data)); } catch (_) {}
         return data;
     }
+    function denshoSnapshotFor_(apiUrl) {
+        const d = siteCfg_().densho || {};
+        const url = String(apiUrl || '').trim();
+        const pairs = [
+            [d.apiUrl, d.snapshotUrl],
+            [d.signageUrl, d.signageSnapshotUrl],
+            [d.vibrationUrl, d.vibrationSnapshotUrl]
+        ];
+        for (let i = 0; i < pairs.length; i++) {
+            if (url && String(pairs[i][0] || '').trim() === url && String(pairs[i][1] || '').trim()) {
+                return String(pairs[i][1]).trim();
+            }
+        }
+        return '';
+    }
     function denshoFetchUrls_(apiUrl) {
         const urls = [];
-        const snapshot = String((siteCfg_().densho && siteCfg_().densho.snapshotUrl) || '').trim();
+        const snapshot = denshoSnapshotFor_(apiUrl);
         const api = window.AlertCubeDensho;
         const reader = api && api.readerUrl ? api.readerUrl(apiUrl) : '';
         const proxy = denshoProxyUrl_(apiUrl);
         if (proxy) urls.push(proxy);
-        if (reader) urls.push(reader);
         if (snapshot) urls.push(snapshot);
+        if (reader) urls.push(reader);
         return urls;
     }
     function denshoObservedFresh_(bundle) {
@@ -16479,14 +16494,12 @@
         return urls;
     }
     function denshoRelayUrls_(apiUrl) {
-        const urls = [];
+        const urls = denshoFetchUrls_(apiUrl).slice();
         if (window.AlertCubeDensho && window.AlertCubeDensho.allowedApiUrl(apiUrl)) {
-            urls.push('https://proxy.cors.dev/' + apiUrl);
-            urls.push('https://cors.tools/' + apiUrl);
+            ['https://proxy.cors.dev/' + apiUrl, 'https://cors.tools/' + apiUrl].forEach(function (url) {
+                if (urls.indexOf(url) < 0) urls.push(url);
+            });
         }
-        denshoFetchUrls_(apiUrl).forEach(function (url) {
-            if (url && urls.indexOf(url) < 0) urls.push(url);
-        });
         return urls;
     }
     function denshoPayloadOk_(json) {

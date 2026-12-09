@@ -43,8 +43,12 @@
     "bannerSrc": "./assets/sites/AC-0006/logo_wide.png?v=1"
   },
   "densho": {
+    "apiUrl": "https://densho-bato.com/member/get_json_data_latest?term_id=1&pgn=rs58012",
+    "snapshotUrl": "./assets/sites/AC-0006/densho-latest.json",
     "signageUrl": "https://densho-bato.com/member/json/get_signage_data?term_id=1&layout_id=5&design_id=0&pattern_id=1&pgn=rs58012",
+    "signageSnapshotUrl": "./assets/sites/AC-0006/densho-noise.json",
     "vibrationUrl": "https://densho-bato.com/member/json/get_signage_data?term_id=1&layout_id=5&design_id=0&pattern_id=2&pgn=rs58012",
+    "vibrationSnapshotUrl": "./assets/sites/AC-0006/densho-vibration.json",
     "dataIntervalSec": 60,
     "sourceLogo": "./assets/sites/AC-0006/kiroku-ch-second.png?v=3"
   },
@@ -100,10 +104,10 @@
     "observation": { "on": true },
     "weather": { "on": true },
     "temperature": { "on": true },
-    "rain": { "on": false },
-    "wind": { "on": false },
-    "humidity": { "on": false },
-    "pressure": { "on": false },
+    "rain": { "on": true },
+    "wind": { "on": true },
+    "humidity": { "on": true },
+    "pressure": { "on": true },
     "temp-range": { "on": true },
     "wbgt": { "on": true },
     "wbgt-i18n": { "on": true },

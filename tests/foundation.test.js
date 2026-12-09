@@ -632,10 +632,14 @@ test('AC-0006 は錦建設広島市中区の通常版', function () {
   assert.strictEqual(site.contents.typhoon.on, true);
   assert.strictEqual(site.contents.disaster.on, true);
   assert.strictEqual(site.contents.clock.on, false);
-  assert.strictEqual(site.contents.rain.on, false);
-  assert.strictEqual(site.contents.wind.on, false);
-  assert.strictEqual(site.contents.humidity.on, false);
-  assert.strictEqual(site.contents.pressure.on, false);
+  assert.strictEqual(site.contents.rain.on, true);
+  assert.strictEqual(site.contents.wind.on, true);
+  assert.strictEqual(site.contents.humidity.on, true);
+  assert.strictEqual(site.contents.pressure.on, true);
+  assert.ok(site.densho.apiUrl.indexOf('pgn=rs58012') >= 0);
+  assert.ok(site.densho.snapshotUrl.indexOf('AC-0006/densho-latest.json') >= 0);
+  assert.ok(site.densho.signageSnapshotUrl.indexOf('AC-0006/densho-noise.json') >= 0);
+  assert.ok(site.densho.vibrationSnapshotUrl.indexOf('AC-0006/densho-vibration.json') >= 0);
   assert.strictEqual(site.contents.weather.on, true);
   assert.strictEqual(site.contents.temperature.on, true);
   assert.strictEqual(site.contents['temp-range'].on, true);

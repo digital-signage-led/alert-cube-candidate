@@ -1,0 +1,37 @@
+{
+  "signage_data": {
+    "term_id": 0,
+    "term_name": "",
+    "scr_type": "5",
+    "design": "0",
+    "message": "",
+    "data_date": "20261209140018",
+    "values": [
+      {
+        "type": "data",
+        "name": "端末1",
+        "meas_equip": "振動",
+        "distinguished_name": "振動",
+        "value_name": "L10",
+        "value1": "47.8",
+        "unit": "dB",
+        "value2": "",
+        "threshold_over": "no",
+        "icon_class": ""
+      },
+      {
+        "type": "data",
+        "name": "",
+        "meas_equip": "",
+        "distinguished_name": "",
+        "value_name": "",
+        "value1": "",
+        "unit": "",
+        "value2": "",
+        "threshold_over": "",
+        "icon_class": ""
+      }
+    ],
+    "update_interval": "60"
+  }
+}
