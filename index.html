@@ -4670,6 +4670,7 @@
         return 'http://127.0.0.1:3213/densho?src=' + encodeURIComponent(apiUrl);
     }
     function scene2TypesOn_() {
+        if (recordChannel_()) return scene2ScrollOrder_().slice();
         return SCENE2_TYPE_ORDER.filter(function (type) {
             return !window.AlertCubeContent || window.AlertCubeContent.panelOn(type);
         });
@@ -9630,6 +9631,34 @@
         const custom = siteCfg_() && siteCfg_().presentation && siteCfg_().presentation.observationOrder;
         return (Array.isArray(custom) && custom.length) ? custom : SCENE2_SCROLL_ORDER;
     }
+    function recordChannel_() {
+        const order = scene2ScrollOrder_();
+        return order.indexOf('uvraw') >= 0;
+    }
+    const RECORD_MEAS_NAMES = ['最高', '平均', 'Leq', 'Lmin', 'Lmax', 'L05', 'L10', 'L50', 'L90', 'L95'];
+    const RECORD_FACE = {
+        maxwind: ['最大風速', 'm/s'],
+        winddeg: ['方位', '度'],
+        uvraw: ['紫外線', ''],
+        uvindex: ['UV指数', ''],
+        rainbgn: ['降り始め', 'mm'],
+        seapres: ['海面気圧', 'hPa'],
+        signal: ['電波状況', ''],
+        voltage: ['電圧', 'V']
+    };
+    RECORD_MEAS_NAMES.forEach(function (name, index) {
+        RECORD_FACE['vib' + (index + 1)] = ['振動' + name, 'dB'];
+        RECORD_FACE['noi' + (index + 1)] = ['騒音' + name, 'dB'];
+    });
+    RECORD_FACE.vibch = ['振動ch', ''];
+    RECORD_FACE.vibsig = ['振動信号', ''];
+    RECORD_FACE.noich = ['騒音ch', ''];
+    RECORD_FACE.noisig = ['騒音信号', ''];
+    function recordFaceHtml_(type, label, unit) {
+        const compact = label.length > 4 ? ' s2-panel-compact' : '';
+        const unitHtml = unit ? '<span class="s2-unit">' + unit + '</span>' : '';
+        return '<div class="s2-panel-data s2-strip' + compact + '" data-s2="' + type + '"><div class="s2-top-bar"><span class="s2-bar-label">' + label + '</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num rec-' + type + '">--</span>' + unitHtml + '</div></div></div>';
+    }
     const SCENE2_PANEL_COUNT = SCENE2_FACE_COUNT;
     const SCENE2_LAPS = 1;
     const SCENE2_SCROLL_PX = 0.8;
@@ -10995,6 +11024,37 @@
         throw lastErr || new Error('見守り伝書鳩の取得に失敗');
     }
     let lastDenshoExtra_ = null;
+    let lastDenshoBundle_ = null;
+    function recordNum_(value, digits) {
+        if (value == null || value === '') return '--';
+        const n = Number(value);
+        if (!Number.isFinite(n)) return String(value);
+        return digits == null ? String(n) : n.toFixed(digits);
+    }
+    function applyRecordChannel_(bundle) {
+        if (!recordChannel_() || !bundle || !bundle.record) return;
+        const r = bundle.record;
+        setTextAll('.temp-val', recordNum_(bundle.temp, 1));
+        setTextAll('.humi-val', recordNum_(r.humi, 1));
+        setTextAll('.rec-maxwind', recordNum_(r.maxWind, 1));
+        setTextAll('.rec-winddeg', recordNum_(r.windDeg, 0));
+        setTextAll('.pres-val', recordNum_(r.atmos, 0));
+        setTextAll('.rec-seapres', recordNum_(r.sea, 0));
+        setTextAll('.rec-uvraw', recordNum_(r.uv, 0));
+        setTextAll('.rec-uvindex', recordNum_(r.uvIndex, 0));
+        setTextAll('.rec-rainbgn', recordNum_(r.rainBgn, 1));
+        setTextAll('.wbgt-val', recordNum_(r.wbgt, 0));
+        setTextAll('.rec-signal', r.signal || '--');
+        setTextAll('.rec-voltage', recordNum_(r.voltage, 1));
+        (r.sensors || []).forEach(function (sensor, index) {
+            const prefix = index === 0 ? 'vib' : 'noi';
+            setTextAll('.rec-' + prefix + 'ch', sensor.ch || '--');
+            setTextAll('.rec-' + prefix + 'sig', sensor.signal || '--');
+            (sensor.metrics || []).forEach(function (metric, metricIndex) {
+                setTextAll('.rec-' + prefix + (metricIndex + 1), recordNum_(metric.value, 1));
+            });
+        });
+    }
     function denshoExtraText_(value, digits) {
         if (value == null || !Number.isFinite(Number(value))) return '--';
         return digits > 0 ? Number(value).toFixed(digits) : String(Math.round(Number(value)));
@@ -11022,6 +11082,8 @@
         const live = applyJmaAmedasToDom(bundle.obs, bundle.observedAt);
         if (bundle.windDirStr) setTextAll('.dir-val', bundle.windDirStr);
         applyDenshoExtrasToDom_(bundle.extra);
+        lastDenshoBundle_ = bundle;
+        applyRecordChannel_(bundle);
         applyWbgtInSeason_();
         moeService_ = true;
         wbgtFetchOk_ = true;
@@ -12255,7 +12317,7 @@
             case 'rain':
                 return '<div class="s2-panel-data s2-strip" data-s2="rain"><div class="s2-top-bar"><span class="s2-bar-label">降水量</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num rain-val">' + n('rain') + '</span><span class="s2-unit">mm</span></div></div></div>';
             case 'wdir':
-                return '<div class="s2-panel-data s2-strip" data-s2="wdir"><div class="s2-top-bar"><span class="s2-bar-label">風向き</span></div><div class="s2-body"><div class="s2-dir-text dir-val">' + n('wdir') + '</div></div></div>';
+                return '<div class="s2-panel-data s2-strip" data-s2="wdir"><div class="s2-top-bar"><span class="s2-bar-label">' + (recordChannel_() ? '風向' : '風向き') + '</span></div><div class="s2-body"><div class="s2-dir-text dir-val">' + n('wdir') + '</div></div></div>';
             case 'wind':
                 return '<div class="s2-panel-data s2-strip" data-s2="wind"><div class="s2-top-bar"><span class="s2-bar-label">風速</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num wind-val">' + n('wind') + '</span><span class="s2-unit">m/s</span></div></div></div>';
             case 'pres':
@@ -12275,7 +12337,7 @@
             case 'rain24h':
                 return '<div class="s2-panel-data s2-strip s2-panel-compact" data-s2="rain24h"><div class="s2-top-bar"><span class="s2-bar-label">24時間雨量</span></div><div class="s2-body"><div class="s2-val"><span class="s2-num rain24h-val">--</span><span class="s2-unit">mm</span></div></div></div>';
             default:
-                return '';
+                return RECORD_FACE[type] ? recordFaceHtml_(type, RECORD_FACE[type][0], RECORD_FACE[type][1]) : '';
         }
     }
     /** 気象観測: スクロールなし。種別ごとに4面を同一内容で固定切替 */
@@ -12336,6 +12398,7 @@
         conveyor.style.transition = 'none';
         applyScrollX_(conveyor, 0);
         if (s2) s2.classList.add('scene2-scroll-mode');
+        if (lastDenshoBundle_) applyRecordChannel_(lastDenshoBundle_);
         return types;
     }
     function paintScene2Type_(typeIdx) {
@@ -12456,6 +12519,8 @@
         return formatScene2ObsClock_(ms != null ? new Date(ms) : new Date());
     }
     function scene2FootTextForType_(type, obs) {
+        if (recordChannel_() && /^(vib|noi)[0-9]+$/.test(type)) return '10分';
+        if (recordChannel_() && type === 'wbgt') return obs.stamp + '時点';
         if (scene2StampUsesNow_()) return scene2NowObs_().stamp + '時点';
         switch (type) {
             case 'rain': return obs.time + '・10分';
@@ -16494,12 +16559,14 @@
         return urls;
     }
     function denshoRelayUrls_(apiUrl) {
-        const urls = denshoFetchUrls_(apiUrl).slice();
+        const urls = [];
         if (window.AlertCubeDensho && window.AlertCubeDensho.allowedApiUrl(apiUrl)) {
-            ['https://proxy.cors.dev/' + apiUrl, 'https://cors.tools/' + apiUrl].forEach(function (url) {
-                if (urls.indexOf(url) < 0) urls.push(url);
-            });
+            urls.push('https://proxy.cors.dev/' + apiUrl);
+            urls.push('https://cors.tools/' + apiUrl);
         }
+        denshoFetchUrls_(apiUrl).forEach(function (url) {
+            if (url && urls.indexOf(url) < 0) urls.push(url);
+        });
         return urls;
     }
     function denshoPayloadOk_(json) {

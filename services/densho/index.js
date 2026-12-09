@@ -103,7 +103,38 @@
         rain1h: finite_(sensu.rain_1h),
         rain24h: finite_(sensu.rain_24h)
       },
+      record: {
+        humi: finite_(sensu.humi),
+        atmos: finite_(row.atmos),
+        sea: finite_(row.sea_level_pressure),
+        windDeg: finite_(sensu.wind_dir),
+        maxWind: finite_(sensu.max_wind_speed),
+        uv: finite_(sensu.uv),
+        uvIndex: finite_(sensu.uvi),
+        rainBgn: finite_(sensu.rain_bgn),
+        wbgt: wbgt,
+        signal: String(row.signal_strength || '').trim(),
+        voltage: finite_(row.power_voltage),
+        sensors: [sensorRecord_(term.flex_data && term.flex_data.sensor_1), sensorRecord_(term.flex_data && term.flex_data.sensor_2)]
+      },
       wbgtSlots: slots
+    };
+  }
+
+  function sensorRecord_(sensor) {
+    if (!sensor) return { ch: '', signal: '', metrics: [] };
+    var metrics = [];
+    for (var i = 1; i <= 10; i++) {
+      var item = sensor['meas_type_' + i] || {};
+      metrics.push({
+        name: String(item.measurement_name || ''),
+        value: finite_(item.value)
+      });
+    }
+    return {
+      ch: sensor.ch == null ? '' : String(sensor.ch),
+      signal: String(sensor.signal_type || ''),
+      metrics: metrics
     };
   }
 
