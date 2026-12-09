@@ -632,14 +632,10 @@ test('AC-0006 は錦建設広島市中区の通常版', function () {
   assert.strictEqual(site.contents.typhoon.on, true);
   assert.strictEqual(site.contents.disaster.on, true);
   assert.strictEqual(site.contents.clock.on, false);
-  assert.strictEqual(site.contents.rain.on, true);
-  assert.strictEqual(site.contents.wind.on, true);
-  assert.strictEqual(site.contents.humidity.on, true);
-  assert.strictEqual(site.contents.pressure.on, true);
-  assert.ok(site.densho.apiUrl.indexOf('pgn=rs58012') >= 0);
-  assert.ok(site.densho.snapshotUrl.indexOf('AC-0006/densho-latest.json') >= 0);
-  assert.ok(site.densho.signageSnapshotUrl.indexOf('AC-0006/densho-noise.json') >= 0);
-  assert.ok(site.densho.vibrationSnapshotUrl.indexOf('AC-0006/densho-vibration.json') >= 0);
+  assert.strictEqual(site.contents.rain.on, false);
+  assert.strictEqual(site.contents.wind.on, false);
+  assert.strictEqual(site.contents.humidity.on, false);
+  assert.strictEqual(site.contents.pressure.on, false);
   assert.strictEqual(site.contents.weather.on, true);
   assert.strictEqual(site.contents.temperature.on, true);
   assert.strictEqual(site.contents['temp-range'].on, true);
@@ -2531,7 +2527,7 @@ test('注意報・警報・危険警報・特別警報は全案件でオフ、�
       assert.ok(site.contentOrder.indexOf('warning') < 0, row.projectId + ' order warning');
       assert.ok(site.contentOrder.indexOf('warning-hero') < 0, row.projectId + ' order warning-hero');
     }
-    if (row.projectId === 'AC-0024') {
+    if (row.projectId === 'AC-0024' || row.projectId === 'AC-0037') {
       assert.strictEqual(site.contents.typhoon.on, false, row.projectId + ' typhoon');
       assert.strictEqual(site.contents['rain-radar'].on, false, row.projectId + ' rain-radar');
       return;
@@ -2897,6 +2893,35 @@ test('AC-0034 は昭和土木・名古屋市港区の4面本番設定', function
   assert.ok(foundation.validateSiteConfig(site).ok);
   assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'sites', 'AC-0034', 'logo_mark.png')));
   assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'sites', 'AC-0034', 'logo_foot.png')));
+});
+
+test('AC-0037 は記録chセカンドのJSONだけを出す', function () {
+  var densho = require('../services/densho/index.js');
+  var site = require('../sites/AC-0037.json');
+  var index = require('../sites/index.json');
+  assert.strictEqual(site.projectId, 'AC-0037');
+  assert.strictEqual(site.status, 'active');
+  assert.ok(site.densho.apiUrl.indexOf('pgn=rs58012') >= 0);
+  assert.ok(site.densho.snapshotUrl.indexOf('AC-0037/densho-latest.json') >= 0);
+  assert.deepStrictEqual(site.contentOrder, ['observation']);
+  assert.strictEqual(site.contents.weather.on, false);
+  assert.strictEqual(site.contents['temp-range'].on, false);
+  assert.strictEqual(site.contents.typhoon.on, false);
+  assert.strictEqual(site.contents['rain-radar'].on, false);
+  assert.ok(site.presentation.observationOrder.indexOf('weather') < 0);
+  assert.ok(site.presentation.observationOrder.indexOf('tmaxmin') < 0);
+  assert.ok(site.presentation.observationOrder.indexOf('temp') >= 0);
+  assert.ok(site.presentation.observationOrder.indexOf('uvraw') >= 0);
+  assert.ok(site.presentation.observationOrder.indexOf('uvindex') >= 0);
+  assert.ok(site.presentation.observationOrder.indexOf('vib1') >= 0);
+  assert.ok(site.presentation.observationOrder.indexOf('noi10') >= 0);
+  assert.ok(index.productionSites.indexOf('AC-0037') >= 0);
+  assert.ok(foundation.validateSiteConfig(site).ok);
+  var parsed = densho.parseLatest(require('../assets/sites/AC-0037/densho-latest.json'));
+  assert.strictEqual(parsed.record.sensors[0].ch, '7');
+  assert.strictEqual(parsed.record.sensors[1].ch, '8');
+  assert.strictEqual(parsed.record.sensors[0].metrics.length, 10);
+  assert.ok(parsed.record.signal);
 });
 
 console.log('');

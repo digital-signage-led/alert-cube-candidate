@@ -1,0 +1,28 @@
+name: Update record-channel snapshot
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch 記録chセカンド
+        run: |
+          mkdir -p assets/sites/AC-0037
+          curl -fsSL -o assets/sites/AC-0037/densho-latest.json \
+            "https://densho-bato.com/member/get_json_data_latest?term_id=1&pgn=rs58012"
+      - name: Publish snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/sites/AC-0037/densho-latest.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update record-channel snapshot"
+          git push
