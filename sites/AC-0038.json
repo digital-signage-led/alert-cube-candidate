@@ -11,7 +11,7 @@
   "latitude": 34.814358,
   "longitude": 135.650635,
   "elevation": null,
-  "memo": "4面512×128。デモ DM-0003 とは別番号。右端固定ロゴなし。時刻下の白帯は西松建設の横ロゴ。気象観測・WBGT・4日間予報・多言語の末尾は西松建設のマーク（地は #CAEDFA）。地点名「枚方市」。地図は枚方市役所付近。現場の番地は未指定。WBGT・AMeDASは枚方62046（気温・降水・風・湿度。気圧は大阪62078で補完）。予報は大阪府270000、気温は大阪62078。警報は大阪府270000、枚方市2721000。熱中症アラート、近隣の挨拶、ニュースは出さない。週間工程表は月曜から足場組立、外装工事、内装工事、仕上げ。工程表の注意報の札は出さない。時刻・気象観測・雨雲レーダー・暑さ指数・4日間予報・多言語は1周。注意報・警報と台風は発表中だけ2周。",
+  "memo": "4面512×128。デモ DM-0003 とは別番号。右端固定ロゴなし。時刻下の白帯は西松建設の横ロゴ。気象観測・WBGT・4日間予報・多言語の末尾は西松建設のマーク（地は #CAEDFA）。地点名「枚方市」。地図は枚方市役所付近。現場の番地は未指定。WBGT・AMeDASは枚方62046（気温・降水・風・湿度。気圧は大阪62078で補完）。予報は大阪府270000、気温は大阪62078。警報は大阪府270000、枚方市2721000。熱中症アラート、近隣の挨拶、ニュース、週間工程表は出さない。時刻・気象観測・雨雲レーダー・暑さ指数・4日間予報・多言語は1周。注意報・警報と台風は発表中だけ2周。",
   "ledger": [
     {
       "partner": "",
@@ -81,17 +81,7 @@
   },
   "season": { "override": null },
   "updateSettings": { "refreshMs": 60000 },
-  "schedule": {
-    "enabled": true,
-    "advisoryChip": false,
-    "weekStartsOn": 1,
-    "items": [
-      { "work": "足場組立", "sub": "" },
-      { "work": "外装工事", "sub": "" },
-      { "work": "内装工事", "sub": "" },
-      { "work": "仕上げ", "sub": "" }
-    ]
-  },
+  "schedule": { "enabled": false, "weekStartsOn": 1, "items": [] },
   "greeting": { "enabled": false, "title": "", "lines": [], "foot": "" },
   "presentation": {
     "warningLaps": 2,
@@ -106,7 +96,7 @@
     "observationTrailingLogo": true,
     "i18nTrailingLogo": true
   },
-  "contentOrder": [ "warning", "typhoon", "clock", "observation", "rain-radar", "lightning", "wbgt", "wbgt-i18n", "forecast", "schedule"],
+  "contentOrder": [ "warning", "typhoon", "clock", "observation", "rain-radar", "lightning", "wbgt", "wbgt-i18n", "forecast"],
   "contents": {
     "clock": { "on": true },
     "observation": { "on": true },
@@ -128,7 +118,7 @@
     "lightning": { "on": true },
     "disaster": { "on": false },
     "heat": { "on": false },
-    "schedule": { "on": true },
+    "schedule": { "on": false },
     "greeting": { "on": false },
     "news": { "on": false },
     "boards": { "on": false },
