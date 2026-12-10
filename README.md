@@ -49,6 +49,7 @@ npx --yes serve -l 3200
 - http://127.0.0.1:3200/?site=AC-0035 （ノバック 姫路市。4面）
 - http://127.0.0.1:3200/?site=AC-0036 （淺沼組 一宮市。4面）
 - http://127.0.0.1:3200/?site=AC-0038 （西松建設 枚方市。4面）
+- http://127.0.0.1:3200/?site=AC-0039 （安藤ハザマ クボタ大正工場。4面）
 - http://127.0.0.1:3200/?site=AC-0000 （内部テスト。本番端末へ登録しない）
 - http://127.0.0.1:3200/contents/ （V2.0コンテンツ確認一覧）
 - http://127.0.0.1:3200/?offseason=1
@@ -111,6 +112,7 @@ docs/               運用
 | AC-0035 | active | 株式会社ノバック / 兵庫県姫路市北条1丁目92番地。4面。窓口はレンタルのニッケン姫路営業所の清明太郎 |
 | AC-0036 | active | 株式会社淺沼組 / 愛知県一宮市。4面。小牧のAC-0008とは別 |
 | AC-0038 | active | 西松建設株式会社 / 大阪府枚方市。4面 |
+| AC-0039 | active | 株式会社安藤・間 / 大阪市大正区南恩加島7-1-22 クボタ大正工場内。4面 |
 
 発行済み ID は再利用しない。追加するときは `sites/_template.json` を新しい番号へ複製する。環境クラウドの騒音・振動がある案件は `sites/_template-ssc.json` を複製し、地点と `edamSsc.idNum` を入れる。デモは別番号で `status: demo` とし、`demoSites` にだけ入れる。`?demo=1` は演出で、外してもその番号は本番にならない。
 
@@ -164,6 +166,7 @@ node tests/visual-live.js http://127.0.0.1:3200
 - AC-0035: https://digital-signage-led.github.io/alert-cube-candidate/?site=AC-0035 （ノバック 姫路市。4面）
 - AC-0036: https://digital-signage-led.github.io/alert-cube-candidate/?site=AC-0036 （淺沼組 一宮市。4面）
 - AC-0038: https://digital-signage-led.github.io/alert-cube-candidate/?site=AC-0038 （西松建設 枚方市。4面）
+- AC-0039: https://digital-signage-led.github.io/alert-cube-candidate/?site=AC-0039 （安藤ハザマ クボタ大正工場。4面）
 - DM-0004: https://digital-signage-led.github.io/alert-cube-candidate/?site=DM-0004 （インテックス大阪 展示会。レンタルのニッケン。5面。本番端末へ登録しない）
 - DM-0008: https://digital-signage-led.github.io/alert-cube-candidate/?site=DM-0008 （短時間予報。本番端末へ登録しない）
 - DM-0015: https://digital-signage-led.github.io/alert-cube-candidate/?site=DM-0015&layout512=1&native640=0 （新しい見出しを2件。画面にはNHKニュースと書かない。パソコンでは画面いっぱいに拡大。本番端末へ登録しない）
