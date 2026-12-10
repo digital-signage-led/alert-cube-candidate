@@ -48,12 +48,12 @@
   "footSource": "取得データ：気象庁・環境省",
   "releasePin": null,
   "logo": {
-    "src": "./assets/sites/AC-0039/logo_mark.png?v=1",
+    "src": "./assets/sites/AC-0039/logo_mark.png?v=2",
     "wideSrc": "",
     "corpSrc": "",
     "footSrc": "",
     "panelBg": "#ffffff",
-    "bannerSrc": "./assets/sites/AC-0039/logo_foot.png?v=1"
+    "bannerSrc": "./assets/sites/AC-0039/logo_foot.png?v=2"
   },
   "moe": {
     "gasUrl": "https://script.google.com/macros/s/AKfycbzSTsappgfJTaJruOBJsbnCXSTPkeTBp39CXpvoSZsPQ0mWGs4KjSonC8_eZ2b1EeUXTQ/exec",
