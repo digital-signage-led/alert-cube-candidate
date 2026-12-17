@@ -2029,6 +2029,7 @@ test('AC-0024 は川崎重工・千葉中部作業所の騒音振動4面', funct
   assert.ok(site.logo.bannerSrc.indexOf('AC-0024/logo_foot.png') >= 0);
   assert.strictEqual(site.edamSsc.laps, 2);
   assert.strictEqual(site.presentation.sscLaps, 2);
+  assert.strictEqual(site.presentation.sscFoot, 'off');
   assert.strictEqual(site.contents.ssc.on, true);
   assert.strictEqual(site.contents.heat.on, true);
   assert.strictEqual(site.contents.warning.on, true);
