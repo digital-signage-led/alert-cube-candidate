@@ -2666,6 +2666,16 @@ test('雨雲レーダーは現場を中心にした降水ナウキャスト画�
   assert.strictEqual(radar.countRainPixels(wet, 2, 2, 1), 1);
   wet[3] = 40;
   assert.strictEqual(radar.countRainPixels(wet, 2, 2, 1), 0);
+  var pale = new Uint8ClampedArray(16);
+  pale[0] = 160; pale[1] = 210; pale[2] = 255; pale[3] = 255;
+  assert.strictEqual(radar.isPaleRainWash(160, 210, 255), true);
+  assert.strictEqual(radar.isPaleRainWash(242, 242, 255), true);
+  assert.strictEqual(radar.isPaleRainWash(0, 65, 255), false);
+  assert.strictEqual(radar.isPaleRainWash(250, 245, 0), false);
+  assert.strictEqual(radar.countRainPixels(pale, 2, 2, 1), 0);
+  var strong = new Uint8ClampedArray(16);
+  strong[0] = 0; strong[1] = 65; strong[2] = 255; strong[3] = 255;
+  assert.strictEqual(radar.countRainPixels(strong, 2, 2, 1), 1);
 });
 
 test('時刻・気象・予報・多言語はWBGT提供中は暑さ指数の色', function () {

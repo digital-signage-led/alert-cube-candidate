@@ -3,6 +3,7 @@
  * 台風情報と同じく 128×128 を4面に並べ、各面は現場を中心にした同じレーダー。
  * 下地は県の外形だけ。線は海岸の輪郭と県境で、雨雲の上にも重ねる。琵琶湖など内水面は海の色にしない。
  * 国土は雨の青・黄・赤が沈まない灰色。県境は白い細線。
+ * 薄い水色（242,242,255 と 160,210,255）は不透明で、雨域が広いと4面が青一色になる。その2色は塗らない。
  * targetTimes の時刻数字は協定世界時。
  */
 (function (global) {
@@ -138,6 +139,13 @@
 
   var RAIN_ALPHA = 128;
 
+  /* ナウキャストの最弱2色。不透明のまま置くと、雨域が広い案件は4面が青一色になる。 */
+  function isPaleRainWash_(r, g, b) {
+    if (b < 220 || g < 180) return false;
+    if (r >= 220 && g >= 220) return true;
+    return r >= 140 && r < 210 && g > r;
+  }
+
   function countRainPixels(data, width, height, step) {
     if (!data || !width || !height) return 0;
     var stride = step > 1 ? step : 1;
@@ -147,8 +155,10 @@
     var i;
     for (y = 0; y < height; y += stride) {
       for (x = 0; x < width; x += stride) {
-        i = (y * width + x) * 4 + 3;
-        if (data[i] >= RAIN_ALPHA) rain += 1;
+        i = (y * width + x) * 4;
+        if (data[i + 3] < RAIN_ALPHA) continue;
+        if (isPaleRainWash_(data[i], data[i + 1], data[i + 2])) continue;
+        rain += 1;
       }
     }
     return rain;
@@ -164,6 +174,7 @@
         resolve(img || null);
       }
       var img = new Image();
+      if (!attempt) img.crossOrigin = 'anonymous';
       var timer = setTimeout(function () {
         img.onload = null;
         img.onerror = null;
@@ -181,9 +192,37 @@
     });
   }
 
+  function rainOverlay_(img) {
+    if (!img || typeof document === 'undefined') return img;
+    if (img.__rainOverlay) return img.__rainOverlay;
+    try {
+      var w = img.naturalWidth || img.width;
+      var h = img.naturalHeight || img.height;
+      if (!w || !h) return img;
+      var canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      var octx = canvas.getContext('2d');
+      octx.drawImage(img, 0, 0);
+      var image = octx.getImageData(0, 0, w, h);
+      var p = image.data;
+      var i;
+      for (i = 0; i < p.length; i += 4) {
+        if (p[i + 3] < RAIN_ALPHA) continue;
+        if (isPaleRainWash_(p[i], p[i + 1], p[i + 2])) p[i + 3] = 0;
+      }
+      octx.putImageData(image, 0, 0);
+      img.__rainOverlay = canvas;
+      return canvas;
+    } catch (e) {
+      img.__rainOverlay = img;
+      return img;
+    }
+  }
+
   function drawTile(ctx, img, tile) {
     if (!img) return;
-    try { ctx.drawImage(img, tile.left, tile.top); } catch (e) { /* 1枚失敗でも面は出す */ }
+    try { ctx.drawImage(rainOverlay_(img), tile.left, tile.top); } catch (e) { /* 1枚失敗でも面は出す */ }
   }
 
   function traceRing(ctx, ring, originX, originY) {
@@ -544,6 +583,7 @@
     labelOf: labelOf,
     selectFrames: selectFrames,
     countRainPixels: countRainPixels,
+    isPaleRainWash: isPaleRainWash_,
     viewHasRain: viewHasRain,
     radarUrl: radarUrl,
     shellHtml: shellHtml,
