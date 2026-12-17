@@ -465,9 +465,16 @@
     var timer = null;
     function show() {
       var step = steps[index] || steps[0];
-      var model = render(host, latest, step);
-      if (typeof opts.onStep === 'function') opts.onStep(step, model);
-      return model;
+      var previous = host ? host.innerHTML : '';
+      try {
+        var model = render(host, latest, step);
+        if (host && !host.querySelector('.oc-now, .oc-face')) host.innerHTML = previous;
+        if (typeof opts.onStep === 'function') opts.onStep(step, model);
+        return model;
+      } catch (err) {
+        if (host) host.innerHTML = previous;
+        return null;
+      }
     }
     function begin() {
       show();

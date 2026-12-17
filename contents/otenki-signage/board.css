@@ -4,7 +4,7 @@
   display: flex;
   overflow: hidden;
   box-sizing: border-box;
-  background: #66ccff;
+  background: #f9fafb;
   color: #1f2937;
   font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
   line-height: 1;
@@ -24,33 +24,33 @@
 .oc-face { width: 128px; display: flex; flex-direction: column; }
 
 .oc-hour {
-  height: 22px;
+  height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: #e5e7eb;
   color: #374151;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 900;
 }
 
 .oc-mid {
-  height: 44px;
+  height: 42px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 2px;
 }
 
 .oc-sky { width: 36px; height: 36px; flex: 0 0 36px; }
 .oc-temp {
   color: #ef4444;
   font-family: Arial, sans-serif;
-  font-size: 28px;
+  font-size: 32px;
   font-weight: 900;
   font-variant-numeric: tabular-nums;
 }
-.oc-temp span { margin-left: 1px; font-size: 13px; font-weight: 700; }
+.oc-temp span { margin-left: 1px; font-size: 15px; font-weight: 700; }
 
 .oc-rain {
   height: 22px;
@@ -60,7 +60,7 @@
   gap: 2px;
   color: #111827;
   font-family: Arial, sans-serif;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 800;
   line-height: 1;
 }
@@ -68,7 +68,7 @@
 .oc-rain em {
   font-family: "Noto Sans JP", sans-serif;
   font-style: normal;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: #4b5563;
 }
@@ -85,20 +85,20 @@
 
 .oc-wbgt {
   min-width: 28px;
-  height: 24px;
+  height: 26px;
   padding: 0 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
   border-radius: 5px;
   font-family: Arial, sans-serif;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 900;
 }
 .oc-wbgt small {
   font-family: "Noto Sans JP", sans-serif;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
 }
 .oc-wbgt--safe { background: #218cff; color: #fff; }
@@ -113,11 +113,11 @@
   align-items: center;
   gap: 2px;
   color: #14532d;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 800;
 }
-.oc-wind b { font-family: Arial, sans-serif; font-size: 16px; }
-.oc-wind small { font-size: 10px; font-weight: 700; }
+.oc-wind b { font-family: Arial, sans-serif; font-size: 18px; }
+.oc-wind small { font-size: 12px; font-weight: 700; }
 .oc-arrow { width: 18px; height: 18px; flex: 0 0 18px; }
 .oc-missing { color: #9ca3af; font-size: 18px; font-weight: 700; }
 
@@ -130,10 +130,10 @@
   padding: 0 8px;
   background: #bfdbfe;
   color: #1d4ed8;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 900;
 }
-.oc-now-head time { color: #374151; font-size: 12px; font-weight: 800; }
+.oc-now-head time { color: #374151; font-size: 14px; font-weight: 800; }
 .oc-now-main {
   height: 62px;
   display: flex;
@@ -142,8 +142,8 @@
   padding: 0 10px;
 }
 .oc-now .oc-sky { width: 46px; height: 46px; flex-basis: 46px; }
-.oc-now .oc-temp { font-size: 34px; }
+.oc-now .oc-temp { font-size: 38px; }
 .oc-now .oc-rain { height: auto; justify-content: flex-start; margin-top: 2px; }
 .oc-now-foot { height: 40px; padding: 0 8px 6px; }
-.oc-now .oc-wbgt { height: 26px; font-size: 15px; }
-.oc-now .oc-wind b { font-family: "Noto Sans JP", Arial, sans-serif; font-size: 14px; }
+.oc-now .oc-wbgt { height: 28px; font-size: 17px; }
+.oc-now .oc-wind b { font-family: "Noto Sans JP", Arial, sans-serif; font-size: 16px; }

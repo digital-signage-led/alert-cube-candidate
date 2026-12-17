@@ -12,8 +12,8 @@
     <script src="./contents/news/index.js?v=20261112-news-newest"></script>
     <script src="./contents/boards/index.js?v=20261208-full-frame"></script>
     <script src="./contents/logo-scroll/index.js?v=20261208-newyear"></script>
-    <link rel="stylesheet" href="./contents/otenki-signage/board.css?v=20261217-signage-all">
-    <script src="./contents/otenki-signage/board.js?v=20261217-signage-all"></script>
+    <link rel="stylesheet" href="./contents/otenki-signage/board.css?v=20261217-signage-white">
+    <script src="./contents/otenki-signage/board.js?v=20261217-signage-white"></script>
     <script src="./contents/progress/index.js?v=20261005-progress-sheet"></script>
     <script src="./contents/rain-radar/prefectures.js?v=20261005-rain-radar14"></script>
     <script src="./contents/rain-radar/index.js?v=20261217-rain-pale"></script>
@@ -71,6 +71,9 @@
             var cleaned = q.toString();
             history.replaceState(null, '', location.pathname + (cleaned ? '?' + cleaned : '') + location.hash);
         }
+    }
+    if (String(q.get('only') || '').toLowerCase().indexOf('otenki') === 0) {
+        document.documentElement.classList.add('otenki-only');
     }
     var localDev = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     var siteId = String(q.get('site') || '').toUpperCase();
@@ -839,6 +842,10 @@
             flex: 0 0 auto;
         }
         .content-area { width: 512px; height: 128px; position: relative; overflow: hidden; flex: 0 0 512px; flex-shrink: 0; background: #308DD8; }
+        html.otenki-only, html.otenki-only body { background: #f9fafb; }
+        html.otenki-only .content-area,
+        html.otenki-only #sceneOtenki,
+        html.otenki-only #sceneOtenki.active { background: #f9fafb; }
         html:not(.ac-ready) .content-area { visibility: hidden; }
         .content-area > .scene-strip-bg { z-index: 0; }
         .content-area > .scene { z-index: 1; will-change: transform; }
@@ -853,7 +860,7 @@
         #scene3.active { display: flex; flex-direction: column; }
         #scene4.active { display: block; }
         #scene5.active { display: block; }
-        #sceneOtenki.active { display: block; background: #66ccff; }
+        #sceneOtenki.active { display: block; background: #f9fafb; }
 
         /* --- 列背景（signage-bg.js）512×128 / 4列×128 --- */
         .col-bg-host { position: relative; overflow: hidden; }
@@ -18188,7 +18195,7 @@
         if (!scene || !host || !window.AlertCubeOtenkiSignage) return;
         scene.classList.add('active');
         scene.style.display = 'block';
-        scene.style.background = '#66ccff';
+        scene.style.background = '#f9fafb';
         const titles = { now: '現在と1時間後', '8h': '8時間先', '24h': '24時間先' };
         window.AlertCubeOtenkiSignage.play(host, {
             onStep: function (step) {
