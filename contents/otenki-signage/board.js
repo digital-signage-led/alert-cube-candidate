@@ -299,6 +299,13 @@
       + '</div></article>';
   }
 
+  function flowLane(inner) {
+    return '<span class="oc-flow"><span class="oc-flow-track">'
+      + '<span class="oc-flow-copy">' + inner + '</span>'
+      + '<span class="oc-flow-copy" aria-hidden="true">' + inner + '</span>'
+      + '</span></span>';
+  }
+
   function nowFace(model, label) {
     var temp = model.temp == null ? '-' : esc(model.temp);
     var rain = model.rain == null ? '-' : esc(model.rain) + ' ' + esc(model.rainUnit) + '/h';
@@ -306,15 +313,18 @@
     var wbgt = model.wbgt == null ? '-' : esc(model.wbgt);
     var speed = model.speed == null ? '-' : esc(model.speed);
     var dir = model.directionLabel || '-';
+    var wind = '<span class="oc-wind">' + (model.speed == null ? '' : arrowSvg(model.rotate))
+      + '<b>' + esc(dir) + ' ' + speed + '</b><small>m/s</small></span>';
+    var lane = '<b class="oc-word oc-word--' + model.band.cls + '">' + esc(model.band.word) + '</b>' + wind;
     return ''
       + '<article class="oc-now">'
       + '<header class="oc-now-head"><span>' + esc(label) + '</span><time>' + esc(model.clock) + '</time></header>'
       + '<div class="oc-now-main">' + skySvg(model.kind)
-      + '<div><div class="oc-temp">' + temp + '<span>℃</span></div>'
+      + '<div class="oc-now-read"><div class="oc-temp">' + temp + '<span>℃</span></div>'
       + '<div class="oc-rain"><em>' + precipName + '</em>' + rain + '</div></div></div>'
       + '<div class="oc-now-foot">'
-      + '<span class="oc-wbgt oc-wbgt--' + model.band.cls + '">熱中症 ' + wbgt + '<small>' + esc(model.band.word) + '</small></span>'
-      + '<span class="oc-wind">' + (model.speed == null ? '' : arrowSvg(model.rotate)) + '<b>' + esc(dir) + ' ' + speed + '</b><small>m/s</small></span>'
+      + '<span class="oc-wbgt oc-wbgt--' + model.band.cls + '">熱中症 ' + wbgt + '</span>'
+      + flowLane(lane)
       + '</div></article>';
   }
 
@@ -325,10 +335,29 @@
     return '<section class="oc-board oc-board--' + model.view + '" aria-label="' + esc(model.title) + '">' + body + '</section>';
   }
 
+  function armFlows(root) {
+    if (!root || !root.querySelectorAll) return;
+    var flows = root.querySelectorAll('.oc-flow');
+    for (var i = 0; i < flows.length; i++) {
+      var flow = flows[i];
+      var track = flow.querySelector('.oc-flow-track');
+      var copy = flow.querySelector('.oc-flow-copy');
+      if (!track || !copy) continue;
+      var shift = copy.offsetWidth;
+      if (!(shift > 0)) continue;
+      track.style.setProperty('--oc-shift', shift + 'px');
+      var seconds = Math.max(8, Math.round(shift / 28));
+      track.style.animationDuration = seconds + 's';
+    }
+  }
+
   function render(host, payload, options) {
     var model = build(payload, options);
     var html = renderHtml(model);
-    if (host) host.innerHTML = html;
+    if (host) {
+      host.innerHTML = html;
+      armFlows(host);
+    }
     return model;
   }
 

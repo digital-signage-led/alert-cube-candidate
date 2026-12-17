@@ -128,7 +128,38 @@
 .oc-arrow { width: 16px; height: 16px; flex: 0 0 16px; }
 .oc-missing { color: #9ca3af; font-size: 18px; font-weight: 700; }
 
-.oc-now { width: 256px; display: flex; flex-direction: column; }
+.oc-now { width: 256px; display: flex; flex-direction: column; overflow: hidden; }
+.oc-now-read { min-width: 0; overflow: hidden; }
+.oc-flow {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  height: 24px;
+  display: flex;
+  align-items: center;
+}
+.oc-flow-track {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: oc-flow 10s linear infinite;
+}
+.oc-flow-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 28px;
+}
+.oc-word { font-size: 13px; font-weight: 800; white-space: nowrap; }
+.oc-word--safe { color: #218cff; }
+.oc-word--caution { color: #0369a1; }
+.oc-word--alert { color: #a16207; }
+.oc-word--high { color: #c2410c; }
+.oc-word--danger { color: #dc2626; }
+@keyframes oc-flow {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(var(--oc-shift, 0px) * -1)); }
+}
 .oc-now-head {
   height: 26px;
   display: flex;
