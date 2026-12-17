@@ -1277,13 +1277,13 @@
             font-family: "Inter", "Noto Sans JP", sans-serif; font-variant-numeric: tabular-nums;
             white-space: nowrap; letter-spacing: -0.6px;
         }
-        /* 白い下帯の気温・湿度・区切りは黒 */
+        /* 下帯クリーム上: 気温=青 / 湿度=水色 */
         .s2-foot .d5-foot-temp,
         .s2-foot .d5-foot-temp .d5-temp,
-        .s2-foot .d5-foot-min,
+        .s2-foot .d5-foot-min { color: #1e5fd4; }
         .s2-foot .d5-foot-humi,
-        .s2-foot .d5-foot-pop,
-        .s2-foot .d5-foot-sep { color: #000; }
+        .s2-foot .d5-foot-pop { color: #0a8a9a; }
+        .s2-foot .d5-foot-sep { color: #5a5a5a; }
         .s2-zone-top { width: 100%; height: 30px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .s2-zone-mid { width: 100%; height: 70px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .s2-zone-bot { width: 100%; height: 30px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -2277,22 +2277,10 @@
         }
         #scene5 .d5-panel .s2-foot .d5-foot-temp,
         #scene5 .d5-panel .s2-foot .d5-foot-temp .d5-temp,
-        #scene5 .d5-panel .s2-foot .d5-foot-min,
+        #scene5 .d5-panel .s2-foot .d5-foot-min { color: #1e5fd4 !important; }
         #scene5 .d5-panel .s2-foot .d5-foot-humi,
-        #scene5 .d5-panel .s2-foot .d5-foot-pop,
-        #scene5 .d5-panel .s2-foot .d5-foot-sep { color: #000 !important; }
-        html.site-dm-0013 #scene5 .d5-panel .s2-foot .d5-foot-temp,
-        html.site-dm-0013 #scene5 .d5-panel .s2-foot .d5-foot-temp .d5-temp,
-        html.site-dm-0013 #scene5 .d5-panel .s2-foot .d5-foot-min,
-        html.site-dm-0014 #scene5 .d5-panel .s2-foot .d5-foot-temp,
-        html.site-dm-0014 #scene5 .d5-panel .s2-foot .d5-foot-temp .d5-temp,
-        html.site-dm-0014 #scene5 .d5-panel .s2-foot .d5-foot-min { color: #1e5fd4 !important; }
-        html.site-dm-0013 #scene5 .d5-panel .s2-foot .d5-foot-humi,
-        html.site-dm-0013 #scene5 .d5-panel .s2-foot .d5-foot-pop,
-        html.site-dm-0014 #scene5 .d5-panel .s2-foot .d5-foot-humi,
-        html.site-dm-0014 #scene5 .d5-panel .s2-foot .d5-foot-pop { color: #0a8a9a !important; }
-        html.site-dm-0013 #scene5 .d5-panel .s2-foot .d5-foot-sep,
-        html.site-dm-0014 #scene5 .d5-panel .s2-foot .d5-foot-sep { color: #5a5a5a !important; }
+        #scene5 .d5-panel .s2-foot .d5-foot-pop { color: #0a8a9a !important; }
+        #scene5 .d5-panel .s2-foot .d5-foot-sep { color: #5a5a5a !important; }
         #scene5 .d5-body .s2-val { flex-shrink: 0; }
         #scene5 .d5-body .s2-num { font-size: 52px; line-height: 1; }
         #scene5 .d5-body .s2-unit { font-size: 24px; line-height: 1; }
