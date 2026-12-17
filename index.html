@@ -12,6 +12,8 @@
     <script src="./contents/news/index.js?v=20261112-news-newest"></script>
     <script src="./contents/boards/index.js?v=20261208-full-frame"></script>
     <script src="./contents/logo-scroll/index.js?v=20261208-newyear"></script>
+    <link rel="stylesheet" href="./contents/otenki-signage/board.css?v=20261217-signage-white">
+    <script src="./contents/otenki-signage/board.js?v=20261217-signage-white"></script>
     <script src="./contents/progress/index.js?v=20261005-progress-sheet"></script>
     <script src="./contents/rain-radar/prefectures.js?v=20261005-rain-radar14"></script>
     <script src="./contents/rain-radar/index.js?v=20261217-rain-pale"></script>
@@ -69,6 +71,9 @@
             var cleaned = q.toString();
             history.replaceState(null, '', location.pathname + (cleaned ? '?' + cleaned : '') + location.hash);
         }
+    }
+    if (String(q.get('only') || '').toLowerCase().indexOf('otenki') === 0) {
+        document.documentElement.classList.add('otenki-only');
     }
     var localDev = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     var siteId = String(q.get('site') || '').toUpperCase();
@@ -837,6 +842,10 @@
             flex: 0 0 auto;
         }
         .content-area { width: 512px; height: 128px; position: relative; overflow: hidden; flex: 0 0 512px; flex-shrink: 0; background: #308DD8; }
+        html.otenki-only, html.otenki-only body { background: #f9fafb; }
+        html.otenki-only .content-area,
+        html.otenki-only #sceneOtenki,
+        html.otenki-only #sceneOtenki.active { background: #f9fafb; }
         html:not(.ac-ready) .content-area { visibility: hidden; }
         .content-area > .scene-strip-bg { z-index: 0; }
         .content-area > .scene { z-index: 1; will-change: transform; }
@@ -851,6 +860,7 @@
         #scene3.active { display: flex; flex-direction: column; }
         #scene4.active { display: block; }
         #scene5.active { display: block; }
+        #sceneOtenki.active { display: block; background: #f9fafb; }
 
         /* --- 列背景（signage-bg.js）512×128 / 4列×128 --- */
         .col-bg-host { position: relative; overflow: hidden; }
@@ -3896,6 +3906,9 @@
     <div class="scene" id="sceneProgress"></div>
     <div class="scene" id="sceneRainRadar"></div>
     <div class="scene" id="sceneLightning"></div>
+    <div class="scene" id="sceneOtenki">
+        <div id="otenki-host"></div>
+    </div>
     <div class="scene" id="sceneLogo">
         <div class="logo-face-scroll-wrap">
             <div class="logo-face-track" id="logo-face-track">
@@ -4763,6 +4776,7 @@
         if (v === 'progress') return 'progress';
         if (v === 'rain-radar' || v === 'radar') return 'rain-radar';
         if (v === 'short-forecast' || v === 'short') return 'short-forecast';
+        if (v === 'otenki-signage' || v === 'otenki-all') return 'otenki-signage';
         if (v === 'logo') return 'logo';
         if (v === 'icing') return 'icing';
         if (v === 'hazard' || v === 'quake') return 'hazard';
@@ -4775,7 +4789,7 @@
         schedule: '工程表', greeting: '近隣挨拶',
         news: 'ニュース', boards: '告知ボード', logo: 'スクローリングロゴ', progress: '工事進捗',
         'rain-radar': '雨雲レーダー', lightning: '雷接近情報', 'short-forecast': '短時間予報', ssc: 'シーン3 騒音・振動',
-        icing: '凍結注意', hazard: '地震',
+        icing: '凍結注意', hazard: '地震', 'otenki-signage': 'お天気クラウド',
         alert: '熱中症アラート', rainwarn: '大雨警報', typhoon: '防災情報・台風'
     };
     let DEMO_ONLY = normalizeOnlyParam_(query.get('only'));
@@ -18159,7 +18173,29 @@
             return false;
         }
     }
+    function startOtenkiSignageAll_() {
+        document.querySelectorAll('.scene').forEach(function (el) {
+            el.classList.remove('active');
+            el.style.display = 'none';
+        });
+        const scene = document.getElementById('sceneOtenki');
+        const host = document.getElementById('otenki-host');
+        if (!scene || !host || !window.AlertCubeOtenkiSignage) return;
+        scene.classList.add('active');
+        scene.style.display = 'block';
+        scene.style.background = '#f9fafb';
+        const titles = { now: '現在と1時間後', '8h': '8時間先', '24h': '24時間先' };
+        window.AlertCubeOtenkiSignage.play(host, {
+            onStep: function (step) {
+                document.title = 'お天気クラウド ' + (titles[step.view] || '');
+            }
+        });
+    }
     async function startPlayer_() {
+        if (DEMO_ONLY === 'otenki-signage') {
+            startOtenkiSignageAll_();
+            return;
+        }
         var startedFromCache = tryStartFromCache_();
         try {
             if (window.AlertCubeFoundation && window.AlertCubeFoundation.bootAsync) {

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>お天気クラウド 512×128</title>
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=noto-sans-jp:700,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./board.css">
+  <style>
+    body { margin: 0; background: #10141c; color: #e8eef6; font-family: "Noto Sans JP", sans-serif; }
+    body.native { background: #000; }
+    .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 12px 16px; }
+    body.native .toolbar, body.native .note { display: none; }
+    .toolbar a {
+      color: inherit; background: #1c2636; border: 1px solid #314158; border-radius: 8px;
+      padding: 6px 10px; text-decoration: none;
+    }
+    .toolbar a[aria-current="true"] { background: #16324f; border-color: #3d8fd4; }
+    .stage { width: min(100% - 32px, 960px); margin: 8px 16px 16px; aspect-ratio: 4 / 1; }
+    body.native .stage { width: 512px; height: 128px; margin: 0; aspect-ratio: auto; }
+    .scale-host { width: 512px; height: 128px; transform-origin: top left; }
+    .note { margin: 0 16px 20px; color: #9aabbf; font-size: 13px; line-height: 1.7; }
+    .note code { color: #d6e4f5; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a id="link-now" href="?view=now">現在と1時間後</a>
+    <a id="link-8h" href="?view=8h&amp;start=1&amp;end=4">8時間先・1時間毎</a>
+    <a id="link-24h" href="?view=24h&amp;start=1&amp;end=4">24時間先・3時間毎</a>
+    <a id="link-native" href="?view=now&amp;native=1">原寸 512×128</a>
+  </div>
+  <div class="stage" id="stage"><div class="scale-host" id="host"></div></div>
+  <p class="note" id="note"></p>
+  <script src="./board.js"></script>
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var view = q.get('view') || 'now';
+      if (view === '8' || view === '8p1') view = '8h';
+      if (view === '24' || view === '24p3') view = '24h';
+      var native = q.get('native') === '1';
+      var host = document.getElementById('host');
+      var stage = document.getElementById('stage');
+      if (native) document.body.classList.add('native');
+      ['now', '8h', '24h'].forEach(function (key) {
+        document.getElementById('link-' + key).setAttribute('aria-current', view === key ? 'true' : 'false');
+      });
+      document.getElementById('link-native').href = '?view=' + view
+        + (q.get('start') ? '&start=' + q.get('start') : '')
+        + (q.get('end') ? '&end=' + q.get('end') : '')
+        + '&native=1';
+
+      function fit() {
+        host.style.transform = 'scale(' + (native ? 1 : stage.clientWidth / 512) + ')';
+      }
+
+      window.AlertCubeOtenkiSignage.mount(host, { view: view }).then(function (model) {
+        var note = document.getElementById('note');
+        var live = model && model.origin === 'live' ? 'いま取得した予報です。' : '先方の予報を直接読めないため、取得済みの予報を出しています。';
+        note.textContent = 'お天気クラウド地点3740（建設フェア四国 2026 in 高松）。512×128。' + live;
+        fit();
+      });
+      window.addEventListener('resize', fit);
+      fit();
+    })();
+  </script>
+</body>
+</html>
