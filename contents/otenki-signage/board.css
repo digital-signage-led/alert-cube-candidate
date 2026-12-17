@@ -128,38 +128,27 @@
 .oc-arrow { width: 16px; height: 16px; flex: 0 0 16px; }
 .oc-missing { color: #9ca3af; font-size: 18px; font-weight: 700; }
 
-.oc-now { width: 256px; display: flex; flex-direction: column; overflow: hidden; }
-.oc-now-read { min-width: 0; overflow: hidden; }
-.oc-flow {
-  flex: 1 1 auto;
-  min-width: 0;
+.oc-reel {
+  width: 512px;
+  height: 128px;
   overflow: hidden;
-  height: 24px;
+  background: #f9fafb;
+}
+.oc-reel-track {
   display: flex;
-  align-items: center;
+  height: 128px;
+  width: max-content;
+  animation: oc-reel linear infinite;
+  will-change: transform;
 }
-.oc-flow-track {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  animation: oc-flow 10s linear infinite;
-}
-.oc-flow-copy {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding-right: 28px;
-}
-.oc-word { font-size: 13px; font-weight: 800; white-space: nowrap; }
-.oc-word--safe { color: #218cff; }
-.oc-word--caution { color: #0369a1; }
-.oc-word--alert { color: #a16207; }
-.oc-word--high { color: #c2410c; }
-.oc-word--danger { color: #dc2626; }
-@keyframes oc-flow {
+.oc-reel-set { display: flex; height: 128px; }
+.oc-reel .oc-board { width: max-content; flex: 0 0 auto; }
+@keyframes oc-reel {
   from { transform: translateX(0); }
-  to { transform: translateX(calc(var(--oc-shift, 0px) * -1)); }
+  to { transform: translateX(calc(var(--oc-reel-shift, 0px) * -1)); }
 }
+.oc-now { width: 256px; display: flex; flex-direction: column; overflow: hidden; }
+.oc-now-read { min-width: 0; }
 .oc-now-head {
   height: 26px;
   display: flex;
@@ -183,7 +172,9 @@
 .oc-now .oc-sky { width: 46px; height: 46px; flex-basis: 46px; }
 .oc-now .oc-temp { font-size: 34px; }
 .oc-now .oc-rain { height: auto; justify-content: flex-start; margin-top: 2px; white-space: nowrap; }
-.oc-now-foot { height: 40px; padding: 0 6px 4px; }
-.oc-now .oc-wbgt { height: 24px; font-size: 14px; }
-.oc-now .oc-wbgt small { font-size: 12px; }
-.oc-now .oc-wind b { font-family: "Noto Sans JP", Arial, sans-serif; font-size: 14px; }
+.oc-now-foot { height: 40px; padding: 0 4px 4px; overflow: hidden; }
+.oc-now .oc-wbgt { height: 22px; font-size: 13px; gap: 2px; padding: 0 4px; }
+.oc-now .oc-wbgt small { font-size: 11px; }
+.oc-now .oc-wind { gap: 1px; }
+.oc-now .oc-wind b { font-family: "Noto Sans JP", Arial, sans-serif; font-size: 13px; }
+.oc-now .oc-wind small { font-size: 10px; }
