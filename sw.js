@@ -1,6 +1,6 @@
 /* �Œ�f�ރL���b�V���BHTML�̓l�b�g�D��A?v= �t���̓L���b�V���D��
    ���O�L���b�V���͑S�Č����ʂ̃R�[�h�����B�Č����Ƃ̃��S�E�ݒ�́A���̈Č����J�����Ƃ���1�񂾂��ۑ����� */
-var CACHE_NAME = 'alert-cube-sites-20261208-newyear';
+var CACHE_NAME = 'alert-cube-sites-20261217-rain-pale';
 var PRECACHE = [
   './config/site-config.js?v=20260921-suminoe',
   './safety/version.js?v=20260921-suminoe',
@@ -11,7 +11,7 @@ var PRECACHE = [
   './contents/logo-scroll/index.js?v=20261208-newyear',
   './contents/progress/index.js?v=20261005-progress-sheet',
   './contents/rain-radar/prefectures.js?v=20261005-rain-radar14',
-  './contents/rain-radar/index.js?v=20261116-coast-map',
+  './contents/rain-radar/index.js?v=20261217-rain-pale',
   './contents/lightning/jma.js?v=20261009-lightning1',
   './contents/lightning/index.js?v=20261020-lightning-caption',
   './contents/ssc/index.js?v=20261110-densho-vib',
