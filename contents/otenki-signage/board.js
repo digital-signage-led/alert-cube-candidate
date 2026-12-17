@@ -481,12 +481,16 @@
   }
 
   function snapshotUrl() {
+    var base = 'snapshot.json';
     var scripts = document.getElementsByTagName('script');
     for (var i = 0; i < scripts.length; i++) {
       var src = scripts[i].src || '';
-      if (src.indexOf('otenki-signage/board.js') >= 0) return src.replace(/board\.js.*$/, 'snapshot.json');
+      if (src.indexOf('otenki-signage/board.js') >= 0) {
+        base = src.replace(/board\.js.*$/, 'snapshot.json');
+        break;
+      }
     }
-    return 'snapshot.json';
+    return base + (base.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now();
   }
 
   function loadSnapshot() {
@@ -497,6 +501,12 @@
       payload.source = payload.source || 'snapshot';
       return payload;
     });
+  }
+
+  function watchSnapshot(apply) {
+    return setInterval(function () {
+      loadSnapshot().then(apply).catch(function () {});
+    }, 3 * 60 * 1000);
   }
 
   function viewSteps(view) {
@@ -526,6 +536,16 @@
     var index = 0;
     var turn = 0;
     var painted = false;
+    var seen = '';
+    function adopt(payload) {
+      if (!payload || (!payload.current && !(payload.series && payload.series.length))) return payload;
+      var stamp = String(payload.fetchedAt || '') + '|' + ((payload.current && payload.current.datetime) || '');
+      latest = payload;
+      if (stamp === seen) return payload;
+      seen = stamp;
+      showGroup();
+      return payload;
+    }
     function showGroup() {
       if (!host || !groups.length) return null;
       var group = groups[index % groups.length];
@@ -553,12 +573,10 @@
     return loadSnapshot().catch(function () {
       return { series: [], current: null, source: 'empty' };
     }).then(function (snapshot) {
-      latest = snapshot;
-      showGroup();
+      adopt(snapshot);
+      watchSnapshot(adopt);
       return loadLive().then(function (live) {
-        latest = live;
-        if (!painted) showGroup();
-        return latest;
+        return adopt(live);
       }).catch(function () {
         return latest;
       });
@@ -581,10 +599,18 @@
       painted.origin = payload && payload.source;
       return painted;
     }
+    function adopt(payload) {
+      if (!payload || (!payload.current && !(payload.series && payload.series.length))) return painted;
+      if (painted && payload.fetchedAt && painted.fetchedAt === payload.fetchedAt && painted.currentStamp === (payload.current && payload.current.datetime)) return painted;
+      painted = paint(payload);
+      painted.currentStamp = payload.current && payload.current.datetime;
+      return painted;
+    }
     return loadSnapshot().catch(function () { return { series: [], current: null }; }).then(function (snapshot) {
-      paint(snapshot);
+      adopt(snapshot);
+      watchSnapshot(adopt);
       return loadLive().then(function (live) {
-        return paint(live);
+        return adopt(live);
       }).catch(function () {
         return painted;
       });
