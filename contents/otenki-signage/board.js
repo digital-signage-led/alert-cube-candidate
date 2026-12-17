@@ -332,27 +332,56 @@
     return model;
   }
 
-  function reelHtml(payload, steps) {
-    var list = steps || cycleSteps();
-    var boards = list.map(function (step) {
+  function lapGroups(steps) {
+    var groups = [];
+    (steps || []).forEach(function (step) {
+      var last = groups[groups.length - 1];
+      if (!last || last.view !== step.view) {
+        groups.push({ view: step.view, title: step.title, steps: [step] });
+      } else {
+        last.steps.push(step);
+      }
+    });
+    return groups;
+  }
+
+  function lapHtml(payload, group) {
+    var boards = group.steps.map(function (step) {
       return renderHtml(build(payload, step));
     }).join('');
-    return '<div class="oc-reel" aria-label="お天気クラウド">'
+    return '<div class="oc-reel" aria-label="' + esc(group.title || '') + '">'
       + '<div class="oc-reel-track">'
       + '<div class="oc-reel-set">' + boards + '</div>'
       + '<div class="oc-reel-set" aria-hidden="true">' + boards + '</div>'
       + '</div></div>';
   }
 
-  function armReel(root) {
+  function armReel(root, onDone) {
     if (!root || !root.querySelector) return;
     var track = root.querySelector('.oc-reel-track');
     var set = root.querySelector('.oc-reel-set');
     if (!track || !set) return;
     var shift = set.offsetWidth;
-    if (!(shift > 0)) return;
+    if (!(shift > 0)) {
+      if (typeof onDone === 'function') onDone();
+      return;
+    }
+    var seconds = Math.max(16, Math.round(shift / 20));
     track.style.setProperty('--oc-reel-shift', shift + 'px');
-    track.style.animationDuration = Math.max(24, Math.round(shift / 36)) + 's';
+    track.style.animationDuration = seconds + 's';
+    track.style.animationIterationCount = '1';
+    var finished = false;
+    function finish(ev) {
+      if (finished) return;
+      if (ev && ev.target && ev.target !== track) return;
+      if (ev && ev.animationName && ev.animationName !== 'oc-reel') return;
+      finished = true;
+      track.removeEventListener('animationend', finish);
+      if (typeof onDone === 'function') onDone();
+    }
+    track.addEventListener('animationend', finish);
+    setTimeout(finish, seconds * 1000 + 500);
+    track.style.animationPlayState = 'running';
   }
 
   function apiBase() {
@@ -492,36 +521,43 @@
 
   function play(host, options) {
     var opts = options || {};
-    var steps = opts.steps || cycleSteps();
+    var groups = lapGroups(opts.steps || cycleSteps());
     var latest = { series: [], current: null, source: 'empty' };
-    function show() {
-      if (!host) return null;
+    var index = 0;
+    var turn = 0;
+    var painted = false;
+    function showGroup() {
+      if (!host || !groups.length) return null;
+      var group = groups[index % groups.length];
       var previous = host.innerHTML;
+      var mine = ++turn;
       try {
-        host.innerHTML = reelHtml(latest, steps);
+        host.innerHTML = lapHtml(latest, group);
         if (!host.querySelector('.oc-now, .oc-face')) {
           host.innerHTML = previous;
           return null;
         }
-        armReel(host);
-        if (typeof opts.onStep === 'function') opts.onStep({ view: 'all', title: 'お天気クラウド' });
+        painted = true;
+        if (typeof opts.onStep === 'function') opts.onStep({ view: group.view, title: group.title });
+        armReel(host, function () {
+          if (mine !== turn) return;
+          index += 1;
+          showGroup();
+        });
         return latest;
       } catch (err) {
         host.innerHTML = previous;
         return null;
       }
     }
-    function begin() {
-      show();
-    }
     return loadSnapshot().catch(function () {
       return { series: [], current: null, source: 'empty' };
     }).then(function (snapshot) {
       latest = snapshot;
-      begin();
+      showGroup();
       return loadLive().then(function (live) {
         latest = live;
-        show();
+        if (!painted) showGroup();
         return latest;
       }).catch(function () {
         return latest;
@@ -574,7 +610,8 @@
     mergeCurrent: mergeCurrent,
     viewSteps: viewSteps,
     cycleSteps: cycleSteps,
-    reelHtml: reelHtml,
+    lapGroups: lapGroups,
+    lapHtml: lapHtml,
     play: play,
     mount: mount
   };

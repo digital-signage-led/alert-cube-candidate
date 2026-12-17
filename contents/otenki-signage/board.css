@@ -138,7 +138,11 @@
   display: flex;
   height: 128px;
   width: max-content;
-  animation: oc-reel linear infinite;
+  animation-name: oc-reel;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  animation-play-state: paused;
   will-change: transform;
 }
 .oc-reel-set { display: flex; height: 128px; }
