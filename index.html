@@ -1834,6 +1834,19 @@
         #sceneSsc.ssc-no-foot .ssc-bar-label {
             font-size: 22px;
         }
+        #sceneSsc .ssc-bar-label.has-ssc-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+        #sceneSsc .ssc-label-icon {
+            width: 22px;
+            height: 22px;
+            flex: 0 0 22px;
+            object-fit: contain;
+            display: block;
+        }
         /* 見出し32 + 本体96。数値は中央、dBは本体右下 */
         #sceneSsc.ssc-no-foot .s2-body {
             position: relative;
@@ -16771,11 +16784,31 @@
         sscConveyor.innerHTML = setHtml + setHtml;
         sceneSsc.classList.add('ssc-with-logo');
     }
+    function mountSscLabelIcons_() {
+        const icons = ((siteCfg_() && siteCfg_().presentation) || {}).sscIcons || {};
+        const noise = String(icons.noise || '').trim();
+        const vib = String(icons.vibration || '').trim();
+        if (!noise && !vib || !sscConveyor) return;
+        sscConveyor.querySelectorAll('.ssc-panel').forEach(function (panel) {
+            const kind = panel.getAttribute('data-ssc');
+            const src = kind === 'noise' ? noise : (kind === 'vib' ? vib : '');
+            const label = panel.querySelector('.ssc-bar-label');
+            if (!src || !label || label.querySelector('.ssc-label-icon')) return;
+            const img = document.createElement('img');
+            img.className = 'ssc-label-icon';
+            img.alt = '';
+            img.decoding = 'async';
+            img.src = src;
+            label.insertBefore(img, label.firstChild);
+            label.classList.add('has-ssc-icon');
+        });
+    }
     function playSceneSsc() {
         markPlaylistHeld_();
         applyDisplayRefreshAtSceneEntry_(sceneSsc);
         applyPendingSignageBgAtScene_();
         mountSscTrailingLogo_();
+        mountSscLabelIcons_();
         if (lastSscValues_ && (lastSscValues_.noise != null || lastSscValues_.vibration != null)) {
             applySscValuesToDom_(lastSscValues_);
         }

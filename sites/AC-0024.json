@@ -74,6 +74,10 @@
     "observationTrailingLogo": true,
     "sscLaps": 2,
     "sscFoot": "off",
+    "sscIcons": {
+      "noise": "./assets/sites/AC-0024/ssc-noise.png?v=1",
+      "vibration": "./assets/sites/AC-0024/ssc-vib.png?v=1"
+    },
     "ambient": "brand",
     "brandAlways": true,
     "brand": { "body": "#218CFF", "top": "#5FACFF", "darkText": false },
