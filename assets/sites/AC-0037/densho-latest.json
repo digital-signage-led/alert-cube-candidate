@@ -7,31 +7,165 @@
       "data_intr_time": 60,
       "data": [
         {
-          "date": "20261218170800",
+          "date": "20261218235700",
           "signal_strength": "非常に良い",
-          "power_voltage": "12.3",
+          "power_voltage": "12.2",
           "sensu15xx": {
-            "temp": 13.2,
+            "temp": 10.4,
             "cumtemp": 408.5,
-            "humi": 62.0,
+            "humi": 67.0,
             "uv": 0,
             "uvi": 0,
-            "illumi": 70.0,
+            "illumi": 16.0,
             "rain": 0.0,
             "rain_1h": 0.0,
             "rain_24h": 0.0,
             "rain_bgn": 0.0,
-            "wind_dir": 265,
-            "wind_dir_str": "西",
+            "wind_dir": 219,
+            "wind_dir_str": "南西",
             "wind_speed": 0.3,
-            "max_wind_speed": 1.5,
-            "wbgt": 10,
+            "max_wind_speed": 2.0,
+            "wbgt": 8,
             "wbgt_str": "ほぼ安全"
           },
-          "atmos": 1026,
-          "sea_level_pressure": 1025
+          "atmos": 1027,
+          "sea_level_pressure": 1026
         }
-      ]
+      ],
+      "flex_data": {
+        "sensor_1": {
+          "sensor_name": "振動",
+          "name": "振動",
+          "signal_type": "アナログ",
+          "ch": 7,
+          "meas_type_1": {
+            "measurement_name": "最高",
+            "value": 57.3,
+            "unit": "dB",
+            "calc_span": 600
+          },
+          "meas_type_2": {
+            "measurement_name": "平均",
+            "value": 37.5,
+            "unit": "dB",
+            "calc_span": 600
+          },
+          "meas_type_3": {
+            "measurement_name": "Leq",
+            "value": 43.2,
+            "unit": "dB",
+            "calc_span": 600
+          },
+          "meas_type_4": {
+            "measurement_name": "Lmin",
+            "value": 30.0,
+            "unit": "dB",
+            "calc_span": 600
+          },
+          "meas_type_5": {
+            "measurement_name": "Lmax",
+            "value": 57.3,
+            "unit": "dB",
+            "calc_span": 600
+          },
+          "meas_type_6": {
+            "measurement_name": "L05",
+            "value": 49.9,
+            "unit": "dB",
+            "calc_span": 600
+          },
+          "meas_type_7": {
+            "measurement_name": "L10",
+            "value": 47.3,
+            "unit": "dB",
+            "calc_span": 600
+          },
+          "meas_type_8": {
+            "measurement_name": "L50",
+            "value": 36.2,
+            "unit": "dB",
+            "calc_span": 600
+          },
+          "meas_type_9": {
+            "measurement_name": "L90",
+            "value": 30.0,
+            "unit": "dB",
+            "calc_span": 600
+          },
+          "meas_type_10": {
+            "measurement_name": "L95",
+            "value": 30.0,
+            "unit": "dB",
+            "calc_span": 600
+          }
+        },
+        "sensor_2": {
+          "sensor_name": "騒音",
+          "name": "騒音",
+          "signal_type": "アナログ",
+          "ch": 8,
+          "meas_type_1": {
+            "measurement_name": "最高",
+            "value": 86.3,
+            "unit": "dB",
+            "calc_span": 600
+          },
+          "meas_type_2": {
+            "measurement_name": "平均",
+            "value": 66.4,
+            "unit": "dB",
+            "calc_span": 600
+          },
+          "meas_type_3": {
+            "measurement_name": "Leq",
+            "value": 70.3,
+            "unit": "dB",
+            "calc_span": 600
+          },
+          "meas_type_4": {
+            "measurement_name": "Lmin",
+            "value": 60.3,
+            "unit": "dB",
+            "calc_span": 600
+          },
+          "meas_type_5": {
+            "measurement_name": "Lmax",
+            "value": 86.3,
+            "unit": "dB",
+            "calc_span": 600
+          },
+          "meas_type_6": {
+            "measurement_name": "L05",
+            "value": 75.3,
+            "unit": "dB",
+            "calc_span": 600
+          },
+          "meas_type_7": {
+            "measurement_name": "L10",
+            "value": 72.4,
+            "unit": "dB",
+            "calc_span": 600
+          },
+          "meas_type_8": {
+            "measurement_name": "L50",
+            "value": 66.2,
+            "unit": "dB",
+            "calc_span": 600
+          },
+          "meas_type_9": {
+            "measurement_name": "L90",
+            "value": 61.5,
+            "unit": "dB",
+            "calc_span": 600
+          },
+          "meas_type_10": {
+            "measurement_name": "L95",
+            "value": 61.0,
+            "unit": "dB",
+            "calc_span": 600
+          }
+        }
+      }
     }
   ]
 }
