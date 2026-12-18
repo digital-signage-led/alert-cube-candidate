@@ -55,6 +55,7 @@
   "schedule": { "enabled": false, "weekStartsOn": 1, "items": [] },
   "greeting": { "enabled": false, "title": "", "lines": [], "foot": "" },
   "presentation": {
+    "warningLaps": 2,
     "sequence": "contentOrder",
     "observationMode": "scroll",
     "clockLaps": 1,
@@ -66,7 +67,7 @@
     "observationTrailingLogo": true,
     "i18nTrailingLogo": true
   },
-  "contentOrder": [ "typhoon", "clock", "observation", "rain-radar", "lightning", "wbgt", "forecast", "wbgt-i18n"],
+  "contentOrder": [ "typhoon", "clock", "observation", "rain-radar", "lightning", "wbgt", "wbgt-i18n", "forecast"],
   "contents": {
     "clock": { "on": true },
     "observation": { "on": true },

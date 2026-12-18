@@ -268,7 +268,7 @@
     "rainRadarAlways": true,
     "lightningAlways": true
   },
-  "contentOrder": [ "warning", "typhoon", "clock", "boards", "observation", "rain-radar", "lightning", "wbgt", "forecast", "wbgt-i18n", "icing"],
+  "contentOrder": [ "warning", "typhoon", "clock", "observation", "rain-radar", "lightning", "wbgt", "wbgt-i18n", "forecast", "boards", "icing"],
   "contents": {
     "clock": { "on": true },
     "observation": { "on": true },

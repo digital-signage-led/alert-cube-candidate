@@ -86,7 +86,7 @@
     "observationTrailingLogo": true,
     "i18nTrailingLogo": true
   },
-  "contentOrder": [ "warning", "typhoon", "clock", "greeting", "observation", "rain-radar", "lightning", "wbgt", "forecast", "wbgt-i18n", "schedule"],
+  "contentOrder": [ "warning", "typhoon", "clock", "greeting", "observation", "rain-radar", "lightning", "wbgt", "wbgt-i18n", "forecast", "schedule"],
   "contents": {
     "clock": { "on": true },
     "observation": { "on": true },

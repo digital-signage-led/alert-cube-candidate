@@ -74,6 +74,8 @@
     ]
   },
   "presentation": {
+    "i18nLaps": 1,
+    "clockLaps": 1,
     "sequence": "contentOrder",
     "observationMode": "scroll",
     "observationLaps": 1,
@@ -85,7 +87,7 @@
     "i18nTrailingLogo": true,
     "i18nLangs": ["jp", "en", "vn"]
   },
-  "contentOrder": [ "typhoon", "clock", "observation", "rain-radar", "wbgt", "forecast", "wbgt-i18n", "boards"],
+  "contentOrder": [ "typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast", "boards"],
   "contents": {
     "clock": { "on": true },
     "observation": { "on": true },

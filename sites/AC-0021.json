@@ -96,12 +96,16 @@
     "scrollLaps": 1
   },
   "presentation": {
+    "i18nLaps": 1,
+    "forecastLaps": 1,
+    "clockLaps": 1,
+    "typhoonLaps": 2,
+    "warningLaps": 2,
     "sequence": "contentOrder",
     "wording": "daitetsu",
     "i18nLangs": ["jp", "en", "vn", "tl"],
     "skipWbgtOffSeason": true,
     "skipHeatWhenWbgtDown": true,
-    "scrollSpeedPx": 0.8,
     "observationMode": "scroll",
     "observationLaps": 1,
     "observationOrder": ["weather", "temp", "rain", "wdir", "wind", "humi", "pres", "tmaxmin", "gust"],

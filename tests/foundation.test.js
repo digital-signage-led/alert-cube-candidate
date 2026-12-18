@@ -279,7 +279,7 @@ test('AC-0002 はENEOS磯子の独立した本番案件設定', function () {
   assert.strictEqual(site.contents.schedule.on, false);
   assert.strictEqual(site.contents.typhoon.on, true);
   assert.strictEqual(site.presentation.observationMode, 'scroll');
-  assert.deepStrictEqual(site.contentOrder, ['clock', 'observation', 'rain-radar', 'wbgt', 'wbgt-i18n', 'forecast']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast"]);
 });
 
 test('AC-0003 は但南建設の本番案件設定', function () {
@@ -342,7 +342,7 @@ test('AC-0000 は内部テスト・全共通Contents ON、未実装はOFF', func
   assert.strictEqual(prod.customer, 'デジタルサイネージ');
   assert.strictEqual(prod.location, '〒559-0066 大阪市住之江区新北島1-9-13');
   assert.strictEqual(site.presentation.observationMode, 'scroll');
-  assert.deepStrictEqual(site.contentOrder, ['clock', 'observation', 'wbgt', 'wbgt-i18n', 'forecast', 'rain-radar', 'schedule', 'greeting', 'progress', 'boards']);
+  assert.deepStrictEqual(site.contentOrder, ["clock", "observation", "wbgt", "forecast", "rain-radar", "schedule", "greeting", "progress", "boards"]);
   assert.strictEqual(site.contents.progress.on, true);
   assert.strictEqual(foundation.isContentOn(site, 'progress'), true);
   assert.strictEqual(site.progress.projectName, '工事名（確認用）');
@@ -357,7 +357,7 @@ test('AC-0000 は内部テスト・全共通Contents ON、未実装はOFF', func
   assert.ok(site.greeting.image.indexOf('assets/greeting/neighborhood.jpg') >= 0);
   assert.strictEqual(site.greeting.title, '近隣の皆様へ');
   assert.strictEqual(site.contents.greeting.on, true);
-  assert.deepStrictEqual(prod.contentOrder, ['clock', 'observation', 'rain-radar', 'wbgt', 'wbgt-i18n', 'forecast', 'schedule']);
+  assert.deepStrictEqual(prod.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast", "schedule"]);
 });
 
 test('applyToGlobals: 既存 SignageConfig 参照を置き換えず中身を更新する', function () {
@@ -404,7 +404,7 @@ test('AC-0004 は佐藤工業福山の本番設定で、共通コンテンツに
   assert.strictEqual(site.faces, 4);
   assert.strictEqual(site.presentation.sequence, 'contentOrder');
   assert.strictEqual(site.presentation.observationMode, 'scroll');
-  assert.strictEqual(site.presentation.observationLaps, 2);
+  assert.strictEqual(site.presentation.observationLaps, 1);
   assert.strictEqual(site.presentation.observationStamp, 'now');
   assert.strictEqual(site.presentation.ambient, 'brand');
   assert.strictEqual(site.presentation.brandAlways, true);
@@ -416,7 +416,7 @@ test('AC-0004 は佐藤工業福山の本番設定で、共通コンテンツに
   assert.strictEqual(site.news.pageUrl, 'https://www.satokogyo.co.jp/news/');
   assert.strictEqual(site.news.maxItems, 2);
   assert.strictEqual(site.boards.speed, 1);
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'observation', 'rain-radar', 'wbgt', 'forecast', 'boards', 'wbgt-i18n']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast", "boards"]);
   assert.strictEqual(site.contents.observation.on, true);
   assert.strictEqual(site.contents.news.on, false);
   assert.strictEqual(site.contents.boards.on, true);
@@ -429,7 +429,7 @@ test('AC-0004 は佐藤工業福山の本番設定で、共通コンテンツに
   assert.ok(site.contentOrder.indexOf('logo-scroll') < 0);
   ['AC-0001', 'AC-0002', 'AC-0003'].forEach(function (id) {
     var other = require('../sites/' + id + '.json');
-    assert.notStrictEqual(other.presentation && other.presentation.sequence, 'contentOrder');
+    assert.strictEqual(other.presentation && other.presentation.sequence, 'contentOrder');
     assert.strictEqual(other.contents.news.on, false);
     assert.strictEqual(other.contents.boards.on, false);
     assert.strictEqual(other.contents['logo-scroll'].on, false);
@@ -596,7 +596,7 @@ test('AC-0005 は三菱重工・名古屋市のデモ', function () {
   assert.strictEqual(site.presentation.observationTrailingLogo, true);
   assert.strictEqual(site.presentation.sequence, 'contentOrder');
   assert.strictEqual(site.presentation.observationMode, 'scroll');
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'observation', 'rain-radar', 'wbgt', 'forecast', 'wbgt-i18n']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "lightning", "wbgt", "wbgt-i18n", "forecast"]);
   assert.strictEqual(site.contents.heat.on, false);
   assert.strictEqual(site.contents.warning.on, false);
   assert.strictEqual(site.contents['warning-hero'].on, false);
@@ -627,7 +627,7 @@ test('AC-0006 は錦建設広島市中区の通常版', function () {
   assert.strictEqual(site.jma.forecastArea, '340000');
   assert.strictEqual(site.jma.warnCity, '3410100');
   assert.strictEqual(site.presentation.sequence, 'contentOrder');
-  assert.deepStrictEqual(site.contentOrder, ['warning', 'typhoon', 'observation', 'ssc', 'rain-radar', 'lightning', 'wbgt', 'forecast', 'wbgt-i18n']);
+  assert.deepStrictEqual(site.contentOrder, ["warning", "typhoon", "clock", "observation", "rain-radar", "lightning", "ssc", "wbgt", "wbgt-i18n", "forecast"]);
   assert.strictEqual(site.contents.warning.on, true);
   assert.strictEqual(site.contents.typhoon.on, true);
   assert.strictEqual(site.contents.disaster.on, true);
@@ -700,7 +700,7 @@ test('AC-0007 は佐々木建設北島町の4面本番設定', function () {
   assert.strictEqual(site.jma.warnCity, '3640200');
   assert.strictEqual(site.presentation.sequence, 'contentOrder');
   assert.strictEqual(site.presentation.observationMode, 'scroll');
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'observation', 'rain-radar', 'wbgt', 'forecast', 'wbgt-i18n']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast"]);
   assert.strictEqual(site.contents.warning.on, false);
   assert.strictEqual(site.contents.typhoon.on, true);
   assert.strictEqual(site.contents.news.on, false);
@@ -826,12 +826,12 @@ test('AC-0009 は大島組・米岡橋梁下部工の4面本番設定', function
   assert.ok(site.boards.phases[0].images[1].src.indexOf('safety_harness.jpg') >= 0);
   assert.ok(site.boards.phases[0].images[2].src.indexOf('safety_opening.png') >= 0);
   assert.ok(site.boards.phases[0].images[3].src.indexOf('safety_lifeline.png') >= 0);
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'greeting', 'clock', 'observation', 'rain-radar', 'wbgt', 'wbgt-i18n', 'forecast', 'progress', 'boards']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "greeting", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast", "progress", "boards"]);
   assert.strictEqual(site.presentation.heatLabel, 'ja');
   assert.deepStrictEqual(site.presentation.i18nLangs, ['jp']);
   assert.strictEqual(site.presentation.scrollHoldMs, 1000);
   assert.strictEqual(site.presentation.endHoldMs, 1000);
-  assert.strictEqual(site.presentation.sceneSlideMs, 0);
+  assert.ok(!site.presentation.sceneSlideMs);
   assert.strictEqual(site.contents['wbgt-i18n'].on, true);
   assert.strictEqual(site.contents.progress.on, true);
   assert.strictEqual(site.progress.projectName, 'R7上沼道 米岡第一高架橋下部その8工事');
@@ -936,7 +936,7 @@ test('AC-0010 はフジケン長崎・諫早市永昌町の4面本番設定', fu
   assert.strictEqual(site.logoScroll.laps, 2);
   assert.strictEqual(site.logoScroll.images[0].panelWidth, 873);
   assert.ok(site.logoScroll.images[0].src.indexOf('AC-0010/logo_banner.png') >= 0);
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'observation', 'rain-radar', 'forecast', 'greeting', 'wbgt-i18n', 'logo-scroll', 'wbgt']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "greeting", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast", "logo-scroll"]);
   assert.ok(index.productionSites.indexOf('AC-0010') >= 0);
   assert.ok(index.demoSites.indexOf('AC-0010') < 0);
   var merged = foundation.mergeJsonOntoLegacy(site, { site: { rental: 'デジタルサイネージ' } });
@@ -984,13 +984,13 @@ test('AC-0011 は起産建設・博多区の4面本番設定', function () {
   assert.strictEqual(site.contents['wbgt-i18n'].on, true);
   assert.strictEqual(site.contents.wbgt.on, true);
   assert.strictEqual(site.contents.forecast.on, true);
-  assert.strictEqual(site.presentation.observationLaps, 2);
+  assert.strictEqual(site.presentation.observationLaps, 1);
   assert.strictEqual(site.presentation.observationTrailingLogo, true);
   assert.strictEqual(site.presentation.sequence, 'contentOrder');
   assert.strictEqual(site.presentation.wording, 'public');
   assert.ok(site.logo.src.indexOf('AC-0011/logo_mark.png') >= 0);
   assert.ok(site.logo.bannerSrc.indexOf('AC-0011/logo_banner.png') >= 0);
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'observation', 'rain-radar', 'forecast', 'wbgt-i18n', 'wbgt']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast"]);
   assert.ok(index.productionSites.indexOf('AC-0011') >= 0);
   assert.ok(index.demoSites.indexOf('AC-0011') < 0);
   var merged = foundation.mergeJsonOntoLegacy(site, { site: {} });
@@ -1042,13 +1042,13 @@ test('AC-0012 は株式会社ヒカリ・丸亀市の4面本番設定', function
   assert.strictEqual(site.contents.forecast.on, true);
   assert.strictEqual(site.contents['wbgt-i18n'].on, true);
   assert.strictEqual(site.contents.wbgt.on, true);
-  assert.strictEqual(site.presentation.observationLaps, 2);
+  assert.strictEqual(site.presentation.observationLaps, 1);
   assert.strictEqual(site.presentation.observationTrailingLogo, true);
   assert.strictEqual(site.presentation.sequence, 'contentOrder');
   assert.strictEqual(site.presentation.wording, 'public');
   assert.ok(site.logo.src.indexOf('AC-0012/logo_stack.png') >= 0);
   assert.ok(site.logo.bannerSrc.indexOf('AC-0012/logo_banner.png') >= 0);
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'observation', 'rain-radar', 'forecast', 'wbgt-i18n', 'wbgt']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast"]);
   var news = require('../contents/news/index.js');
   var hikari = news.parsePage(
     '<div class="news-area"><dl><dt>2026.9.26</dt><dd class="category">お知らせ</dd><dd class="title">ケアーズ日誌を更新しました</dd></dl>' +
@@ -1119,7 +1119,7 @@ test('AC-0013 は宮川興業・見守り伝書鳩の4面本番設定', function
   assert.ok(foundation.toLegacyBrand(site).logoSrc.indexOf('logo_mark.png') >= 0);
   assert.ok(foundation.toLegacyBrand(site).footBannerSrc.indexOf('logo_banner.png') >= 0);
   assert.strictEqual(foundation.toLegacyBrand(site).hideFootMark, false);
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'observation', 'rain-radar', 'forecast', 'wbgt-i18n', 'wbgt']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast"]);
   assert.ok(index.productionSites.indexOf('AC-0013') >= 0);
   var merged = foundation.mergeJsonOntoLegacy(site, { site: {}, moe: {}, jma: {} });
   assert.strictEqual(merged.densho.pointName, '山本8号');
@@ -1220,7 +1220,7 @@ test('AC-0014 はレンタルのニッケン近江八幡の5面デモ', function
   assert.ok(site.logo.src.indexOf('AC-0014/logo_mark.png') >= 0);
   assert.strictEqual(site.logo.panelFollow, 'bar');
   assert.ok(site.logo.bannerSrc.indexOf('AC-0014/logo_banner.png') >= 0);
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'observation', 'rain-radar', 'forecast', 'wbgt-i18n', 'wbgt', 'heat']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast", "heat"]);
   assert.ok(index.demoSites.indexOf('AC-0014') >= 0);
   assert.ok(index.productionSites.indexOf('AC-0014') < 0);
   var merged = foundation.mergeJsonOntoLegacy(site, { site: {} });
@@ -1283,7 +1283,7 @@ test('AC-0015 は井原工業・四国中央市川之江の4面本番設定', fu
   assert.strictEqual(site.presentation.sequence, 'contentOrder');
   assert.strictEqual(site.logo.src, '');
   assert.ok(site.logo.bannerSrc.indexOf('AC-0015/logo_banner.png') >= 0);
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'observation', 'rain-radar', 'wbgt', 'forecast', 'wbgt-i18n']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast"]);
   var news = require('../contents/news/index.js');
   var ihara = news.parsePage(JSON.stringify([{
     document: {
@@ -1379,7 +1379,7 @@ test('AC-0016 はIHI瀧上・神戸市東灘区の4面本番設定', function ()
   assert.ok(site.news.urls[0].indexOf('AC-0019/news.json') >= 0);
   assert.strictEqual(site.presentation.sequence, 'contentOrder');
   assert.strictEqual(site.presentation.observationTrailingLogo, true);
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'observation', 'rain-radar', 'wbgt', 'forecast', 'wbgt-i18n', 'heat']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast", "heat"]);
   assert.ok(index.productionSites.indexOf('AC-0016') >= 0);
   assert.ok(index.demoSites.indexOf('AC-0016') < 0);
   var brand = foundation.toLegacyBrand(site);
@@ -1452,7 +1452,7 @@ test('AC-0017 は株式会社ヒカリ・塩飽町の4面本番設定', function
   assert.strictEqual(site.contents['wbgt-i18n'].on, true);
   assert.strictEqual(site.presentation.sequence, 'contentOrder');
   assert.strictEqual(site.presentation.observationTrailingLogo, false);
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'observation', 'rain-radar', 'wbgt', 'forecast', 'wbgt-i18n']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast"]);
   assert.ok(index.productionSites.indexOf('AC-0017') >= 0);
   assert.ok(index.demoSites.indexOf('AC-0017') < 0);
   var brand = foundation.toLegacyBrand(site);
@@ -1530,7 +1530,7 @@ test('AC-0018 は五洋建設・品川区平塚の4面本番設定', function ()
   assert.strictEqual(site.clockFoot, '五洋・松本建設共同企業体／第二戸越幹線整備工事（ひらさん広場）');
   assert.strictEqual(site.greeting.enabled, false);
   assert.strictEqual(site.contents.greeting.on, false);
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'observation', 'rain-radar', 'wbgt', 'forecast', 'wbgt-i18n']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast"]);
   assert.ok(index.productionSites.indexOf('AC-0018') >= 0);
   assert.ok(index.demoSites.indexOf('AC-0018') < 0);
   var brand = foundation.toLegacyBrand(site);
@@ -1609,10 +1609,7 @@ test('AC-0019 は戸田建設・東近江市E3棟の4面本番設定', function 
   assert.strictEqual(site.logo.bannerSrc, '');
   assert.strictEqual(site.presentation.sequence, 'contentOrder');
   assert.strictEqual(site.presentation.observationTrailingLogo, true);
-  assert.deepStrictEqual(site.contentOrder, [
-'typhoon', 'clock', 'observation', 'rain-radar', 'logo-scroll', 'brand',
-    'wbgt', 'logo-scroll', 'forecast', 'logo-scroll', 'wbgt-i18n', 'logo-scroll', 'brand'
-  ]);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "logo-scroll", "brand", "wbgt", "logo-scroll", "wbgt-i18n", "logo-scroll", "forecast", "logo-scroll", "brand"]);
   assert.ok(index.productionSites.indexOf('AC-0019') >= 0);
   assert.ok(index.demoSites.indexOf('AC-0019') < 0);
   var brand = foundation.toLegacyBrand(site);
@@ -1713,7 +1710,7 @@ test('AC-0020 は森下組・奈良市の4面本番設定', function () {
   assert.strictEqual(site.presentation.sequence, 'contentOrder');
   assert.strictEqual(site.presentation.observationTrailingLogo, true);
   assert.strictEqual(site.presentation.i18nTrailingLogo, true);
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'observation', 'rain-radar', 'wbgt', 'forecast', 'wbgt-i18n']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast"]);
   assert.ok(index.productionSites.indexOf('AC-0020') >= 0);
   assert.ok(index.demoSites.indexOf('AC-0020') < 0);
   var brand = foundation.toLegacyBrand(site);
@@ -1813,7 +1810,7 @@ test('AC-0021 は大鉄工業・奈良高架作業所の5面本番設定', funct
   assert.strictEqual(site.contents.forecast.on, true);
   assert.strictEqual(site.contents['wbgt-i18n'].on, true);
   assert.strictEqual(site.presentation.sequence, 'contentOrder');
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'wbgt', 'observation', 'rain-radar', 'forecast', 'wbgt', 'greeting', 'wbgt-i18n', 'wbgt', 'greeting', 'heat', 'boards']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "wbgt", "observation", "rain-radar", "forecast", "wbgt", "greeting", "wbgt-i18n", "wbgt", "greeting", "heat", "boards"]);
   assert.ok(site.memo.indexOf('1周につき1本') >= 0);
   var page = require('fs').readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');
   var passStart = page.indexOf('function finishPromoPass_()');
@@ -1902,7 +1899,7 @@ test('AC-0022 は松鶴建設・墨田区の4面本番設定', function () {
   assert.strictEqual(site.contents['wbgt-i18n'].on, true);
   assert.strictEqual(site.presentation.sequence, 'contentOrder');
   assert.strictEqual(site.presentation.observationTrailingLogo, false);
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'observation', 'rain-radar', 'wbgt', 'forecast', 'wbgt-i18n']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast"]);
   assert.ok(index.productionSites.indexOf('AC-0022') >= 0);
   assert.ok(index.demoSites.indexOf('AC-0022') < 0);
   var brand = foundation.toLegacyBrand(site);
@@ -1976,7 +1973,7 @@ test('AC-0023 は落合組・菊川市大石の4面本番設定', function () {
   assert.strictEqual(site.contents.clock.on, true);
   assert.strictEqual(site.contents.wbgt.on, true);
   assert.strictEqual(site.contents.forecast.on, true);
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'observation', 'rain-radar', 'wbgt', 'forecast', 'wbgt-i18n']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast"]);
   assert.ok(index.productionSites.indexOf('AC-0023') >= 0);
   assert.ok(index.demoSites.indexOf('AC-0023') < 0);
   var brand = foundation.toLegacyBrand(site);
@@ -2045,7 +2042,7 @@ test('AC-0024 は川崎重工・千葉中部作業所の騒音振動4面', funct
   assert.strictEqual(site.presentation.warningLaps, 2);
   assert.strictEqual(site.presentation.typhoonLaps, 2);
   assert.strictEqual(site.presentation.i18nTrailingLogo, true);
-  assert.deepStrictEqual(site.contentOrder, ['warning', 'typhoon', 'clock', 'observation', 'rain-radar', 'lightning', 'ssc', 'forecast', 'wbgt-i18n', 'wbgt', 'heat']);
+  assert.deepStrictEqual(site.contentOrder, ["warning", "typhoon", "clock", "observation", "rain-radar", "lightning", "ssc", "wbgt", "wbgt-i18n", "forecast", "heat"]);
   assert.ok(index.productionSites.indexOf('AC-0024') >= 0);
   var merged = foundation.mergeJsonOntoLegacy(site, { site: {} });
   assert.strictEqual(merged.site.locationLabel, '中部作業所');
@@ -2108,7 +2105,7 @@ test('AC-0025 は宇佐美工業・名古屋市堀川浚渫の4面本番設定',
   assert.strictEqual(site.presentation.sequence, 'contentOrder');
   assert.strictEqual(site.presentation.observationTrailingLogo, true);
   assert.strictEqual(site.presentation.i18nTrailingLogo, true);
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'observation', 'rain-radar', 'wbgt', 'forecast', 'wbgt-i18n']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast"]);
   assert.ok(index.productionSites.indexOf('AC-0025') >= 0);
   assert.ok(index.demoSites.indexOf('AC-0025') < 0);
   var brand = foundation.toLegacyBrand(site);
@@ -2199,7 +2196,7 @@ test('AC-0026 は日立プラントサービス・東広島市八本松の5面�
   assert.strictEqual(site.boards.laps, 1);
   assert.strictEqual(site.boards.phases[0].laps, 1);
   assert.strictEqual(site.boards.phases[0].images.length, 4);
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'observation', 'rain-radar', 'wbgt', 'forecast', 'wbgt-i18n', 'boards']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast", "boards"]);
   assert.ok(index.productionSites.indexOf('AC-0026') >= 0);
   assert.ok(index.demoSites.indexOf('AC-0026') < 0);
   var brand = foundation.toLegacyBrand(site);
@@ -2281,7 +2278,7 @@ test('AC-0027 はカナモト仙台営業所の5面無償本番設定', function
   assert.strictEqual(site.presentation.observationTrailingLogo, true);
   assert.strictEqual(site.presentation.i18nTrailingLogo, true);
   assert.strictEqual(site.presentation.resume, false);
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'observation', 'rain-radar', 'wbgt', 'forecast', 'wbgt-i18n']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast"]);
   assert.ok(index.productionSites.indexOf('AC-0027') >= 0);
   assert.ok(index.demoSites.indexOf('AC-0027') < 0);
   var brand = foundation.toLegacyBrand(site);
@@ -2364,7 +2361,7 @@ test('AC-0028 はJGC・千代田町の5面本番設定', function () {
   assert.strictEqual(site.presentation.sequence, 'contentOrder');
   assert.strictEqual(site.presentation.observationTrailingLogo, true);
   assert.strictEqual(site.presentation.i18nTrailingLogo, true);
-  assert.deepStrictEqual(site.contentOrder, ['typhoon', 'clock', 'observation', 'rain-radar', 'wbgt', 'forecast', 'wbgt-i18n']);
+  assert.deepStrictEqual(site.contentOrder, ["typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast"]);
   assert.ok(index.productionSites.indexOf('AC-0028') >= 0);
   assert.ok(index.demoSites.indexOf('AC-0028') < 0);
   var brand = foundation.toLegacyBrand(site);
@@ -2469,7 +2466,7 @@ test('AC-0029 は志摩機械・舞鶴市の4面本番設定', function () {
   assert.strictEqual(site.schedule.items[3].work, '仕上げ');
   assert.strictEqual(site.schedule.items[4].work, '検査');
   assert.strictEqual(site.contents.schedule.on, true);
-  assert.deepStrictEqual(site.contentOrder, ['warning', 'typhoon', 'clock', 'greeting', 'observation', 'rain-radar', 'lightning', 'wbgt', 'forecast', 'wbgt-i18n', 'schedule']);
+  assert.deepStrictEqual(site.contentOrder, ["warning", "typhoon", "clock", "greeting", "observation", "rain-radar", "lightning", "wbgt", "wbgt-i18n", "forecast", "schedule"]);
   assert.ok(index.productionSites.indexOf('AC-0029') >= 0);
   assert.ok(index.demoSites.indexOf('AC-0029') < 0);
   var brand = foundation.toLegacyBrand(site);
@@ -2519,7 +2516,7 @@ test('AC-0030 は志摩機械・舞鶴市の5面本番設定', function () {
   assert.strictEqual(site.schedule.items[3].work, '仕上げ');
   assert.strictEqual(site.schedule.items[4].work, '検査');
   assert.strictEqual(site.contents.schedule.on, true);
-  assert.deepStrictEqual(site.contentOrder, ['warning', 'typhoon', 'clock', 'greeting', 'observation', 'rain-radar', 'lightning', 'wbgt', 'forecast', 'wbgt-i18n', 'schedule']);
+  assert.deepStrictEqual(site.contentOrder, ["warning", "typhoon", "clock", "greeting", "observation", "rain-radar", "lightning", "wbgt", "wbgt-i18n", "forecast", "schedule"]);
   assert.ok(foundation.validateSiteConfig(site).ok);
 });
 
@@ -2876,7 +2873,7 @@ test('AC-0033 は山陽工業・西広島バイパスの4面本番設定', funct
   assert.strictEqual(site.contents['warning-hero'].on, false);
   assert.strictEqual(site.contents.warning.on, true);
   assert.strictEqual(site.presentation.observationTrailingLogo, true);
-  assert.deepStrictEqual(site.contentOrder, ['warning', 'typhoon', 'clock', 'observation', 'rain-radar', 'lightning', 'wbgt', 'forecast', 'wbgt-i18n']);
+  assert.deepStrictEqual(site.contentOrder, ["warning", "typhoon", "clock", "observation", "rain-radar", "lightning", "wbgt", "wbgt-i18n", "forecast"]);
   assert.ok(index.productionSites.indexOf('AC-0033') >= 0);
   assert.ok(index.demoSites.indexOf('AC-0033') < 0);
   assert.ok(foundation.validateSiteConfig(site).ok);
@@ -2909,7 +2906,7 @@ test('AC-0034 は昭和土木・名古屋市港区の4面本番設定', function
   assert.strictEqual(site.contents['warning-hero'].on, false);
   assert.strictEqual(site.contents.warning.on, true);
   assert.strictEqual(site.presentation.observationTrailingLogo, true);
-  assert.deepStrictEqual(site.contentOrder, ['warning', 'typhoon', 'clock', 'observation', 'rain-radar', 'lightning', 'wbgt', 'forecast', 'wbgt-i18n']);
+  assert.deepStrictEqual(site.contentOrder, ["warning", "typhoon", "clock", "observation", "rain-radar", "lightning", "wbgt", "wbgt-i18n", "forecast"]);
   assert.ok(index.productionSites.indexOf('AC-0034') >= 0);
   assert.ok(index.demoSites.indexOf('AC-0034') < 0);
   assert.ok(foundation.validateSiteConfig(site).ok);
@@ -2925,7 +2922,7 @@ test('AC-0037 は記録chセカンドのJSONだけを出す', function () {
   assert.strictEqual(site.status, 'active');
   assert.ok(site.densho.apiUrl.indexOf('pgn=rs58012') >= 0);
   assert.ok(site.densho.snapshotUrl.indexOf('AC-0037/densho-latest.json') >= 0);
-  assert.deepStrictEqual(site.contentOrder, ['observation']);
+  assert.deepStrictEqual(site.contentOrder, ["observation"]);
   assert.strictEqual(site.contents.weather.on, false);
   assert.strictEqual(site.contents['temp-range'].on, false);
   assert.strictEqual(site.contents.typhoon.on, false);

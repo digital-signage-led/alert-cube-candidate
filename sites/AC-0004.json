@@ -53,9 +53,15 @@
   "schedule": { "enabled": false, "weekStartsOn": 1, "items": [] },
   "greeting": { "enabled": false, "title": "", "lines": [], "foot": "" },
   "presentation": {
+    "i18nLaps": 1,
+    "forecastLaps": 1,
+    "wbgtLaps": 1,
+    "clockLaps": 1,
+    "typhoonLaps": 2,
+    "warningLaps": 2,
     "sequence": "contentOrder",
     "observationMode": "scroll",
-    "observationLaps": 2,
+    "observationLaps": 1,
     "observationTrailingLogo": true,
     "observationStamp": "now",
     "ambient": "brand",
@@ -134,7 +140,7 @@
       { "src": "./assets/sites/AC-0004/logo_stack.png?v=6", "panelWidth": 256 }
     ]
   },
-  "contentOrder": [ "typhoon", "clock", "observation", "rain-radar", "wbgt", "forecast", "boards", "wbgt-i18n"],
+  "contentOrder": [ "typhoon", "clock", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast", "boards"],
   "contents": {
     "clock": { "on": true },
     "observation": { "on": true },

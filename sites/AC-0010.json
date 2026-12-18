@@ -59,9 +59,15 @@
     "scrollLaps": 2
   },
   "presentation": {
+    "i18nLaps": 1,
+    "forecastLaps": 1,
+    "wbgtLaps": 1,
+    "clockLaps": 1,
+    "typhoonLaps": 2,
+    "warningLaps": 2,
     "sequence": "contentOrder",
     "observationMode": "scroll",
-    "observationLaps": 2,
+    "observationLaps": 1,
     "observationTrailingLogo": false,
     "wording": "public"
   },
@@ -79,7 +85,7 @@
       }
     ]
   },
-  "contentOrder": [ "typhoon", "clock", "observation", "rain-radar", "forecast", "greeting", "wbgt-i18n", "logo-scroll", "wbgt"],
+  "contentOrder": [ "typhoon", "clock", "greeting", "observation", "rain-radar", "wbgt", "wbgt-i18n", "forecast", "logo-scroll"],
   "contents": {
     "clock": { "on": true },
     "observation": { "on": true },

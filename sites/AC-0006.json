@@ -76,10 +76,15 @@
   "schedule": { "enabled": false, "weekStartsOn": 1, "items": [] },
   "greeting": { "enabled": false, "title": "", "lines": [], "foot": "" },
   "presentation": {
+    "i18nLaps": 1,
+    "forecastLaps": 1,
+    "wbgtLaps": 1,
+    "clockLaps": 1,
+    "typhoonLaps": 2,
     "warningLaps": 2,
     "sequence": "contentOrder",
     "observationMode": "scroll",
-    "observationLaps": 2,
+    "observationLaps": 1,
     "observationTrailingLogo": true,
     "sscLaps": 2,
     "sscFoot": "off"
@@ -94,7 +99,7 @@
     "urls": ["./assets/sites/AC-0006/news.json"],
     "cacheKey": "AC-0006-news"
   },
-  "contentOrder": [ "warning", "typhoon", "observation", "ssc", "rain-radar", "lightning", "wbgt", "forecast", "wbgt-i18n"],
+  "contentOrder": [ "warning", "typhoon", "clock", "observation", "rain-radar", "lightning", "ssc", "wbgt", "wbgt-i18n", "forecast"],
   "contents": {
     "clock": { "on": false },
     "observation": { "on": true },

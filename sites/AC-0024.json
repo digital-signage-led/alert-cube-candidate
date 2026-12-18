@@ -68,9 +68,13 @@
   "schedule": { "enabled": false, "weekStartsOn": 1, "items": [] },
   "greeting": { "enabled": false, "title": "", "lines": [], "foot": "" },
   "presentation": {
+    "i18nLaps": 1,
+    "forecastLaps": 1,
+    "wbgtLaps": 1,
+    "clockLaps": 1,
     "sequence": "contentOrder",
     "observationMode": "scroll",
-    "observationLaps": 2,
+    "observationLaps": 1,
     "observationTrailingLogo": true,
     "sscLaps": 2,
     "sscFoot": "off",
@@ -86,7 +90,7 @@
     "i18nTrailingLogo": true,
     "skipHeatWhenWbgtDown": true
   },
-  "contentOrder": ["warning", "typhoon", "clock", "observation", "rain-radar", "lightning", "ssc", "forecast", "wbgt-i18n", "wbgt", "heat"],
+  "contentOrder": ["warning", "typhoon", "clock", "observation", "rain-radar", "lightning", "ssc", "wbgt", "wbgt-i18n", "forecast", "heat"],
   "contents": {
     "clock": { "on": true },
     "observation": { "on": true },
