@@ -639,7 +639,9 @@
     lapGroups: lapGroups,
     lapHtml: lapHtml,
     play: play,
-    mount: mount
+    mount: mount,
+    loadLive: loadLive,
+    loadSnapshot: loadSnapshot
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

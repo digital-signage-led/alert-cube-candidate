@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>お天気クラウド</title>
+  <script>
+    if (!/\/$/.test(location.pathname) && !/\.html$/.test(location.pathname)) {
+      location.replace(location.pathname + '/' + location.search + location.hash);
+    }
+  </script>
+  <link rel="stylesheet" href="./screen.css">
+</head>
+<body>
+  <div id="screen" class="screen"></div>
+  <script src="../otenki-signage/board.js?v=20261218-auto"></script>
+  <script src="./screen.js?v=20261218-auto"></script>
+</body>
+</html>
