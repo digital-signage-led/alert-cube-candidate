@@ -5,28 +5,18 @@
   "lat": 34.354363,
   "lon": 134.046832,
   "alt": 3.94,
-  "fetchedAt": "2026-12-18T10:11:35+09:00",
+  "fetchedAt": "2026-12-18T11:44:47+09:00",
   "current": {
-    "datetime": "2026-12-18T09:00:00+09:00",
-    "weather": 1,
-    "temperatureK": 284.5,
-    "wbgt": 10.15,
+    "datetime": "2026-12-18T11:00:00+09:00",
+    "weather": 2,
+    "temperatureK": 286,
+    "wbgt": 11.89,
     "rain": 0,
     "snow": 0,
-    "wind": 4.16,
-    "direction": 275
+    "wind": 7.72,
+    "direction": 270
   },
   "series": [
-    {
-      "datetime": "2026-12-18T10:00:00+09:00",
-      "weather": "1",
-      "rain": -99,
-      "snow": -99,
-      "temp": 13,
-      "wind": 7,
-      "direction": "w",
-      "wbgt": 12
-    },
     {
       "datetime": "2026-12-18T11:00:00+09:00",
       "weather": "1",
@@ -384,6 +374,16 @@
       "snow": -99,
       "temp": 12,
       "wind": 3,
+      "direction": "n",
+      "wbgt": 8
+    },
+    {
+      "datetime": "2026-12-19T23:00:00+09:00",
+      "weather": "2",
+      "rain": -99,
+      "snow": -99,
+      "temp": 11,
+      "wind": 4,
       "direction": "n",
       "wbgt": 8
     }
