@@ -28,7 +28,7 @@
     <script src="./services/wxtech/index.js?v=20261112-wxtech-hold"></script>
     <script src="./contents/short-forecast/index.js?v=20261207-wxpng"></script>
     <script src="./data/jma-regions.js?v=20260921-suminoe"></script>
-    <script src="./core/foundation.js?v=20261124-icing"></script>
+    <script src="./core/foundation.js?v=20261218-season"></script>
     <script src="./services/densho/index.js?v=20261209-record"></script>
     <script src="./services/remote.js?v=20261016-dm0002"></script>
     <script src="./services/typhoon/index.js?v=20260921-suminoe"></script>
@@ -10448,7 +10448,7 @@
     function watchLiveUpdates_() {
         var LIVE_UPDATE_MS = 5000;
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('./sw.js?v=20261124-icing', { updateViaCache: 'none' }).then(function (reg) {
+            navigator.serviceWorker.register('./sw.js?v=20261218-season', { updateViaCache: 'none' }).then(function (reg) {
                 setInterval(function () { reg.update().catch(function () {}); }, LIVE_UPDATE_MS);
             }).catch(function () {});
         }
