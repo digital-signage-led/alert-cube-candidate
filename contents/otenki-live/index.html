@@ -14,15 +14,6 @@
     }
     #host { display: flex; width: 512px; height: 128px; overflow: hidden; background: #6cf; }
     .oc-slot { width: 256px; height: 128px; flex: 0 0 256px; overflow: hidden; background: #6cf; }
-    .oc-flow {
-      display: flex;
-      height: 128px;
-      width: max-content;
-      animation: oc-flow 36s linear infinite;
-      will-change: transform;
-    }
-    .oc-set { display: flex; height: 128px; }
-    .oc-page { width: 256px; height: 128px; overflow: hidden; flex: 0 0 256px; }
     .oc-fit-frame {
       width: 1024px;
       height: 512px;
@@ -32,55 +23,26 @@
       transform: scale(0.25);
       transform-origin: top left;
     }
-    @keyframes oc-flow {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
   </style>
 </head>
 <body>
   <div id="host"></div>
   <script>
     var lanes = [
-      {
-        title: '8時間先',
-        steps: [
-          { view: '8h', start: 1, end: 4 },
-          { view: '8h', start: 5, end: 8 }
-        ]
-      },
-      {
-        title: '24時間先',
-        steps: [
-          { view: '24h', start: 1, end: 4 },
-          { view: '24h', start: 5, end: 8 }
-        ]
-      }
+      { title: '8時間先', view: '8h', start: 1, end: 4 },
+      { title: '24時間先', view: '24h', start: 1, end: 4 }
     ];
     var host = document.getElementById('host');
     lanes.forEach(function (lane) {
       var slot = document.createElement('div');
       slot.className = 'oc-slot';
-      var flow = document.createElement('div');
-      flow.className = 'oc-flow';
-      [0, 1].forEach(function () {
-        var set = document.createElement('div');
-        set.className = 'oc-set';
-        lane.steps.forEach(function (step) {
-          var page = document.createElement('div');
-          page.className = 'oc-page';
-          var frame = document.createElement('iframe');
-          frame.className = 'oc-fit-frame';
-          frame.title = lane.title;
-          frame.setAttribute('scrolling', 'no');
-          frame.src = '../otenki-cloud/?view=' + encodeURIComponent(step.view)
-            + '&start=' + step.start + '&end=' + step.end;
-          page.appendChild(frame);
-          set.appendChild(page);
-        });
-        flow.appendChild(set);
-      });
-      slot.appendChild(flow);
+      var frame = document.createElement('iframe');
+      frame.className = 'oc-fit-frame';
+      frame.title = lane.title;
+      frame.setAttribute('scrolling', 'no');
+      frame.src = '../otenki-cloud/?view=' + encodeURIComponent(lane.view)
+        + '&start=' + lane.start + '&end=' + lane.end;
+      slot.appendChild(frame);
       host.appendChild(slot);
     });
   </script>
