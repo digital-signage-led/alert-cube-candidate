@@ -2594,6 +2594,11 @@ test('騒音・振動テンプレートは環境クラウド用で本番一覧�
   assert.strictEqual(tpl.edamSsc.loId, null);
   assert.strictEqual(tpl.edamSsc.laps, 2);
   assert.strictEqual(tpl.presentation.sscLaps, 2);
+  assert.ok(tpl.presentation.sscIcons.noise.indexOf('assets/ssc/noise.png') >= 0);
+  assert.ok(tpl.presentation.sscIcons.vibration.indexOf('assets/ssc/vibration.png') >= 0);
+  var sscPage = require('fs').readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');
+  assert.ok(sscPage.indexOf('./assets/ssc/noise.png?v=1') >= 0);
+  assert.ok(sscPage.indexOf('./assets/ssc/vibration.png?v=1') >= 0);
   assert.strictEqual(tpl.presentation.sequence, 'contentOrder');
   assert.deepStrictEqual(tpl.contentOrder, ['clock', 'observation', 'ssc', 'forecast', 'wbgt-i18n', 'wbgt', 'heat']);
   assert.strictEqual(tpl.contents.ssc.on, true);

@@ -72,6 +72,10 @@
     "observationLaps": 2,
     "observationTrailingLogo": true,
     "sscLaps": 2,
+    "sscIcons": {
+      "noise": "./assets/ssc/noise.png?v=1",
+      "vibration": "./assets/ssc/vibration.png?v=1"
+    },
     "skipHeatWhenWbgtDown": true
   },
   "contentOrder": ["clock", "observation", "ssc", "forecast", "wbgt-i18n", "wbgt", "heat"],

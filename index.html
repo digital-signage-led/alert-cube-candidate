@@ -16785,9 +16785,11 @@
         sceneSsc.classList.add('ssc-with-logo');
     }
     function mountSscLabelIcons_() {
+        const root = document.documentElement;
+        if (root.classList.contains('site-dm-0013') || root.classList.contains('site-dm-0014')) return;
         const icons = ((siteCfg_() && siteCfg_().presentation) || {}).sscIcons || {};
-        const noise = String(icons.noise || '').trim();
-        const vib = String(icons.vibration || '').trim();
+        const noise = String(icons.noise || './assets/ssc/noise.png?v=1').trim();
+        const vib = String(icons.vibration || './assets/ssc/vibration.png?v=1').trim();
         if (!noise && !vib || !sscConveyor) return;
         sscConveyor.querySelectorAll('.ssc-panel').forEach(function (panel) {
             const kind = panel.getAttribute('data-ssc');
