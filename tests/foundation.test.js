@@ -2026,14 +2026,20 @@ test('AC-0024 は川崎重工・千葉中部作業所の騒音振動4面', funct
   assert.strictEqual(site.edamSsc.idNum, 2526);
   assert.strictEqual(site.edamSsc.publicId, '18237');
   assert.ok(site.edamSsc.gasUrl.indexOf('script.google.com') >= 0);
+  assert.ok(site.logo.bannerSrc.indexOf('AC-0024/logo_foot.png') >= 0);
   assert.strictEqual(site.edamSsc.laps, 2);
   assert.strictEqual(site.presentation.sscLaps, 2);
+  assert.strictEqual(site.presentation.sscFoot, 'off');
   assert.strictEqual(site.contents.ssc.on, true);
   assert.strictEqual(site.contents.heat.on, true);
-  assert.strictEqual(site.contents.warning.on, false);
-  assert.strictEqual(site.contents.typhoon.on, false);
-  assert.strictEqual(site.contents['rain-radar'].on, false);
-  assert.deepStrictEqual(site.contentOrder, ['clock', 'observation', 'ssc', 'forecast', 'wbgt-i18n', 'wbgt', 'heat']);
+  assert.strictEqual(site.contents.warning.on, true);
+  assert.strictEqual(site.contents.typhoon.on, true);
+  assert.strictEqual(site.contents['rain-radar'].on, true);
+  assert.strictEqual(site.contents.lightning.on, true);
+  assert.strictEqual(site.presentation.warningLaps, 2);
+  assert.strictEqual(site.presentation.typhoonLaps, 2);
+  assert.strictEqual(site.presentation.i18nTrailingLogo, true);
+  assert.deepStrictEqual(site.contentOrder, ['warning', 'typhoon', 'clock', 'observation', 'rain-radar', 'lightning', 'ssc', 'forecast', 'wbgt-i18n', 'wbgt', 'heat']);
   assert.ok(index.productionSites.indexOf('AC-0024') >= 0);
   var merged = foundation.mergeJsonOntoLegacy(site, { site: {} });
   assert.strictEqual(merged.site.locationLabel, '中部作業所');
@@ -2043,7 +2049,7 @@ test('AC-0024 は川崎重工・千葉中部作業所の騒音振動4面', funct
   assert.strictEqual(merged.moe.point, '45212');
   assert.strictEqual(foundation.isContentOn(site, 'ssc'), true);
   assert.strictEqual(foundation.isContentOn(site, 'heat'), true);
-  assert.strictEqual(foundation.isContentOn(site, 'warning'), false);
+  assert.strictEqual(foundation.isContentOn(site, 'warning'), true);
   assert.strictEqual(foundation.isContentOn(require('../sites/AC-0001.json'), 'ssc'), false);
 });
 
@@ -2516,7 +2522,7 @@ test('注意報・警報・危険警報・特別警報は全案件でオフ、�
   var tpl = require('../sites/_template.json');
   index.sites.forEach(function (row) {
     var site = require('../sites/' + row.projectId + '.json');
-    if (row.projectId === 'AC-0029' || row.projectId === 'AC-0030' || row.projectId === 'AC-0033' || row.projectId === 'AC-0034') {
+    if (row.projectId === 'AC-0024' || row.projectId === 'AC-0029' || row.projectId === 'AC-0030' || row.projectId === 'AC-0033' || row.projectId === 'AC-0034') {
       assert.strictEqual(site.contents.warning.on, true, row.projectId + ' warning');
       assert.strictEqual(site.contents['warning-hero'].on, false, row.projectId + ' warning-hero');
       assert.strictEqual(site.contentOrder[0], 'warning', row.projectId + ' order warning');
@@ -2527,7 +2533,7 @@ test('注意報・警報・危険警報・特別警報は全案件でオフ、�
       assert.ok(site.contentOrder.indexOf('warning') < 0, row.projectId + ' order warning');
       assert.ok(site.contentOrder.indexOf('warning-hero') < 0, row.projectId + ' order warning-hero');
     }
-    if (row.projectId === 'AC-0024' || row.projectId === 'AC-0037') {
+    if (row.projectId === 'AC-0037') {
       assert.strictEqual(site.contents.typhoon.on, false, row.projectId + ' typhoon');
       assert.strictEqual(site.contents['rain-radar'].on, false, row.projectId + ' rain-radar');
       return;
