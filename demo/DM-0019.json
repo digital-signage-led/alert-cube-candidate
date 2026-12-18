@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "projectId": "DM-0019",
+  "status": "demo",
+  "customer": "デジタルサイネージ",
+  "rental": "",
+  "label": "季節",
+  "projectName": "季節バナー テスト",
+  "siteName": "住之江区",
+  "location": "〒559-0066 大阪市住之江区新北島1-9-13",
+  "latitude": 34.605184,
+  "longitude": 135.470949,
+  "elevation": null,
+  "memo": "季節の背景テスト。未確定で請求しない。本番端末へ登録しない。4面512×128。季節の絵10枚を、気象の背景だけにする。行事の絵は出さない。上の見出しと下の時点は白文字で、カードと白帯は出さない。数値が入っている真ん中だけ白いカード。時刻、暑さ指数、多言語、4日間予報、雨雲、雷、注意報、警報、台風は出さない。気象は天気、気温、降水量、風、湿度、気圧、最高・最低を1周。地点は住之江。観測は大阪62078、補完は堺62091。現場が決まったら sites/ の次の AC 番号を発行する。この DM 番号は AC に付け替えない。",
+  "inundation": { "expectedDepthM": null },
+  "evacuation": {
+    "assembly": "",
+    "shelter": "",
+    "shelterName": "",
+    "distanceM": null
+  },
+  "hazard": {
+    "minIntensity": "5弱",
+    "earthquakeVisibleMinutes": 30,
+    "faceMs": 4000
+  },
+  "resolution": "512x128",
+  "layout": "AC-512",
+  "faces": 4,
+  "timeZone": "Asia/Tokyo",
+  "footSource": "取得データ：気象庁・環境省",
+  "releasePin": null,
+  "logo": {
+    "src": "./images/digital-signage-end.png?v=20261014",
+    "panelBg": "#ffffff",
+    "bannerSrc": ""
+  },
+  "moe": {
+    "gasUrl": "https://script.google.com/macros/s/AKfycbzSTsappgfJTaJruOBJsbnCXSTPkeTBp39CXpvoSZsPQ0mWGs4KjSonC8_eZ2b1EeUXTQ/exec",
+    "point": "62078",
+    "fallbackPoint": "62091",
+    "pointName": "大阪",
+    "alertArea": "大阪府",
+    "region": "07",
+    "prefecture": "62"
+  },
+  "jma": {
+    "amedasPoint": "62078",
+    "amedasSupplementPoint": "62091",
+    "forecastArea": "270000",
+    "forecastDetail": "270000",
+    "forecastPoint": "62078",
+    "forecastLabel": "大阪市",
+    "warnArea": "270000",
+    "warnCity": "2710000",
+    "warnCityLabel": "大阪市"
+  },
+  "wbgt": {
+    "seasonStart": { "month": 4, "day": 22 },
+    "seasonEnd": { "month": 10, "day": 22 }
+  },
+  "season": { "override": null },
+  "updateSettings": { "refreshMs": 60000 },
+  "schedule": { "enabled": false, "weekStartsOn": 1, "items": [] },
+  "greeting": {
+    "enabled": false,
+    "mode": "image",
+    "image": "./assets/greeting/neighborhood.jpg?v=1",
+    "title": "近隣の皆様へ",
+    "lines": [],
+    "foot": ""
+  },
+  "observationBackdrop": {
+    "holdMs": 4500,
+    "images": [
+      "./assets/demo/DM-0019/01_Sakura_512x128.png?v=2",
+      "./assets/demo/DM-0019/02_Fresh_Green_512x128.png?v=2",
+      "./assets/demo/DM-0019/03_Hydrangea_512x128.png?v=2",
+      "./assets/demo/DM-0019/04_Goldfish_512x128.png?v=2",
+      "./assets/demo/DM-0019/05_Sunflowers_Lemon_512x128.png?v=2",
+      "./assets/demo/DM-0019/06_Moon_Viewing_512x128.png?v=2",
+      "./assets/demo/DM-0019/07_Autumn_Leaves_512x128.png?v=2",
+      "./assets/demo/DM-0019/08_Snowman_512x128.png?v=2",
+      "./assets/demo/DM-0019/09_Christmas_512x128.png?v=2",
+      "./assets/demo/DM-0019/10_New_Year_512x128.png?v=2"
+    ]
+  },
+  "presentation": {
+    "sequence": "contentOrder",
+    "observationMode": "scroll",
+    "observationLaps": 1,
+    "observationTrailingLogo": true
+  },
+  "news": {
+    "badge": "",
+    "laps": 1,
+    "speed": 1,
+    "maxItems": 2,
+    "pageUrl": "",
+    "urls": [],
+    "cacheKey": ""
+  },
+  "contentOrder": ["observation"],
+  "contents": {
+    "clock": { "on": false },
+    "observation": { "on": true },
+    "weather": { "on": true },
+    "temperature": { "on": true },
+    "rain": { "on": true },
+    "wind": { "on": true },
+    "humidity": { "on": true },
+    "pressure": { "on": true },
+    "temp-range": { "on": true },
+    "wbgt": { "on": false },
+    "wbgt-i18n": { "on": false },
+    "forecast": { "on": false },
+    "short-forecast": { "on": false },
+    "ssc": { "on": false },
+    "warning": { "on": false },
+    "warning-hero": { "on": false },
+    "rain-nowcast": { "on": false },
+    "typhoon": { "on": false },
+    "rain-radar": { "on": false },
+    "lightning": { "on": false },
+    "disaster": { "on": false },
+    "heat": { "on": false },
+    "schedule": { "on": false },
+    "greeting": { "on": false },
+    "news": { "on": false },
+    "boards": { "on": false },
+    "logo-scroll": { "on": false },
+    "progress": { "on": false },
+    "hazard": { "on": false },
+    "eew": { "on": false },
+    "uv": { "on": false },
+    "illuminance": { "on": false },
+    "cumtemp": { "on": false },
+    "rain-1h": { "on": false },
+    "rain-24h": { "on": false },
+    "pollen": { "on": false },
+    "pm25": { "on": false }
+  }
+}

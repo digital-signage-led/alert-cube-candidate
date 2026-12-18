@@ -1384,6 +1384,54 @@
         #scene2.scene2-scroll-mode .s2-panel-data {
             height: var(--led-col-main-h);
         }
+        /* DM-0019: 季節の絵は背景。上の見出しと下の時点は白文字。数値だけ白いカード */
+        html.site-dm-0019 #scene2 {
+            background-color: transparent !important;
+            background-repeat: no-repeat;
+            background-position: left top;
+            background-size: 512px 128px;
+        }
+        html.site-dm-0019 #scene2 .scene-strip-bg { display: none !important; }
+        html.site-dm-0019 #scene2 .col-bg-layer,
+        html.site-dm-0019 #scene2 .col-bg-top,
+        html.site-dm-0019 #scene2 .col-bg-body,
+        html.site-dm-0019 #scene2 .col-bg-foot {
+            background: transparent !important;
+            background-color: transparent !important;
+        }
+        html.site-dm-0019 #scene2 .s2-bar-label {
+            color: #ebebeb;
+            background: transparent;
+            padding: 0 2px;
+        }
+        html.site-dm-0019 #scene2 .s2-foot {
+            background: transparent !important;
+        }
+        html.site-dm-0019 #scene2 .s2-foot .s2-loc,
+        html.site-dm-0019 #scene2 .s2-foot .d5-foot-txt,
+        html.site-dm-0019 #scene2 .s2-foot .d5-foot-temp,
+        html.site-dm-0019 #scene2 .s2-foot .d5-foot-temp .d5-temp,
+        html.site-dm-0019 #scene2 .s2-foot .d5-foot-min,
+        html.site-dm-0019 #scene2 .s2-foot .d5-foot-humi,
+        html.site-dm-0019 #scene2 .s2-foot .d5-foot-pop,
+        html.site-dm-0019 #scene2 .s2-foot .d5-foot-sep {
+            color: #ebebeb;
+            background: transparent;
+        }
+        html.site-dm-0019 #scene2 .s2-meta-bar,
+        html.site-dm-0019 #scene2 .s2-meta-slot.s2-meta-slot-panel {
+            background: transparent !important;
+        }
+        html.site-dm-0019 #scene2 .s2-meta-panel-txt { color: #ebebeb; }
+        html.site-dm-0019 #scene2 .s2-val,
+        html.site-dm-0019 #scene2 .s2-dir-text {
+            background: #ffffff;
+            border-radius: 6px;
+            padding: 2px 6px;
+        }
+        html.site-dm-0019 #scene2 .s2-num,
+        html.site-dm-0019 #scene2 .s2-unit,
+        html.site-dm-0019 #scene2 .s2-dir-text { color: #000; }
         #scene2 .s2-logo-panel {
             width: 128px;
             min-width: 128px;
@@ -4611,6 +4659,7 @@
         document.documentElement.classList.toggle('site-dm-0014', String(c.projectId || '') === 'DM-0014');
         document.documentElement.classList.toggle('site-dm-0017', String(c.projectId || '') === 'DM-0017');
         document.documentElement.classList.toggle('site-dm-0018', String(c.projectId || '') === 'DM-0018');
+        document.documentElement.classList.toggle('site-dm-0019', String(c.projectId || '') === 'DM-0019');
         document.documentElement.classList.toggle('wbgt-demo-cycle', !!((c.presentation || {}).wbgtDemoCycle));
         applyFaceLayout_();
         if (typeof compactScene4Panels === 'function' && (typeof sceneDomOpen_ !== 'function' || sceneDomOpen_(s4))) compactScene4Panels();
@@ -14674,7 +14723,36 @@
             scene2AnimId = requestAnimationFrame(animateScroll_);
         });
     }
+    let obsBackdropTimer_ = null;
+    let obsBackdropIdx_ = 0;
+    function observationBackdropImages_() {
+        const cfg = siteCfg_() && siteCfg_().observationBackdrop;
+        const list = cfg && Array.isArray(cfg.images) ? cfg.images : [];
+        return list.filter(function (src) { return src; });
+    }
+    function paintObservationBackdrop_() {
+        const images = observationBackdropImages_();
+        const scene = document.getElementById('scene2');
+        if (!scene || !images.length) return;
+        if (obsBackdropIdx_ >= images.length) obsBackdropIdx_ = 0;
+        scene.style.backgroundImage = 'url("' + images[obsBackdropIdx_] + '")';
+    }
+    function startObservationBackdrop_() {
+        const images = observationBackdropImages_();
+        if (!images.length) return;
+        paintObservationBackdrop_();
+        if (obsBackdropTimer_) return;
+        const hold = Number((siteCfg_().observationBackdrop || {}).holdMs);
+        const ms = Number.isFinite(hold) && hold >= 1000 ? hold : 4500;
+        obsBackdropTimer_ = setInterval(function () {
+            const next = observationBackdropImages_();
+            if (!next.length) return;
+            obsBackdropIdx_ = (obsBackdropIdx_ + 1) % next.length;
+            paintObservationBackdrop_();
+        }, ms);
+    }
     function playScene2() {
+        startObservationBackdrop_();
         applyDisplayRefreshAtSceneEntry_(s2);
         applyPendingSignageBgAtScene_();
         clearScene2TypeTimer_();
