@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "projectId": "DM-0020",
+  "status": "demo",
+  "customer": "デジタルサイネージ",
+  "rental": "",
+  "label": "行事",
+  "projectName": "行事バナー テスト",
+  "siteName": "住之江区",
+  "location": "〒559-0066 大阪市住之江区新北島1-9-13",
+  "latitude": 34.605184,
+  "longitude": 135.470949,
+  "elevation": null,
+  "memo": "行事の絵だけを流すテスト。未確定で請求しない。本番端末へ登録しない。4面512×128。節分から新年のかるたまで10枚を、横に1周流して繰り返す。季節の背景（DM-0019）とは別のURL。気象・時刻・暑さ指数・予報・注意報は出さない。現場が決まったら sites/ の次の AC 番号を発行する。この DM 番号は AC に付け替えない。",
+  "inundation": { "expectedDepthM": null },
+  "evacuation": {
+    "assembly": "",
+    "shelter": "",
+    "shelterName": "",
+    "distanceM": null
+  },
+  "hazard": {
+    "minIntensity": "5弱",
+    "earthquakeVisibleMinutes": 30,
+    "faceMs": 4000
+  },
+  "resolution": "512x128",
+  "layout": "AC-512",
+  "faces": 4,
+  "timeZone": "Asia/Tokyo",
+  "footSource": "取得データ：気象庁・環境省",
+  "releasePin": null,
+  "logo": {
+    "src": "./images/digital-signage-end.png?v=20261014",
+    "panelBg": "#ffffff",
+    "bannerSrc": ""
+  },
+  "moe": {
+    "gasUrl": "https://script.google.com/macros/s/AKfycbzSTsappgfJTaJruOBJsbnCXSTPkeTBp39CXpvoSZsPQ0mWGs4KjSonC8_eZ2b1EeUXTQ/exec",
+    "point": "62078",
+    "fallbackPoint": "62091",
+    "pointName": "大阪",
+    "alertArea": "大阪府",
+    "region": "07",
+    "prefecture": "62"
+  },
+  "jma": {
+    "amedasPoint": "62078",
+    "amedasSupplementPoint": "62091",
+    "forecastArea": "270000",
+    "forecastDetail": "270000",
+    "forecastPoint": "62078",
+    "forecastLabel": "大阪市",
+    "warnArea": "270000",
+    "warnCity": "2710000",
+    "warnCityLabel": "大阪市"
+  },
+  "wbgt": {
+    "seasonStart": { "month": 4, "day": 22 },
+    "seasonEnd": { "month": 10, "day": 22 }
+  },
+  "season": { "override": null },
+  "updateSettings": { "refreshMs": 60000 },
+  "schedule": { "enabled": false, "weekStartsOn": 1, "items": [] },
+  "greeting": {
+    "enabled": false,
+    "mode": "image",
+    "image": "",
+    "title": "",
+    "lines": [],
+    "foot": ""
+  },
+  "logoScroll": {
+    "laps": 1,
+    "background": "#000000",
+    "panelWidth": 512,
+    "images": [
+      { "src": "./assets/demo/DM-0020/AlertCube_01_Setsubun_512x128.png?v=1", "alt": "節分", "panelWidth": 512 },
+      { "src": "./assets/demo/DM-0020/AlertCube_02_Hinamatsuri_512x128.png?v=1", "alt": "ひなまつり", "panelWidth": 512 },
+      { "src": "./assets/demo/DM-0020/AlertCube_03_Childrens_Day_512x128.png?v=1", "alt": "こどもの日", "panelWidth": 512 },
+      { "src": "./assets/demo/DM-0020/AlertCube_04_Tanabata_512x128.png?v=1", "alt": "七夕", "panelWidth": 512 },
+      { "src": "./assets/demo/DM-0020/AlertCube_05_Summer_Festival_512x128.png?v=1", "alt": "夏祭り", "panelWidth": 512 },
+      { "src": "./assets/demo/DM-0020/AlertCube_06_Moon_Viewing_512x128.png?v=1", "alt": "お月見", "panelWidth": 512 },
+      { "src": "./assets/demo/DM-0020/AlertCube_07_Halloween_512x128.png?v=1", "alt": "ハロウィン", "panelWidth": 512 },
+      { "src": "./assets/demo/DM-0020/AlertCube_08_Christmas_512x128.png?v=1", "alt": "クリスマス", "panelWidth": 512 },
+      { "src": "./assets/demo/DM-0020/AlertCube_13_KingaShinnen_512x128.png?v=1", "alt": "謹賀新年", "panelWidth": 512 },
+      { "src": "./assets/demo/DM-0020/AlertCube_15_NewYearKaruta_512x128.png?v=1", "alt": "新年かるた", "panelWidth": 512 }
+    ]
+  },
+  "presentation": {
+    "sequence": "contentOrder",
+    "resume": false
+  },
+  "news": {
+    "badge": "",
+    "laps": 1,
+    "speed": 1,
+    "maxItems": 2,
+    "pageUrl": "",
+    "urls": [],
+    "cacheKey": ""
+  },
+  "contentOrder": ["logo-scroll"],
+  "contents": {
+    "clock": { "on": false },
+    "observation": { "on": false },
+    "weather": { "on": false },
+    "temperature": { "on": false },
+    "rain": { "on": false },
+    "wind": { "on": false },
+    "humidity": { "on": false },
+    "pressure": { "on": false },
+    "temp-range": { "on": false },
+    "wbgt": { "on": false },
+    "wbgt-i18n": { "on": false },
+    "forecast": { "on": false },
+    "short-forecast": { "on": false },
+    "ssc": { "on": false },
+    "warning": { "on": false },
+    "warning-hero": { "on": false },
+    "rain-nowcast": { "on": false },
+    "typhoon": { "on": false },
+    "rain-radar": { "on": false },
+    "lightning": { "on": false },
+    "disaster": { "on": false },
+    "heat": { "on": false },
+    "schedule": { "on": false },
+    "greeting": { "on": false },
+    "news": { "on": false },
+    "boards": { "on": false },
+    "logo-scroll": { "on": true },
+    "progress": { "on": false },
+    "hazard": { "on": false },
+    "eew": { "on": false },
+    "uv": { "on": false },
+    "illuminance": { "on": false },
+    "cumtemp": { "on": false },
+    "rain-1h": { "on": false },
+    "rain-24h": { "on": false },
+    "pollen": { "on": false },
+    "pm25": { "on": false }
+  }
+}

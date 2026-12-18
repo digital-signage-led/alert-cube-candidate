@@ -180,5 +180,6 @@ node tests/visual-live.js http://127.0.0.1:3200
 - DM-0018: https://digital-signage-led.github.io/alert-cube-candidate/?site=DM-0018 （ノバック 姫路市。4面。本番端末へ登録しない）
 - DM-0018: https://digital-signage-led.github.io/alert-cube-candidate/?site=DM-0018 （ノバック 姫路市。4面。本番端末へ登録しない）
 - DM-0019: https://digital-signage-led.github.io/alert-cube-candidate/?site=DM-0019 （季節の背景。行事は出さない。本番端末へ登録しない）
+- DM-0020: https://digital-signage-led.github.io/alert-cube-candidate/?site=DM-0020 （行事の絵だけを流す。本番端末へ登録しない）
 - AC-0000: https://digital-signage-led.github.io/alert-cube-candidate/?site=AC-0000
 - コンテンツ一覧: https://digital-signage-led.github.io/alert-cube-candidate/contents/
