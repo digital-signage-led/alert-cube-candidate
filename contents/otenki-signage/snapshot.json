@@ -5,48 +5,18 @@
   "lat": 34.354363,
   "lon": 134.046832,
   "alt": 3.94,
-  "fetchedAt": "2026-12-20T03:55:37+09:00",
+  "fetchedAt": "2026-12-20T06:58:03+09:00",
   "current": {
-    "datetime": "2026-12-20T03:00:00+09:00",
+    "datetime": "2026-12-20T06:00:00+09:00",
     "weather": 3,
-    "temperatureK": 283,
-    "wbgt": 8.32,
-    "rain": 0.4,
+    "temperatureK": 282.08,
+    "wbgt": 8,
+    "rain": 2,
     "snow": 0,
-    "wind": 4.75,
-    "direction": 352
+    "wind": 6.09,
+    "direction": 1
   },
   "series": [
-    {
-      "datetime": "2026-12-20T03:00:00+09:00",
-      "weather": "3",
-      "rain": 0.4,
-      "snow": -99,
-      "temp": 9,
-      "wind": 4,
-      "direction": "n",
-      "wbgt": 7
-    },
-    {
-      "datetime": "2026-12-20T04:00:00+09:00",
-      "weather": "3",
-      "rain": 0.4,
-      "snow": -99,
-      "temp": 9,
-      "wind": 4,
-      "direction": "nne",
-      "wbgt": 7
-    },
-    {
-      "datetime": "2026-12-20T05:00:00+09:00",
-      "weather": "3",
-      "rain": 0.4,
-      "snow": -99,
-      "temp": 9,
-      "wind": 3,
-      "direction": "nne",
-      "wbgt": 8
-    },
     {
       "datetime": "2026-12-20T06:00:00+09:00",
       "weather": "3",
@@ -55,12 +25,12 @@
       "temp": 9,
       "wind": 5,
       "direction": "n",
-      "wbgt": 8
+      "wbgt": 7
     },
     {
       "datetime": "2026-12-20T07:00:00+09:00",
       "weather": "3",
-      "rain": 2,
+      "rain": 1,
       "snow": -99,
       "temp": 9,
       "wind": 5,
@@ -80,11 +50,11 @@
     {
       "datetime": "2026-12-20T09:00:00+09:00",
       "weather": "3",
-      "rain": 1,
+      "rain": 0.4,
       "snow": -99,
       "temp": 9,
       "wind": 5,
-      "direction": "n",
+      "direction": "nne",
       "wbgt": 7
     },
     {
@@ -92,8 +62,8 @@
       "weather": "3",
       "rain": 0.4,
       "snow": -99,
-      "temp": 10,
-      "wind": 3,
+      "temp": 9,
+      "wind": 4,
       "direction": "nnw",
       "wbgt": 8
     },
@@ -102,17 +72,17 @@
       "weather": "3",
       "rain": 1,
       "snow": -99,
-      "temp": 10,
+      "temp": 9,
       "wind": 4,
-      "direction": "nne",
+      "direction": "n",
       "wbgt": 8
     },
     {
       "datetime": "2026-12-20T12:00:00+09:00",
       "weather": "3",
-      "rain": 1,
+      "rain": 0.4,
       "snow": -99,
-      "temp": 10,
+      "temp": 9,
       "wind": 4,
       "direction": "nne",
       "wbgt": 9
@@ -120,22 +90,22 @@
     {
       "datetime": "2026-12-20T13:00:00+09:00",
       "weather": "3",
-      "rain": 2,
+      "rain": 1,
       "snow": -99,
-      "temp": 9,
+      "temp": 10,
       "wind": 4,
-      "direction": "nne",
+      "direction": "ene",
       "wbgt": 8
     },
     {
       "datetime": "2026-12-20T14:00:00+09:00",
       "weather": "3",
-      "rain": 2,
+      "rain": 3,
       "snow": -99,
-      "temp": 10,
+      "temp": 9,
       "wind": 5,
       "direction": "ene",
-      "wbgt": 8
+      "wbgt": 7
     },
     {
       "datetime": "2026-12-20T15:00:00+09:00",
@@ -144,8 +114,8 @@
       "snow": -99,
       "temp": 9,
       "wind": 6,
-      "direction": "ne",
-      "wbgt": 7
+      "direction": "ene",
+      "wbgt": 8
     },
     {
       "datetime": "2026-12-20T16:00:00+09:00",
@@ -154,7 +124,7 @@
       "snow": -99,
       "temp": 9,
       "wind": 6,
-      "direction": "ene",
+      "direction": "ne",
       "wbgt": 7
     },
     {
@@ -163,28 +133,28 @@
       "rain": 1,
       "snow": -99,
       "temp": 9,
-      "wind": 5,
+      "wind": 6,
       "direction": "ne",
       "wbgt": 7
     },
     {
       "datetime": "2026-12-20T18:00:00+09:00",
       "weather": "3",
-      "rain": 2,
+      "rain": 1,
       "snow": -99,
       "temp": 9,
       "wind": 6,
-      "direction": "ene",
+      "direction": "ne",
       "wbgt": 7
     },
     {
       "datetime": "2026-12-20T19:00:00+09:00",
       "weather": "3",
-      "rain": 0.2,
+      "rain": 0.4,
       "snow": -99,
       "temp": 9,
-      "wind": 7,
-      "direction": "ene",
+      "wind": 6,
+      "direction": "ne",
       "wbgt": 7
     },
     {
@@ -193,17 +163,17 @@
       "rain": -99,
       "snow": -99,
       "temp": 9,
-      "wind": 7,
+      "wind": 6,
       "direction": "ne",
       "wbgt": 7
     },
     {
       "datetime": "2026-12-20T21:00:00+09:00",
-      "weather": "2",
-      "rain": -99,
+      "weather": "3",
+      "rain": 0.4,
       "snow": -99,
-      "temp": 10,
-      "wind": 6,
+      "temp": 9,
+      "wind": 5,
       "direction": "ne",
       "wbgt": 7
     },
@@ -212,8 +182,8 @@
       "weather": "2",
       "rain": -99,
       "snow": -99,
-      "temp": 10,
-      "wind": 4,
+      "temp": 9,
+      "wind": 5,
       "direction": "ne",
       "wbgt": 7
     },
@@ -222,9 +192,9 @@
       "weather": "2",
       "rain": -99,
       "snow": -99,
-      "temp": 10,
+      "temp": 9,
       "wind": 4,
-      "direction": "ne",
+      "direction": "nne",
       "wbgt": 7
     },
     {
@@ -232,9 +202,9 @@
       "weather": "2",
       "rain": -99,
       "snow": -99,
-      "temp": 10,
+      "temp": 9,
       "wind": 4,
-      "direction": "ene",
+      "direction": "ne",
       "wbgt": 7
     },
     {
@@ -242,7 +212,7 @@
       "weather": "2",
       "rain": -99,
       "snow": -99,
-      "temp": 10,
+      "temp": 9,
       "wind": 4,
       "direction": "ene",
       "wbgt": 7
@@ -252,7 +222,7 @@
       "weather": "2",
       "rain": -99,
       "snow": -99,
-      "temp": 10,
+      "temp": 9,
       "wind": 4,
       "direction": "ne",
       "wbgt": 7
@@ -273,7 +243,7 @@
       "rain": -99,
       "snow": -99,
       "temp": 9,
-      "wind": 5,
+      "wind": 4,
       "direction": "ne",
       "wbgt": 7
     },
@@ -294,7 +264,7 @@
       "snow": -99,
       "temp": 9,
       "wind": 4,
-      "direction": "ne",
+      "direction": "nne",
       "wbgt": 7
     },
     {
@@ -303,18 +273,18 @@
       "rain": -99,
       "snow": -99,
       "temp": 9,
-      "wind": 4,
+      "wind": 3,
       "direction": "ne",
-      "wbgt": 6
+      "wbgt": 7
     },
     {
       "datetime": "2026-12-21T08:00:00+09:00",
       "weather": "2",
       "rain": -99,
       "snow": -99,
-      "temp": 10,
+      "temp": 9,
       "wind": 4,
-      "direction": "ene",
+      "direction": "ne",
       "wbgt": 7
     },
     {
@@ -323,8 +293,8 @@
       "rain": -99,
       "snow": -99,
       "temp": 10,
-      "wind": 5,
-      "direction": "ene",
+      "wind": 4,
+      "direction": "nne",
       "wbgt": 8
     },
     {
@@ -333,8 +303,8 @@
       "rain": -99,
       "snow": -99,
       "temp": 10,
-      "wind": 5,
-      "direction": "ene",
+      "wind": 4,
+      "direction": "ne",
       "wbgt": 9
     },
     {
@@ -343,7 +313,7 @@
       "rain": -99,
       "snow": -99,
       "temp": 11,
-      "wind": 5,
+      "wind": 4,
       "direction": "ne",
       "wbgt": 9
     },
@@ -352,8 +322,8 @@
       "weather": "2",
       "rain": -99,
       "snow": -99,
-      "temp": 11,
-      "wind": 5,
+      "temp": 10,
+      "wind": 4,
       "direction": "ne",
       "wbgt": 9
     },
@@ -364,28 +334,58 @@
       "snow": -99,
       "temp": 11,
       "wind": 4,
-      "direction": "ne",
+      "direction": "nne",
       "wbgt": 9
     },
     {
       "datetime": "2026-12-21T14:00:00+09:00",
-      "weather": "2",
-      "rain": -99,
-      "snow": -99,
-      "temp": 11,
-      "wind": 4,
-      "direction": "ne",
-      "wbgt": 9
-    },
-    {
-      "datetime": "2026-12-21T15:00:00+09:00",
-      "weather": "2",
+      "weather": "1",
       "rain": -99,
       "snow": -99,
       "temp": 11,
       "wind": 3,
+      "direction": "nne",
+      "wbgt": 9
+    },
+    {
+      "datetime": "2026-12-21T15:00:00+09:00",
+      "weather": "1",
+      "rain": -99,
+      "snow": -99,
+      "temp": 11,
+      "wind": 2,
       "direction": "ne",
       "wbgt": 9
+    },
+    {
+      "datetime": "2026-12-21T16:00:00+09:00",
+      "weather": "1",
+      "rain": -99,
+      "snow": -99,
+      "temp": 11,
+      "wind": 2,
+      "direction": "ne",
+      "wbgt": 9
+    },
+    {
+      "datetime": "2026-12-21T17:00:00+09:00",
+      "weather": "2",
+      "rain": -99,
+      "snow": -99,
+      "temp": 12,
+      "wind": 2,
+      "direction": "nne",
+      "wbgt": 8
+    },
+    {
+      "datetime": "2026-12-21T18:00:00+09:00",
+      "weather": "2",
+      "rain": -99,
+      "snow": -99,
+      "temp": 12,
+      "wind": 4,
+      "direction": "nne",
+      "wbgt": 8
     }
   ]
 }
