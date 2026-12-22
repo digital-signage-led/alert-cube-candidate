@@ -11,7 +11,7 @@
   "latitude": 35.0609,
   "longitude": 136.9117,
   "elevation": null,
-  "memo": "4面512×128。淺沼組・小牧市のAC-0008とは別番号。右端固定ロゴなし。時刻下の白帯は塩浜工業の横ロゴ。気象観測・WBGT・4日間予報・多言語の末尾は塩浜工業マーク。地点名「東海市」。現場はＧＬＰ名和物流倉庫（東海市名和町四番割）。WBGTは名古屋51106。AMeDASは大府51216（気温・降水・風・湿度。気圧は名古屋51106で補う）。予報は愛知県西部230010、気温は名古屋51106。警報は愛知県230000、東海市2322200。熱中症アラート、近隣の挨拶、ニュース、週間工程表は出さない。時刻・気象観測・雨雲レーダー・暑さ指数・4日間予報・多言語は1周。注意報・警報と台風は発表中だけ2周。",
+  "memo": "4面512×128。淺沼組・小牧市のAC-0008とは別番号。右端固定ロゴなし。時刻下の白帯は塩浜工業の横ロゴ。気象観測・WBGT・4日間予報・多言語の末尾は塩浜工業マーク。地点名「東海市」。現場はＧＬＰ名和物流倉庫（東海市名和町四番割）。WBGTは名古屋51106。AMeDASは大府51216（気温・降水・風・湿度。気圧は名古屋51106で補う）。予報は愛知県西部230010、気温は名古屋51106。警報は愛知県230000、東海市2322200。熱中症アラート、ニュース、週間工程表は出さない。近隣の挨拶は共通ポスターを2周、時刻のあと。時刻・気象観測・雨雲レーダー・暑さ指数・4日間予報・多言語は1周。注意報・警報と台風は発表中だけ2周。",
   "ledger": [
     {
       "partner": "",
@@ -82,7 +82,15 @@
   "season": { "override": null },
   "updateSettings": { "refreshMs": 60000 },
   "schedule": { "enabled": false, "weekStartsOn": 1, "items": [] },
-  "greeting": { "enabled": false, "title": "", "lines": [], "foot": "" },
+  "greeting": {
+    "enabled": true,
+    "mode": "image",
+    "image": "./assets/greeting/neighborhood.jpg?v=1",
+    "scrollLaps": 2,
+    "title": "近隣の皆様へ",
+    "lines": [],
+    "foot": ""
+  },
   "presentation": {
     "warningLaps": 2,
     "sequence": "contentOrder",
@@ -96,7 +104,7 @@
     "observationTrailingLogo": true,
     "i18nTrailingLogo": true
   },
-  "contentOrder": [ "warning", "typhoon", "clock", "observation", "rain-radar", "lightning", "wbgt", "wbgt-i18n", "forecast"],
+  "contentOrder": [ "warning", "typhoon", "clock", "greeting", "observation", "rain-radar", "lightning", "wbgt", "wbgt-i18n", "forecast"],
   "contents": {
     "clock": { "on": true },
     "observation": { "on": true },
@@ -119,7 +127,7 @@
     "disaster": { "on": false },
     "heat": { "on": false },
     "schedule": { "on": false },
-    "greeting": { "on": false },
+    "greeting": { "on": true },
     "news": { "on": false },
     "boards": { "on": false },
     "logo-scroll": { "on": false },
