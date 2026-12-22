@@ -336,6 +336,7 @@
       evacuation: site.evacuation || null,
       hazard: site.hazard || null,
       season: site.season,
+      seasonalBackground: site.seasonalBackground || null,
       status: site.status || null
     };
   }
@@ -392,6 +393,7 @@
     if (json.contentOrder) base.contentOrder = json.contentOrder;
     if (json.status) base.status = json.status;
     if (json.season) base.season = json.season;
+    if (json.seasonalBackground) base.seasonalBackground = json.seasonalBackground;
     if (json.customer != null && base.site) base.site.customer = json.customer;
     if (json.rental != null && base.site) base.site.rental = json.rental;
     if (json.siteName && base.site) {

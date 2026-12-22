@@ -1,6 +1,6 @@
 /* �Œ�f�ރL���b�V���BHTML�̓l�b�g�D��A?v= �t���̓L���b�V���D��
    ���O�L���b�V���͑S�Č����ʂ̃R�[�h�����B�Č����Ƃ̃��S�E�ݒ�́A���̈Č����J�����Ƃ���1�񂾂��ۑ����� */
-var CACHE_NAME = 'alert-cube-sites-20261222-warn-gap';
+var CACHE_NAME = 'alert-cube-sites-20261222-ac0034-seasonal';
 var PRECACHE = [
   './config/site-config.js?v=20260921-suminoe',
   './safety/version.js?v=20260921-suminoe',
@@ -23,7 +23,8 @@ var PRECACHE = [
   './services/wxtech/index.js?v=20261112-wxtech-hold',
   './contents/short-forecast/index.js?v=20261207-wxpng',
   './data/jma-regions.js?v=20260921-suminoe',
-  './core/foundation.js?v=20261218-season',
+  './core/foundation.js?v=20261222-ac0034-seasonal',
+  './scripts/seasonal-background.js?v=20261222-ac0034-seasonal',
   './services/densho/index.js?v=20261209-record',
   './services/remote.js?v=20261016-dm0002',
   './services/typhoon/index.js?v=20260921-suminoe',
