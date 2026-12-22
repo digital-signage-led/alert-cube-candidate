@@ -3160,9 +3160,10 @@
         .ra-hero-chrome-badge {
             flex: 0 0 auto;
             background: #FFFFFF;
-            padding: 2px 7px;
-            border-radius: 2px;
+            padding: 2px 6px;
+            border-radius: 3px;
             line-height: 1;
+            box-sizing: border-box;
         }
         .ra-hero-chrome-status {
             display: block;
@@ -3170,7 +3171,7 @@
             font-weight: 900;
             white-space: nowrap;
             letter-spacing: 0.5px;
-            line-height: 1.06;
+            line-height: 1;
         }
         .ra-hero-chrome-bot-txt {
             font-weight: 900;
@@ -3287,10 +3288,18 @@
             letter-spacing: 0.02em;
         }
         .ra-pair.ra-hero-mode .ra-hero-place { font-size: 30px; }
+        .ra-pair.ra-hero-mode .ra-hero-clock,
+        .ra-pair.ra-hero-mode .ra-hero-chrome-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px 6px;
+            border-radius: 3px;
+            box-sizing: border-box;
+            line-height: 1;
+        }
         .ra-pair.ra-hero-mode .ra-hero-clock {
             font-size: 22px;
-            padding: 1px 6px 2px;
-            border-radius: 3px;
             background: #1a1a1a;
             color: #FFFFFF;
         }
@@ -7817,9 +7826,38 @@
         applyRaHeroTopX_(flow.topBandX);
         applyRaHeroBotX_(flow.botBandX);
     }
+    function alignRainWarnHeroChromeBoxes_() {
+        const clocks = document.querySelectorAll('#sceneRainWarn .ra-hero-clock');
+        const badges = document.querySelectorAll('#sceneRainWarn .ra-hero-chrome-badge');
+        clocks.forEach(function (n) { n.style.height = ''; });
+        badges.forEach(function (n) { n.style.height = ''; });
+        let h = 0;
+        clocks.forEach(function (n) { h = Math.max(h, n.offsetHeight, n.scrollHeight); });
+        badges.forEach(function (n) { h = Math.max(h, n.offsetHeight, n.scrollHeight); });
+        if (h < 1) return;
+        h = Math.min(38, h + 2);
+        clocks.forEach(function (n) { n.style.height = h + 'px'; });
+        badges.forEach(function (n) { n.style.height = h + 'px'; });
+        clocks.forEach(function (n) { h = Math.max(h, n.scrollHeight); });
+        badges.forEach(function (n) { h = Math.max(h, n.scrollHeight); });
+        h = Math.min(38, h);
+        clocks.forEach(function (n) { n.style.height = h + 'px'; });
+        badges.forEach(function (n) { n.style.height = h + 'px'; });
+    }
+    function rainWarnHeroChromeContentWidth_(seg) {
+        if (!seg) return 0;
+        const kids = seg.children;
+        let w = 0;
+        for (let i = 0; i < kids.length; i++) w += kids[i].offsetWidth;
+        let gap = parseFloat(window.getComputedStyle(seg).gap);
+        if (!isFinite(gap)) gap = 0;
+        if (kids.length > 1) w += gap * (kids.length - 1);
+        return w;
+    }
     function sizeRainWarnHeroChromeText_() {
         const probeTop = document.querySelector('#sceneRainWarn .ra-hero-chrome-top-seg');
         const probeBot = document.querySelector('#sceneRainWarn .ra-hero-chrome-bot-txt');
+        /* 256px面の左右4pxを除いた中身。面そのものの scrollWidth は常に256以上なので使わない */
         const usableW = RA_HERO_MOD_W - 8;
         const setTop = function (lv, badge) {
             document.querySelectorAll('#sceneRainWarn .ra-hero-chrome-level').forEach(function (n) { n.style.fontSize = lv + 'px'; });
@@ -7834,11 +7872,16 @@
         setTop(lv, badge);
         if (probeTop) {
             let g = 40;
-            while (probeTop.scrollWidth > usableW && lv > 12 && g-- > 0) {
+            while (rainWarnHeroChromeContentWidth_(probeTop) > usableW && lv > 12 && g-- > 0) {
                 lv -= 1;
                 badge = Math.max(12, badge - 1);
                 setTop(lv, badge);
             }
+            alignRainWarnHeroChromeBoxes_();
+        }
+        if (!sizeRainWarnHeroChromeText_.fontsHooked && document.fonts && document.fonts.status !== 'loaded') {
+            sizeRainWarnHeroChromeText_.fontsHooked = true;
+            document.fonts.ready.then(function () { sizeRainWarnHeroChromeText_(); });
         }
         if (probeBot) {
             let bfz = 20;
@@ -10448,7 +10491,7 @@
     function watchLiveUpdates_() {
         var LIVE_UPDATE_MS = 5000;
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('./sw.js?v=20261218-season', { updateViaCache: 'none' }).then(function (reg) {
+            navigator.serviceWorker.register('./sw.js?v=20261222-warn-gap', { updateViaCache: 'none' }).then(function (reg) {
                 setInterval(function () { reg.update().catch(function () {}); }, LIVE_UPDATE_MS);
             }).catch(function () {});
         }
