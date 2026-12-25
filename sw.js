@@ -1,6 +1,6 @@
 /* �Œ�f�ރL���b�V���BHTML�̓l�b�g�D��A?v= �t���̓L���b�V���D��
    ���O�L���b�V���͑S�Č����ʂ̃R�[�h�����B�Č����Ƃ̃��S�E�ݒ�́A���̈Č����J�����Ƃ���1�񂾂��ۑ����� */
-var CACHE_NAME = 'alert-cube-sites-20261222-ac0034-seasonal';
+var CACHE_NAME = 'alert-cube-sites-20261225-wxpng';
 var PRECACHE = [
   './config/site-config.js?v=20260921-suminoe',
   './safety/version.js?v=20260921-suminoe',
@@ -21,7 +21,7 @@ var PRECACHE = [
   './data/jma-weather-icons.js?v=20260921-suminoe',
   './data/wxtech-icons.js?v=20261111-wxtech-public',
   './services/wxtech/index.js?v=20261112-wxtech-hold',
-  './contents/short-forecast/index.js?v=20261207-wxpng',
+  './contents/short-forecast/index.js?v=20261225-wxpng',
   './data/jma-regions.js?v=20260921-suminoe',
   './core/foundation.js?v=20261222-ac0034-seasonal',
   './scripts/seasonal-background.js?v=20261222-ac0034-seasonal',
@@ -39,7 +39,37 @@ var PRECACHE = [
   './scripts/alert-cube-typhoon.js?v=20260921-suminoe',
   './scripts/jma-warning-kinds.js?v=20260921-suminoe',
   './scripts/warning-hero.js?v=20260921-suminoe',
-  './styles/color-hero.css?v=20260921-suminoe'
+  './styles/color-hero.css?v=20260921-suminoe',
+  './assets/jma-weather/100.png?v=20261225-wxpng',
+  './assets/jma-weather/101.png?v=20261225-wxpng',
+  './assets/jma-weather/102.png?v=20261225-wxpng',
+  './assets/jma-weather/104.png?v=20261225-wxpng',
+  './assets/jma-weather/110.png?v=20261225-wxpng',
+  './assets/jma-weather/112.png?v=20261225-wxpng',
+  './assets/jma-weather/115.png?v=20261225-wxpng',
+  './assets/jma-weather/200.png?v=20261225-wxpng',
+  './assets/jma-weather/201.png?v=20261225-wxpng',
+  './assets/jma-weather/202.png?v=20261225-wxpng',
+  './assets/jma-weather/204.png?v=20261225-wxpng',
+  './assets/jma-weather/210.png?v=20261225-wxpng',
+  './assets/jma-weather/212.png?v=20261225-wxpng',
+  './assets/jma-weather/215.png?v=20261225-wxpng',
+  './assets/jma-weather/300.png?v=20261225-wxpng',
+  './assets/jma-weather/301.png?v=20261225-wxpng',
+  './assets/jma-weather/302.png?v=20261225-wxpng',
+  './assets/jma-weather/303.png?v=20261225-wxpng',
+  './assets/jma-weather/308.png?v=20261225-wxpng',
+  './assets/jma-weather/311.png?v=20261225-wxpng',
+  './assets/jma-weather/313.png?v=20261225-wxpng',
+  './assets/jma-weather/314.png?v=20261225-wxpng',
+  './assets/jma-weather/400.png?v=20261225-wxpng',
+  './assets/jma-weather/401.png?v=20261225-wxpng',
+  './assets/jma-weather/402.png?v=20261225-wxpng',
+  './assets/jma-weather/403.png?v=20261225-wxpng',
+  './assets/jma-weather/406.png?v=20261225-wxpng',
+  './assets/jma-weather/411.png?v=20261225-wxpng',
+  './assets/jma-weather/413.png?v=20261225-wxpng',
+  './assets/jma-weather/414.png?v=20261225-wxpng'
 ];
 
 self.addEventListener('install', function (event) {
@@ -111,6 +141,21 @@ self.addEventListener('fetch', function (event) {
         return res;
       }).catch(function () {
         return caches.match(req);
+      })
+    );
+    return;
+  }
+
+  if (/\/assets\/(?:jma-weather|seasonal)\//i.test(url.pathname)) {
+    event.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE_NAME).then(function (cache) { cache.put(req, copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(req).then(function (hit) { return hit || Response.error(); });
       })
     );
     return;

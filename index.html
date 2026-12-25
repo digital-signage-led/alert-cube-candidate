@@ -26,7 +26,7 @@
     <script src="./data/jma-weather-icons.js?v=20260921-suminoe"></script>
     <script src="./data/wxtech-icons.js?v=20261111-wxtech-public"></script>
     <script src="./services/wxtech/index.js?v=20261112-wxtech-hold"></script>
-    <script src="./contents/short-forecast/index.js?v=20261207-wxpng"></script>
+    <script src="./contents/short-forecast/index.js?v=20261225-wxpng"></script>
     <script src="./data/jma-regions.js?v=20260921-suminoe"></script>
     <script src="./core/foundation.js?v=20261222-ac0034-seasonal"></script>
     <script src="./scripts/seasonal-background.js?v=20261222-ac0034-seasonal"></script>
@@ -4036,11 +4036,18 @@
             }
             var html = '';
             use.forEach(function (row) {
-                var src = './assets/jma-weather/' + files[row.wx] + '.svg?v=20261207-jma';
+                var src = './assets/jma-weather/' + files[row.wx] + '.png?v=20261225-wxpng';
                 html += '<div class="d5-panel s2-strip"><div class="s2-top-bar"><span class="s2-bar-label">' + hm(row.date) + '</span></div><div class="s2-body d5-body"><div class="d5-weather-row"><span class="weather-icon-cell is-ready"><img class="weather-svg weather-icon-img" alt="" decoding="async" style="visibility:visible" src="' + src + '"></span></div></div><div class="s2-foot short-foot"><span class="d5-foot-txt short-prec">' + precText(row.prec) + '</span></div></div>';
             });
             track.innerHTML = html;
             track.style.width = '512px';
+            track.querySelectorAll('img.weather-icon-img').forEach(function (img) {
+                img.onerror = function () {
+                    var src = img.getAttribute('src') || '';
+                    if (src.indexOf('.png') >= 0) img.src = src.replace('.png', '.svg');
+                    else img.src = './assets/jma-weather/100.png?v=20261225-wxpng&t=' + Date.now();
+                };
+            });
         }).catch(function () {});
     })();
     </script>
@@ -4912,6 +4919,7 @@
         for (let c = 0; c < copies; c++) {
             set.forEach(function (node) { track.appendChild(node.cloneNode(true)); });
         }
+        if (typeof healWeatherIcons_ === 'function') healWeatherIcons_();
     }
     function presentationLaps_(key, fallback) {
         const cfg = (siteCfg_() && siteCfg_().presentation) || {};
@@ -5860,6 +5868,17 @@
     var seasonalBgReadySrc_ = '';
     var seasonalBgFailedSrc_ = '';
     var seasonalBgLoadingSrc_ = '';
+    var seasonalBgRetryAt_ = 0;
+    var seasonalBgRetryTimer_ = 0;
+    function scheduleSeasonalBgRetry_() {
+        if (seasonalBgRetryTimer_) return;
+        seasonalBgRetryAt_ = Date.now() + 4000;
+        seasonalBgRetryTimer_ = setTimeout(function () {
+            seasonalBgRetryTimer_ = 0;
+            seasonalBgFailedSrc_ = '';
+            applySeasonalBackground_();
+        }, 4000);
+    }
     function seasonalJstParts_() {
         const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
         const raw = local ? String(query.get('seasonalDate') || '') : '';
@@ -6005,10 +6024,11 @@
             clearSeasonalBackground_();
             return;
         }
-        if (seasonalBgFailedSrc_ === row.src) {
+        if (seasonalBgFailedSrc_ === row.src && seasonalBgRetryAt_ > Date.now()) {
             clearSeasonalBackground_();
             return;
         }
+        if (seasonalBgFailedSrc_ === row.src) seasonalBgFailedSrc_ = '';
         if (seasonalBgReadySrc_ === row.src) {
             document.documentElement.style.setProperty('--seasonal-bg-image', 'url("' + row.src + '")');
             document.documentElement.style.setProperty('--seasonal-foot-bg', row.footBg || '#254D5F');
@@ -6030,15 +6050,18 @@
             if (img.naturalWidth !== 512 || img.naturalHeight !== 128) {
                 seasonalBgFailedSrc_ = row.src;
                 clearSeasonalBackground_();
+                scheduleSeasonalBgRetry_();
                 return;
             }
             seasonalBgReadySrc_ = row.src;
+            seasonalBgFailedSrc_ = '';
             applySeasonalBackground_();
         };
         img.onerror = function () {
             seasonalBgLoadingSrc_ = '';
             seasonalBgFailedSrc_ = row.src;
             clearSeasonalBackground_();
+            scheduleSeasonalBgRetry_();
         };
         img.src = row.src;
     }
@@ -12018,7 +12041,7 @@
     }
     function localWeatherPng_(url) {
         const m = String(url || '').match(/(\d{3})\.svg(?:[?#].*)?$/);
-        return m ? ('./assets/jma-weather/' + m[1] + '.svg?v=20261207-jma') : '';
+        return m ? ('./assets/jma-weather/' + m[1] + '.png?v=20261225-wxpng') : '';
     }
     function resolveJmaWeatherIconUrl_(codeOrHref) {
         const raw = String(codeOrHref == null ? '' : codeOrHref).trim();
@@ -12099,6 +12122,58 @@
         rememberWeatherPng_(keep);
         markWeatherIconReady_(cell, img);
     }
+    function weatherIconBroken_(img) {
+        if (!img) return true;
+        const src = img.getAttribute('src') || '';
+        if (!src) return true;
+        return !!(img.complete && img.naturalWidth === 0);
+    }
+    function weatherIconPngSrc_(file) {
+        return './assets/jma-weather/' + file + '.png?v=20261225-wxpng';
+    }
+    function weatherIconSvgSrc_(file) {
+        return './assets/jma-weather/' + file + '.svg?v=20261225-wxpng';
+    }
+    function bindWeatherIconLoad_(cell, img, file) {
+        const token = String((Number(img.dataset.wxTry || '0') + 1));
+        img.dataset.wxTry = token;
+        img.onload = function () {
+            if (img.dataset.wxTry !== token) return;
+            if (img.naturalWidth > 0) {
+                rememberWeatherPng_(img.getAttribute('src') || '');
+                markWeatherIconReady_(cell, img);
+                return;
+            }
+            retryWeatherIcon_(cell, img, file);
+        };
+        img.onerror = function () {
+            if (img.dataset.wxTry !== token) return;
+            retryWeatherIcon_(cell, img, file);
+        };
+        if (img.complete && img.naturalWidth > 0) {
+            rememberWeatherPng_(img.getAttribute('src') || '');
+            markWeatherIconReady_(cell, img);
+        }
+    }
+    function retryWeatherIcon_(cell, img, file) {
+        const step = Number(img.dataset.wxStep || '0');
+        const next = step + 1;
+        img.dataset.wxStep = String(next);
+        let src = '';
+        if (next === 1) src = weatherIconSvgSrc_(file);
+        else if (next === 2) src = weatherIconPngSrc_('100');
+        else if (next <= 6) src = weatherIconPngSrc_(file) + '&r=' + next + '&t=' + Date.now();
+        else {
+            img.dataset.wxStep = '0';
+            setTimeout(function () {
+                if (!cell.isConnected) return;
+                applyWeatherIconPair_(cell, img.dataset.wxCode || file);
+            }, 4000);
+            return;
+        }
+        bindWeatherIconLoad_(cell, img, file);
+        img.src = src;
+    }
     function applyWeatherIconPair_(root, code) {
         if (!root) return;
         const cell = root.classList && root.classList.contains('weather-icon-cell')
@@ -12116,24 +12191,48 @@
         cell.querySelectorAll('svg.weather-svg').forEach(function (svg) { svg.remove(); });
         cell.querySelectorAll('.weather-icon-status').forEach(function (note) { note.remove(); });
         const raw = String(code == null ? '' : code).trim();
-        const shown = img.getAttribute('src') || '';
-        let local = '';
-        if (!raw && shown.indexOf('jma-weather/') >= 0) {
-            local = shown;
-        } else {
-            const icons = window.AlertCubeWeatherIcons;
-            const asked = padTelopsCode_(raw);
-            const resolved = asked && icons && icons.resolveFile ? icons.resolveFile(asked) : null;
-            const file = resolved && resolved.file ? resolved.file : '';
-            local = file
-                ? ('./assets/jma-weather/' + file + '.svg?v=20261207-jma')
-                : (localWeatherPng_(resolveJmaWeatherIconUrl_(raw || '100')) || './assets/jma-weather/100.svg?v=20261207-jma');
-        }
+        const icons = window.AlertCubeWeatherIcons;
+        const asked = padTelopsCode_(raw);
+        const resolved = asked && icons && icons.resolveFile ? icons.resolveFile(asked) : null;
+        const file = (resolved && resolved.file) ? resolved.file : '100';
+        const local = weatherIconPngSrc_(file);
         img.dataset.jmaIcon = local;
-        if (img.getAttribute('src') !== local) img.src = local;
-        rememberWeatherPng_(local);
+        img.dataset.wxCode = asked || file;
+        const same = (img.getAttribute('src') || '').indexOf('/' + file + '.png') >= 0;
+        if (same && !weatherIconBroken_(img) && img.naturalWidth > 0) {
+            bindWeatherIconLoad_(cell, img, file);
+            rememberWeatherPng_(img.getAttribute('src') || local);
+            markWeatherIconReady_(cell, img);
+            return;
+        }
+        img.dataset.wxStep = '0';
+        bindWeatherIconLoad_(cell, img, file);
+        img.src = weatherIconBroken_(img) ? (local + '&r=heal&t=' + Date.now()) : local;
         cell.classList.add('is-ready');
         img.style.visibility = 'visible';
+    }
+    function weatherIconCodeFromImg_(img) {
+        if (!img) return lastForecastWeatherCode_ || '100';
+        if (img.dataset.wxCode) return img.dataset.wxCode;
+        const src = img.getAttribute('src') || img.dataset.jmaIcon || '';
+        const m = src.match(/jma-weather\/(\d{3})\./);
+        if (m) return m[1];
+        return lastForecastWeatherCode_ || '100';
+    }
+    function healWeatherIcons_() {
+        document.querySelectorAll('img.weather-icon-img').forEach(function (img) {
+            const cell = img.closest('.weather-icon-cell');
+            if (!cell) return;
+            const code = weatherIconCodeFromImg_(img);
+            if (!img.getAttribute('src') || weatherIconBroken_(img) || !img.onerror) {
+                applyWeatherIconPair_(cell, code);
+            }
+        });
+    }
+    if (!window.__alertCubeWeatherIconWatch_) {
+        window.__alertCubeWeatherIconWatch_ = 1;
+        setInterval(healWeatherIcons_, 4000);
+        setTimeout(healWeatherIcons_, 800);
     }
     function applyScene2WeatherIcon_(code) {
         document.querySelectorAll('#scene2 [data-s2="weather"]').forEach(function (el) {
@@ -12728,7 +12827,7 @@
     };
     const SCENE2_META_ORDER = SCENE2_TYPE_ORDER;
     function scene2PanelHtml_(type) {
-        const wx = knownWeatherPng_() || './assets/jma-weather/100.svg?v=20261207-jma';
+        const wx = knownWeatherPng_() || './assets/jma-weather/100.png?v=20261225-wxpng';
         const wxCell = '<span class="weather-icon-cell is-ready"><img class="weather-svg weather-icon-img" alt="" decoding="async" style="visibility:visible" src="' + wx + '"></span>';
         const n = logoWxText_;
         switch (type) {

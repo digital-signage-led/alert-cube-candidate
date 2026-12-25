@@ -22,7 +22,7 @@
   if (typeof Image !== 'undefined') {
     ['100', '101', '200', '300', '303', '400'].forEach(function (file) {
       var img = new Image();
-      img.src = './assets/jma-weather/' + file + '.svg?v=20261207-jma';
+      img.src = './assets/jma-weather/' + file + '.png?v=20261225-wxpng';
     });
   }
 
@@ -186,8 +186,41 @@
   function slotBody(slot) {
     var file = iconFile(slot);
     if (!file) return '';
-    var src = './assets/jma-weather/' + file + '.svg?v=20261207-jma';
-    return '<div class="d5-weather-row"><span class="weather-icon-cell is-ready"><img class="weather-svg weather-icon-img" alt="" decoding="async" style="visibility:visible" src="' + src + '"></span></div>';
+    var src = './assets/jma-weather/' + file + '.png?v=20261225-wxpng';
+    return '<div class="d5-weather-row"><span class="weather-icon-cell is-ready"><img class="weather-svg weather-icon-img" alt="" decoding="async" style="visibility:visible" src="' + src + '" data-wx-file="' + file + '"></span></div>';
+  }
+
+  function retryShortIcon(img) {
+    if (!img) return;
+    var file = img.getAttribute('data-wx-file') || '100';
+    var step = Number(img.getAttribute('data-wx-step') || '0') + 1;
+    img.setAttribute('data-wx-step', String(step));
+    if (step === 1) img.src = './assets/jma-weather/' + file + '.svg?v=20261225-wxpng';
+    else if (step === 2) img.src = './assets/jma-weather/100.png?v=20261225-wxpng';
+    else if (step <= 6) img.src = './assets/jma-weather/' + file + '.png?v=20261225-wxpng&r=' + step + '&t=' + Date.now();
+    else {
+      img.setAttribute('data-wx-step', '0');
+      setTimeout(function () {
+        if (!img.isConnected) return;
+        img.src = './assets/jma-weather/' + file + '.png?v=20261225-wxpng&r=7&t=' + Date.now();
+      }, 4000);
+    }
+  }
+
+  function bindShortIcons(track) {
+    if (!track) return;
+    var imgs = track.querySelectorAll('img.weather-icon-img');
+    var i;
+    for (i = 0; i < imgs.length; i++) {
+      (function (img) {
+        img.onerror = function () { retryShortIcon(img); };
+        img.onload = function () {
+          if (img.naturalWidth > 0) return;
+          retryShortIcon(img);
+        };
+        if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) retryShortIcon(img);
+      })(imgs[i]);
+    }
   }
 
   function precText(slot) {
@@ -238,6 +271,7 @@
     track.style.width = width + 'px';
     track.style.transition = 'none';
     track.style.transform = 'translate3d(0,0,0)';
+    bindShortIcons(track);
   }
 
   function missFace() {
