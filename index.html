@@ -897,16 +897,19 @@
         .scene-strip-bg .col-bg-top { width: 100%; height: 32px; flex-shrink: 0; border: none; }
         .scene-strip-bg .col-bg-body { width: 100%; height: var(--led-col-body-h); flex-shrink: 0; border: none; }
         .scene-strip-bg .col-bg-foot { width: 100%; height: var(--led-foot-bar-h); flex-shrink: 0; background: var(--led-foot-bar-bg); border: none; }
-        /* 季節背景は4面512の固定画。上中下の3段とも画像を出す。時刻だけ試しに左へ流す。 */
+        /* 季節背景は4面512の固定画。移動しない。上中下の3段とも画像を出す。昔の気温色は使わない。 */
+        html.seasonal-bg-on .content-area {
+            background-color: transparent !important;
+            background-image: var(--seasonal-bg-image) !important;
+            background-size: 512px 128px !important;
+            background-repeat: no-repeat !important;
+            background-position: left top !important;
+        }
         html.seasonal-bg-on .content-area > .scene-strip-bg {
             background-image: var(--seasonal-bg-image);
             background-size: 512px 128px;
             background-repeat: no-repeat;
             background-position: left top;
-        }
-        html.seasonal-bg-on.seasonal-bg-clock-scroll .content-area > .scene-strip-bg {
-            background-repeat: repeat-x;
-            background-position: var(--seasonal-bg-x, 0px) top;
         }
         html.seasonal-bg-on .content-area > .scene-strip-bg .col-bg-top,
         html.seasonal-bg-on .content-area > .scene-strip-bg .col-bg-body {
@@ -915,10 +918,14 @@
         html.seasonal-bg-on .content-area > .scene-strip-bg .col-bg-foot {
             background-color: var(--seasonal-foot-bg) !important;
         }
-        html.seasonal-bg-on #scene2.scene2-scroll-mode .s2-panel:not(.s2-logo-panel) .col-bg-top,
-        html.seasonal-bg-on #scene2.scene2-scroll-mode .s2-panel:not(.s2-logo-panel) .col-bg-body,
-        html.seasonal-bg-on #scene2.scene2-scroll-mode .s2-panel-data:not(.s2-logo-panel) .col-bg-top,
-        html.seasonal-bg-on #scene2.scene2-scroll-mode .s2-panel-data:not(.s2-logo-panel) .col-bg-body {
+        html.seasonal-bg-on #scene1 .col-bg-top,
+        html.seasonal-bg-on #scene1 .col-bg-body,
+        html.seasonal-bg-on #scene2 .s2-panel:not(.s2-logo-panel) .col-bg-top,
+        html.seasonal-bg-on #scene2 .s2-panel:not(.s2-logo-panel) .col-bg-body,
+        html.seasonal-bg-on #scene2 .s2-panel-data:not(.s2-logo-panel) .col-bg-top,
+        html.seasonal-bg-on #scene2 .s2-panel-data:not(.s2-logo-panel) .col-bg-body,
+        html.seasonal-bg-on #scene5 .d5-panel:not(.d5-logo-panel) .col-bg-top,
+        html.seasonal-bg-on #scene5 .d5-panel:not(.d5-logo-panel) .col-bg-body {
             background-color: transparent !important;
         }
         html.seasonal-bg-on #scene5 .d5-panel:not(.d5-logo-panel) .col-bg-layer {
@@ -953,15 +960,20 @@
         html.seasonal-bg-on #scene1 .panel-clock .clock-hm {
             overflow: visible;
         }
+        /* 黒縁は影。線にするとサイネージが縁を文字の上に塗る */
         html.seasonal-bg-on #scene1 .panel-clock .time-val,
         html.seasonal-bg-on #scene1 .panel-clock .clock-hm,
         html.seasonal-bg-on #scene1 .panel-clock .clock-h,
         html.seasonal-bg-on #scene1 .panel-clock .clock-m,
         html.seasonal-bg-on #scene1 .panel-clock .clock-colon {
             color: #ebebeb !important;
-            -webkit-text-stroke: 2px #000;
-            paint-order: stroke fill;
-            text-shadow: 0 0 2px #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+            -webkit-text-stroke: 0;
+            paint-order: normal;
+            text-shadow:
+                -2px 0 0 #000, 2px 0 0 #000, 0 -2px 0 #000, 0 2px 0 #000,
+                -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000,
+                -1px -2px 0 #000, 1px -2px 0 #000, -1px 2px 0 #000, 1px 2px 0 #000,
+                -2px -1px 0 #000, 2px -1px 0 #000, -2px 1px 0 #000, 2px 1px 0 #000;
         }
         html.seasonal-bg-on #scene2 .s2-body .s2-num,
         html.seasonal-bg-on #scene2 .s2-body .s2-dir-text,
@@ -4308,11 +4320,24 @@
         el.insertBefore(layer, el.firstChild);
     }
 
+    function seasonalAmbientLayer_(layer) {
+        if (!layer || !document.documentElement.classList.contains('seasonal-bg-on')) return false;
+        return !!(layer.closest('#scene1') || layer.closest('#scene2') || layer.closest('#scene5'));
+    }
+
     function applyColorsToLayer(layer, colors, kind) {
         if (!layer) return;
         const top = layer.querySelector('.col-bg-top');
         const body = layer.querySelector('.col-bg-body');
         const foot = layer.querySelector('.col-bg-foot');
+        if (seasonalAmbientLayer_(layer)) {
+            if (top) top.style.backgroundColor = 'transparent';
+            if (body) body.style.backgroundColor = 'transparent';
+            if (foot) {
+                foot.style.backgroundColor = document.documentElement.style.getPropertyValue('--seasonal-foot-bg') || 'transparent';
+            }
+            return;
+        }
         if (top) top.style.backgroundColor = colors.barColor;
         if (body) body.style.backgroundColor = colors.bgColor;
         if (foot) foot.style.backgroundColor = LED_FOOT_BAR_BG;
@@ -4391,7 +4416,9 @@
         container.classList.toggle('col-bg-dark-text', isDarkTextForDisplay(levelIdx, displayMode));
         container.classList.toggle('wbgt-off-season', displayMode === 'offseason');
         container.classList.toggle('wbgt-unavailable', displayMode === 'unavailable');
-        container.style.backgroundColor = colors.bgColor;
+        if (!document.documentElement.classList.contains('seasonal-bg-on')) {
+            container.style.backgroundColor = colors.bgColor;
+        }
         if (colors && colors.bgColor) container.style.setProperty('--signage-bg', colors.bgColor);
         if (colors && colors.barColor) container.style.setProperty('--signage-bar', colors.barColor);
         if (!wrap) return;
@@ -5804,6 +5831,7 @@
     }
     function refreshSignageBg() {
         if (typeof SignageBg === 'undefined') return;
+        applySeasonalBackground_();
         const rawMode = getSignageDisplayMode_();
         const rawLv = rawMode === 'normal' ? getSignageBgLevel_() : -1;
         const paint = resolveSignageBgPaint_(rawMode, rawLv);
@@ -5889,55 +5917,41 @@
         return jstPartsNow_();
     }
     function seasonalAmbientScene_() {
-        const active = document.querySelector('.content-area > .scene.active');
-        if (!active) return false;
-        return active.id === 'scene1' || active.id === 'scene2' || active.id === 'scene5';
+        const scenes = document.querySelectorAll('.content-area > .scene.active');
+        for (let i = 0; i < scenes.length; i++) {
+            const id = scenes[i].id;
+            if (id === 'scene1' || id === 'scene2' || id === 'scene5') return true;
+        }
+        return false;
+    }
+    function clearSeasonalStripPaint_() {
+        document.querySelectorAll('#scene1 .col-bg-top, #scene1 .col-bg-body, #scene2 .col-bg-top, #scene2 .col-bg-body, #scene5 .col-bg-top, #scene5 .col-bg-body').forEach(function (el) {
+            el.style.backgroundColor = '';
+        });
+        document.querySelectorAll('#scene5 .col-bg-foot').forEach(function (el) {
+            el.style.backgroundColor = '';
+        });
+    }
+    function paintSeasonalStripClear_() {
+        if (!document.documentElement.classList.contains('seasonal-bg-on')) return;
+        const foot = document.documentElement.style.getPropertyValue('--seasonal-foot-bg') || 'transparent';
+        document.querySelectorAll('#scene1 .col-bg-top, #scene1 .col-bg-body, #scene2 .s2-panel:not(.s2-logo-panel) .col-bg-top, #scene2 .s2-panel:not(.s2-logo-panel) .col-bg-body, #scene2 .s2-panel-data .col-bg-top, #scene2 .s2-panel-data .col-bg-body, #scene5 .d5-panel:not(.d5-logo-panel) .col-bg-top, #scene5 .d5-panel:not(.d5-logo-panel) .col-bg-body').forEach(function (el) {
+            el.style.backgroundColor = 'transparent';
+        });
+        document.querySelectorAll('#scene5 .d5-panel:not(.d5-logo-panel) .col-bg-foot').forEach(function (el) {
+            el.style.backgroundColor = foot;
+        });
+        const content = document.querySelector('.content-area');
+        if (content) content.style.backgroundColor = 'transparent';
     }
     function clearSeasonalBackground_() {
-        stopSeasonalClockBgScroll_();
         document.documentElement.classList.remove('seasonal-bg-on');
         document.documentElement.style.removeProperty('--seasonal-bg-image');
         document.documentElement.style.removeProperty('--seasonal-foot-bg');
         document.documentElement.style.removeProperty('--seasonal-ink');
         document.documentElement.style.removeProperty('--seasonal-ink-shadow');
+        clearSeasonalStripPaint_();
         restoreSeasonalFootLogo_();
-    }
-    var seasonalClockBgAnimId_ = null;
-    var seasonalClockBgMoved_ = 0;
-    function seasonalClockSceneActive_() {
-        const active = document.querySelector('.content-area > .scene.active');
-        return !!(active && active.id === 'scene1');
-    }
-    function stopSeasonalClockBgScroll_() {
-        if (seasonalClockBgAnimId_) {
-            cancelAnimationFrame(seasonalClockBgAnimId_);
-            seasonalClockBgAnimId_ = null;
-        }
-        seasonalClockBgMoved_ = 0;
-        document.documentElement.classList.remove('seasonal-bg-clock-scroll');
-        document.documentElement.style.removeProperty('--seasonal-bg-x');
-    }
-    function startSeasonalClockBgScroll_() {
-        document.documentElement.classList.add('seasonal-bg-clock-scroll');
-        if (seasonalClockBgAnimId_) return;
-        function tick() {
-            if (!document.documentElement.classList.contains('seasonal-bg-on') || !seasonalClockSceneActive_()) {
-                stopSeasonalClockBgScroll_();
-                return;
-            }
-            seasonalClockBgMoved_ += getScrollSpeedPx_();
-            const x = -(seasonalClockBgMoved_ % 512);
-            document.documentElement.style.setProperty('--seasonal-bg-x', x + 'px');
-            seasonalClockBgAnimId_ = requestAnimationFrame(tick);
-        }
-        seasonalClockBgAnimId_ = requestAnimationFrame(tick);
-    }
-    function syncSeasonalClockBgScroll_() {
-        if (document.documentElement.classList.contains('seasonal-bg-on') && seasonalClockSceneActive_()) {
-            startSeasonalClockBgScroll_();
-            return;
-        }
-        stopSeasonalClockBgScroll_();
     }
     var seasonalFootLogoCache_ = {};
     function restoreSeasonalFootLogo_() {
@@ -6039,7 +6053,7 @@
             );
             document.documentElement.classList.add('seasonal-bg-on');
             paintSeasonalFootLogo_();
-            syncSeasonalClockBgScroll_();
+            paintSeasonalStripClear_();
             return;
         }
         if (seasonalBgLoadingSrc_ === row.src) return;
@@ -15290,7 +15304,9 @@
         const dark = typeof SignageBg.isDarkTextLevel === 'function' && SignageBg.isDarkTextLevel(lv);
         content.classList.toggle('col-bg-dark-text', !!dark);
         content.classList.remove('wbgt-off-season', 'wbgt-unavailable');
-        content.style.backgroundColor = colors.bgColor;
+        if (!document.documentElement.classList.contains('seasonal-bg-on')) {
+            content.style.backgroundColor = colors.bgColor;
+        }
         content.style.setProperty('--signage-bg', colors.bgColor);
         content.style.setProperty('--signage-bar', colors.barColor);
         const wrap = content.querySelector('.scene-strip-bg');
