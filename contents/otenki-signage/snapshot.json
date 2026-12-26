@@ -5,75 +5,25 @@
   "lat": 34.354363,
   "lon": 134.046832,
   "alt": 3.94,
-  "fetchedAt": "2026-12-26T22:43:27+09:00",
+  "fetchedAt": "2026-12-27T03:28:45+09:00",
   "current": {
-    "datetime": "2026-12-26T22:00:00+09:00",
+    "datetime": "2026-12-27T03:00:00+09:00",
     "weather": 1,
-    "temperatureK": 275.92,
-    "wbgt": 0.82,
+    "temperatureK": 275.31,
+    "wbgt": 0.22,
     "rain": 0,
     "snow": 0,
-    "wind": 11.48,
-    "direction": 289
+    "wind": 12.08,
+    "direction": 284
   },
   "series": [
-    {
-      "datetime": "2026-12-26T22:00:00+09:00",
-      "weather": "1",
-      "rain": -99,
-      "snow": -99,
-      "temp": 4,
-      "wind": 9,
-      "direction": "w",
-      "wbgt": 1
-    },
-    {
-      "datetime": "2026-12-26T23:00:00+09:00",
-      "weather": "1",
-      "rain": -99,
-      "snow": -99,
-      "temp": 4,
-      "wind": 9,
-      "direction": "w",
-      "wbgt": 1
-    },
-    {
-      "datetime": "2026-12-27T00:00:00+09:00",
-      "weather": "1",
-      "rain": -99,
-      "snow": -99,
-      "temp": 4,
-      "wind": 10,
-      "direction": "w",
-      "wbgt": 1
-    },
-    {
-      "datetime": "2026-12-27T01:00:00+09:00",
-      "weather": "1",
-      "rain": -99,
-      "snow": -99,
-      "temp": 4,
-      "wind": 10,
-      "direction": "w",
-      "wbgt": 1
-    },
-    {
-      "datetime": "2026-12-27T02:00:00+09:00",
-      "weather": "1",
-      "rain": -99,
-      "snow": -99,
-      "temp": 4,
-      "wind": 10,
-      "direction": "w",
-      "wbgt": 1
-    },
     {
       "datetime": "2026-12-27T03:00:00+09:00",
       "weather": "1",
       "rain": -99,
       "snow": -99,
       "temp": 3,
-      "wind": 11,
+      "wind": 10,
       "direction": "w",
       "wbgt": 0
     },
@@ -83,7 +33,7 @@
       "rain": -99,
       "snow": -99,
       "temp": 3,
-      "wind": 11,
+      "wind": 10,
       "direction": "w",
       "wbgt": 0
     },
@@ -104,7 +54,7 @@
       "snow": -99,
       "temp": 3,
       "wind": 9,
-      "direction": "wnw",
+      "direction": "w",
       "wbgt": 0
     },
     {
@@ -113,17 +63,17 @@
       "rain": -99,
       "snow": -99,
       "temp": 3,
-      "wind": 8,
-      "direction": "wnw",
+      "wind": 9,
+      "direction": "w",
       "wbgt": 0
     },
     {
       "datetime": "2026-12-27T08:00:00+09:00",
-      "weather": "1",
+      "weather": "2",
       "rain": -99,
       "snow": -99,
       "temp": 3,
-      "wind": 8,
+      "wind": 9,
       "direction": "w",
       "wbgt": 1
     },
@@ -143,7 +93,7 @@
       "rain": -99,
       "snow": -99,
       "temp": 4,
-      "wind": 8,
+      "wind": 9,
       "direction": "wnw",
       "wbgt": 3
     },
@@ -153,26 +103,26 @@
       "rain": -99,
       "snow": -99,
       "temp": 4,
-      "wind": 8,
+      "wind": 9,
       "direction": "wnw",
-      "wbgt": 4
+      "wbgt": 3
     },
     {
       "datetime": "2026-12-27T12:00:00+09:00",
       "weather": "2",
       "rain": -99,
       "snow": -99,
-      "temp": 5,
+      "temp": 4,
       "wind": 9,
       "direction": "wnw",
-      "wbgt": 4
+      "wbgt": 3
     },
     {
       "datetime": "2026-12-27T13:00:00+09:00",
       "weather": "2",
       "rain": -99,
       "snow": -99,
-      "temp": 5,
+      "temp": 4,
       "wind": 8,
       "direction": "wnw",
       "wbgt": 3
@@ -182,7 +132,7 @@
       "weather": "2",
       "rain": -99,
       "snow": -99,
-      "temp": 5,
+      "temp": 4,
       "wind": 8,
       "direction": "wnw",
       "wbgt": 3
@@ -203,7 +153,7 @@
       "rain": -99,
       "snow": -99,
       "temp": 5,
-      "wind": 7,
+      "wind": 8,
       "direction": "wnw",
       "wbgt": 2
     },
@@ -229,7 +179,7 @@
     },
     {
       "datetime": "2026-12-27T19:00:00+09:00",
-      "weather": "2",
+      "weather": "1",
       "rain": -99,
       "snow": -99,
       "temp": 4,
@@ -243,7 +193,7 @@
       "rain": -99,
       "snow": -99,
       "temp": 4,
-      "wind": 6,
+      "wind": 7,
       "direction": "wnw",
       "wbgt": 1
     },
@@ -253,7 +203,7 @@
       "rain": -99,
       "snow": -99,
       "temp": 4,
-      "wind": 6,
+      "wind": 7,
       "direction": "w",
       "wbgt": 1
     },
@@ -284,7 +234,7 @@
       "snow": -99,
       "temp": 4,
       "wind": 4,
-      "direction": "w",
+      "direction": "wsw",
       "wbgt": 1
     },
     {
@@ -292,7 +242,7 @@
       "weather": "1",
       "rain": -99,
       "snow": -99,
-      "temp": 4,
+      "temp": 3,
       "wind": 3,
       "direction": "sw",
       "wbgt": 1
@@ -313,7 +263,7 @@
       "rain": -99,
       "snow": -99,
       "temp": 2,
-      "wind": 3,
+      "wind": 4,
       "direction": "ssw",
       "wbgt": 0
     },
@@ -323,7 +273,7 @@
       "rain": -99,
       "snow": -99,
       "temp": 2,
-      "wind": 3,
+      "wind": 4,
       "direction": "ssw",
       "wbgt": 0
     },
@@ -342,9 +292,9 @@
       "weather": "2",
       "rain": -99,
       "snow": -99,
-      "temp": 4,
+      "temp": 3,
       "wind": 3,
-      "direction": "sw",
+      "direction": "ssw",
       "wbgt": 1
     },
     {
@@ -353,9 +303,9 @@
       "rain": -99,
       "snow": -99,
       "temp": 4,
-      "wind": 2,
-      "direction": "sw",
-      "wbgt": 2
+      "wind": 3,
+      "direction": "ssw",
+      "wbgt": 1
     },
     {
       "datetime": "2026-12-28T08:00:00+09:00",
@@ -363,8 +313,8 @@
       "rain": -99,
       "snow": -99,
       "temp": 4,
-      "wind": 1,
-      "direction": "wsw",
+      "wind": 2,
+      "direction": "sw",
       "wbgt": 2
     },
     {
@@ -373,19 +323,69 @@
       "rain": -99,
       "snow": -99,
       "temp": 5,
-      "wind": 1,
-      "direction": "sw",
+      "wind": 2,
+      "direction": "wsw",
       "wbgt": 3
     },
     {
       "datetime": "2026-12-28T10:00:00+09:00",
       "weather": "3",
+      "rain": 0.2,
+      "snow": -99,
+      "temp": 5,
+      "wind": 2,
+      "direction": "wsw",
+      "wbgt": 4
+    },
+    {
+      "datetime": "2026-12-28T11:00:00+09:00",
+      "weather": "2",
+      "rain": -99,
+      "snow": -99,
+      "temp": 6,
+      "wind": 1,
+      "direction": "wsw",
+      "wbgt": 5
+    },
+    {
+      "datetime": "2026-12-28T12:00:00+09:00",
+      "weather": "3",
       "rain": 0.1,
       "snow": -99,
       "temp": 6,
       "wind": 2,
-      "direction": "sw",
-      "wbgt": 4
+      "direction": "w",
+      "wbgt": 6
+    },
+    {
+      "datetime": "2026-12-28T13:00:00+09:00",
+      "weather": "3",
+      "rain": 0.2,
+      "snow": -99,
+      "temp": 8,
+      "wind": 3,
+      "direction": "w",
+      "wbgt": 7
+    },
+    {
+      "datetime": "2026-12-28T14:00:00+09:00",
+      "weather": "3",
+      "rain": 0.2,
+      "snow": -99,
+      "temp": 9,
+      "wind": 6,
+      "direction": "wsw",
+      "wbgt": 8
+    },
+    {
+      "datetime": "2026-12-28T15:00:00+09:00",
+      "weather": "3",
+      "rain": 0.4,
+      "snow": -99,
+      "temp": 9,
+      "wind": 6,
+      "direction": "wsw",
+      "wbgt": 8
     }
   ]
 }
